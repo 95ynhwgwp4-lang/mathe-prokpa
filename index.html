@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathe 2CD – Probe</title><style>
+html{color-scheme:light}
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:14px 16px 60px;max-width:760px;font-size:19px;line-height:1.45;color:#000;background:#fff}
+h1{font-size:24px;margin:4px 0 12px} h2{font-size:21px;margin:16px 0 8px}
+button,.knopf{font:inherit;padding:10px 18px;border:2px solid #000;background:#fff;color:#000;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px;box-sizing:border-box}
+.haupt{background:#000;color:#fff}
+button:disabled{opacity:.4}
+textarea{font:inherit;width:100%;box-sizing:border-box;min-height:150px;border:2px solid #000;border-radius:8px;padding:10px}
+.karte{border:2px solid #000;border-radius:10px;padding:14px;margin:14px 0}
+.klein{font-size:16px;color:#333}
+.hinweis{border-left:5px solid #000;padding:6px 12px;margin:12px 0}
+.zeile{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.urteil{white-space:nowrap;font-weight:bold;padding:2px 8px;border:2px solid #000;border-radius:4px;display:inline-block}
+.richtig{background:#e6f4e6}.falsch{background:#f6e3e3}.Zweifel{background:#fff3c4}
+.gewaehlt{background:#000;color:#fff}
+.abw{font-weight:bold;text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:15px} td,th{border:1px solid #000;padding:4px;vertical-align:top;text-align:left}
+[hidden]{display:none!important}
+</style></head><body><h1>Mathe 2CD – Probe-Wiederholung</h1><div id="inhalt"><p>Du bekommst 2 Fachbegriffe. Schreib zu jedem eine Erklärung mit dem Pencil oder tippe sie. Danach gibst du ab.</p><button id="los" class="haupt">Los geht’s</button></div><script>
+const V=[{"id": "T01", "kapitel": "Teilbarkeit", "frage": "Was ist ein Teiler?", "muster": "Teiler sind jene Zahlen, die eine natürliche Zahl ohne Rest teilen."}, {"id": "T02", "kapitel": "Teilbarkeit", "frage": "Was ist die Teilermenge einer Zahl?", "muster": "Die Teilermenge enthält alle Teiler einer natürlichen Zahl, z. B. T₁₂ = {1, 2, 3, 4, 6, 12}."}, {"id": "T03", "kapitel": "Teilbarkeit", "frage": "Was ist die Vielfachenmenge einer Zahl?", "muster": "Die Vielfachenmenge enthält jene Zahlen, die Vielfache einer natürlichen Zahl sind, z. B. V₄ = {4, 8, 12, …}."}, {"id": "R02", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 2 teilbar?", "muster": "Wenn sie gerade ist, also 0, 2, 4, 6 oder 8 an der Einerstelle steht."}, {"id": "R05", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 5 teilbar?", "muster": "Wenn die Einerstelle 0 oder 5 ist."}, {"id": "R10", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 10 teilbar?", "muster": "Wenn die Einerstelle 0 ist."}, {"id": "R04", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 4 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 4 teilbar ist."}, {"id": "R25", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 25 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 25 teilbar ist."}, {"id": "R03", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 3 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 3 teilbar ist."}, {"id": "R09", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 9 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 9 teilbar ist."}, {"id": "P01", "kapitel": "Teilbarkeit", "frage": "Was ist eine Primzahl?", "muster": "Eine Primzahl ist eine natürliche Zahl, die genau zwei Teiler hat: die 1 und sich selbst."}, {"id": "P02", "kapitel": "Teilbarkeit", "frage": "Was sind Primfaktoren?", "muster": "Jede zusammengesetzte Zahl lässt sich als Produkt von Primzahlen schreiben. Diese Primzahlen heißen Primfaktoren."}, {"id": "P03", "kapitel": "Teilbarkeit", "frage": "Was bedeutet ggT? Schreib die Abkürzung aus und erkläre sie.", "muster": "ggT heißt größter gemeinsamer Teiler. Das ist die größte Zahl, durch die beide Zahlen teilbar sind."}, {"id": "P04", "kapitel": "Teilbarkeit", "frage": "Wann sind zwei Zahlen teilerfremd?", "muster": "Zahlen, die außer 1 keinen gemeinsamen Teiler haben, heißen teilerfremd."}, {"id": "P05", "kapitel": "Teilbarkeit", "frage": "Was bedeutet kgV? Schreib die Abkürzung aus und erkläre sie.", "muster": "kgV heißt kleinstes gemeinsames Vielfaches. Das ist die kleinste Zahl unter den gemeinsamen Vielfachen, also die kleinste Zahl, die durch beide Zahlen teilbar ist."}, {"id": "K01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist ein Kreis?", "muster": "Ein Kreis besteht aus allen Punkten, die vom Mittelpunkt gleich weit entfernt sind."}, {"id": "K02", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die Kreislinie?", "muster": "Die Kreislinie k ist der Rand der Kreisfläche."}, {"id": "K03", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Radius?", "muster": "Der Radius r ist der Abstand vom Mittelpunkt M zur Kreislinie k."}, {"id": "K04", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Durchmesser?", "muster": "Der Durchmesser d halbiert den Kreis. Er ist eine Strecke durch den Mittelpunkt von Rand zu Rand und doppelt so lang wie der Radius."}, {"id": "K05", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Wann sind Kreise konzentrisch?", "muster": "Konzentrische Kreise besitzen denselben Mittelpunkt."}, {"id": "S01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die Streckensymmetrale einer Strecke AB?", "muster": "Auf der Streckensymmetrale s_AB der Strecke AB liegen alle Punkte, die von den Endpunkten A und B gleich weit entfernt sind."}, {"id": "KS01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist ein Koordinatensystem?", "muster": "Zwei Zahlenstrahlen (Koordinatenachsen), die aufeinander normal stehen und denselben Anfangspunkt (Ursprung) haben. Damit kann man die Lage eines Punktes eindeutig festlegen."}, {"id": "KS02", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Ursprung im Koordinatensystem?", "muster": "Der Ursprung ist der gemeinsame Anfangspunkt (0|0) der Zahlenstrahlen (Achsen)."}, {"id": "KS03", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die x-Achse?", "muster": "Die x-Achse ist die waagrechte Achse, die 1. Achse."}, {"id": "KS04", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die y-Achse?", "muster": "Die y-Achse ist die senkrechte Achse, die 2. Achse."}, {"id": "KS05", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Wodurch ist die Lage eines Punktes im Koordinatensystem festgelegt?", "muster": "Die Lage eines Punktes ist durch seine beiden Koordinaten (ein Zahlenpaar) eindeutig bestimmt, z. B. P(3|2)."}];
+{
+const FORM="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xVwlTJdKdkGD7A296794wIEkfwOtk55NrW3QY9sQpGNUOVk5QVI4TjFVSklGRUg4N1IzSkJJRjhWTS4u&r0b3616dafbd8432898a87554181ccfe3=XXX";
+const $=id=>document.getElementById(id);
+const ID={}; for(const v of V) ID[v.id]=v;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function heute(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function sauber(s){return String(s).replace(/[|~\r\n\t]+/g," ").replace(/\s+/g," ").trim();}
+let ids=[],antw=["",""],i=0,code="";
+// Zwei verschiedene Begriffe, nach Möglichkeit aus beiden Kapiteln
+function ziehe(){const k1=V.filter(v=>v.kapitel===V[0].kapitel),k2=V.filter(v=>v.kapitel!==V[0].kapitel);
+  const z=a=>a[Math.floor(Math.random()*a.length)].id; const p=[z(k1),z(k2)]; if(Math.random()<.5)p.reverse(); return p;}
+function start(){code=Math.random().toString(36).slice(2,6);ids=ziehe();antw=["",""];i=0;frage();}
+function frage(){const v=ID[ids[i]];
+  $("inhalt").innerHTML='<div class="klein">Begriff '+(i+1)+' von 2</div><h2>'+esc(v.frage)+'</h2>'+
+  '<textarea id="feld" placeholder="Hier mit dem Pencil schreiben oder tippen" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>'+
+  '<div class="hinweis klein">Schreib groß und Wort für Wort. Lies danach den erkannten Text und verbessere falsche Wörter mit der Tastatur.</div>'+
+  '<div class="zeile">'+(i>0?'<button id="zurueck">Zurück</button>':'')+'<button id="weiter" class="haupt">'+(i===0?'Weiter':'Fertig')+'</button></div>';
+  $("feld").value=antw[i];
+  $("weiter").onclick=()=>{antw[i]=$("feld").value; if(!antw[i].trim()){ if(!confirmLeer())return; } i++; i<2?frage():uebersicht();};
+  if(i>0)$("zurueck").onclick=()=>{antw[i]=$("feld").value;i--;frage();};
+}
+let leerOk=false;
+function confirmLeer(){ if(leerOk){leerOk=false;return true;} leerOk=true; $("weiter").textContent="Trotzdem leer lassen"; return false; }
+function text(){ return ["M2CD-PROBE v4",heute(),code].concat(ids.map((id,k)=>id+" ~ "+(sauber(antw[k])||"(leer)"))).join(" | "); }
+function link(){ return FORM.replace("XXX",encodeURIComponent(text())); }
+function uebersicht(){
+  let h='<h2>Deine Antworten</h2>';
+  ids.forEach((id,k)=>{h+='<div class="karte"><b>'+esc(ID[id].frage)+'</b><br>„'+esc(antw[k]||"(leer)")+'“</div>';});
+  h+='<div class="zeile"><button id="aendern">Ändern</button><a class="knopf haupt" id="abgeben" href="'+esc(link())+'" target="_blank" rel="noopener">Abgeben</a></div>'+
+     '<div class="hinweis klein">Ein Formular öffnet sich. Melde dich dort mit deinem Schulkonto an, falls nötig. Deine Antworten sind schon eingetragen. Tippe nur noch auf „Absenden“.</div>';
+  $("inhalt").innerHTML=h;
+  $("aendern").onclick=()=>{i=0;frage();};
+  $("abgeben").onclick=()=>setTimeout(fertig,400);
+}
+function fertig(){
+  let h='<h2>Danke!</h2><p>So lauten die Musterantworten:</p>';
+  ids.forEach((id,k)=>{h+='<div class="karte"><b>'+esc(ID[id].frage)+'</b><br>Deine Antwort: „'+esc(antw[k]||"(leer)")+'“<br><span class="klein">Musterantwort: '+esc(ID[id].muster)+'</span></div>';});
+  h+='<div class="zeile"><button id="nochmal">Formular noch einmal öffnen</button></div><p class="klein">Nur nötig, wenn das Absenden nicht geklappt hat.</p>';
+  $("inhalt").innerHTML=h; $("nochmal").onclick=()=>{window.open(link(),"_blank");};
+}
+$("los").onclick=start;
+}
+</script></body></html>

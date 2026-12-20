@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathe 2CD – Auswertung Probe</title><meta name="robots" content="noindex"><style>
+html{color-scheme:light}
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:14px 16px 60px;max-width:760px;font-size:19px;line-height:1.45;color:#000;background:#fff}
+h1{font-size:24px;margin:4px 0 12px} h2{font-size:21px;margin:16px 0 8px}
+button,.knopf{font:inherit;padding:10px 18px;border:2px solid #000;background:#fff;color:#000;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px;box-sizing:border-box}
+.haupt{background:#000;color:#fff}
+button:disabled{opacity:.4}
+textarea{font:inherit;width:100%;box-sizing:border-box;min-height:150px;border:2px solid #000;border-radius:8px;padding:10px}
+.karte{border:2px solid #000;border-radius:10px;padding:14px;margin:14px 0}
+.klein{font-size:16px;color:#333}
+.hinweis{border-left:5px solid #000;padding:6px 12px;margin:12px 0}
+.zeile{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.urteil{white-space:nowrap;font-weight:bold;padding:2px 8px;border:2px solid #000;border-radius:4px;display:inline-block}
+.richtig{background:#e6f4e6}.falsch{background:#f6e3e3}.Zweifel{background:#fff3c4}
+.gewaehlt{background:#000;color:#fff}
+.abw{font-weight:bold;text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:15px} td,th{border:1px solid #000;padding:4px;vertical-align:top;text-align:left}
+[hidden]{display:none!important}
+select{font:inherit;padding:6px;border:2px solid #000;border-radius:6px}</style></head><body>
+<h1>Auswertung Probe-Wiederholung (Lehrkraft)</h1>
+<div id="speicher" class="hinweis klein" hidden>Dieser Browser speichert nichts. Bitte alles in einer Sitzung bewerten und am Ende das Protokoll kopieren.</div>
+<div class="karte"><b>1. Antworten einfügen</b>
+<p class="klein">In der Forms-Excel die ganze Spalte „Ergebnis“ markieren, kopieren und hier einfügen. Namen werden nicht übernommen. Mehrmals einfügen ist kein Problem, doppelte Antworten werden erkannt.</p>
+<textarea id="eingabe" placeholder="Hier einfügen"></textarea>
+<div class="zeile"><button id="einlesen" class="haupt">Übernehmen</button><span id="meldung" class="klein"></span></div></div>
+<h2>2. Selbst bewerten</h2><div id="bewerten"></div>
+<h2>3. Vergleich mit der App</h2>
+<div class="zeile">Tag: <select id="filter"></select><button id="kopieren">Protokoll kopieren</button></div>
+<div id="zahlen"></div><div id="liste"></div>
+<h2>Alles löschen</h2><div class="zeile"><button id="loeschen1">Alles löschen …</button><button id="loeschen2" hidden>Ja, wirklich alles löschen</button></div>
+<script>
+const V=[{"id": "T01", "kapitel": "Teilbarkeit", "begriff": "Teiler", "frage": "Was ist ein Teiler?", "muster": "Teiler sind jene Zahlen, die eine natürliche Zahl ohne Rest teilen.", "m": ["Rest / restlos / geht auf / aufgeht / glatt / ohne Komma / genau / passt / hineinpass", "teilt / teilen / teilbar / dividier / geteilt / durch / hineinpass / passt / rein geht / reingeht / hinein geht / hineingeht / reinpasst"], "m2": [], "auch": ["Zahlen, durch die man eine Zahl ohne Rest dividieren kann", "Zahl, die genau in eine andere Zahl hineinpasst"], "zweifel": ["Vielfach"], "verneinung_ok": []}, {"id": "T02", "kapitel": "Teilbarkeit", "begriff": "Teilermenge", "frage": "Was ist die Teilermenge einer Zahl?", "muster": "Die Teilermenge enthält alle Teiler einer natürlichen Zahl, z. B. T₁₂ = {1, 2, 3, 4, 6, 12}.", "m": ["alle / sämtliche / Menge / gesamten / jeden / jede", "Teiler / teilen / teilbar / teilt / dividier"], "m2": [], "auch": ["die Menge aller Teiler einer Zahl", "alle Zahlen, durch die eine Zahl teilbar ist"], "zweifel": ["Vielfach"], "verneinung_ok": []}, {"id": "T03", "kapitel": "Teilbarkeit", "begriff": "Vielfachenmenge", "frage": "Was ist die Vielfachenmenge einer Zahl?", "muster": "Die Vielfachenmenge enthält jene Zahlen, die Vielfache einer natürlichen Zahl sind, z. B. V₄ = {4, 8, 12, …}.", "m": ["Vielfache / mal / multiplizier / Einmaleins / Reihe / malgenommen / malnehmen"], "m2": [], "auch": ["alle Ergebnisse, wenn man die Zahl mit 1, 2, 3 multipliziert", "die Einmaleinsreihe einer Zahl", "die durch die Zahl teilbar", "die durch diese Zahl teilbar"], "zweifel": ["Teiler"], "verneinung_ok": []}, {"id": "R02", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 2", "frage": "Wann ist eine Zahl durch 2 teilbar?", "muster": "Wenn sie gerade ist, also 0, 2, 4, 6 oder 8 an der Einerstelle steht.", "m": ["gerade / 2 4 6 8 / Einerstelle durch 2 / letzte Ziffer durch 2 / letzte Zahl durch 2 / Einer durch 2 / hinten durch 2"], "m2": [], "auch": ["wenn die letzte Ziffer gerade ist", "wenn sie auf 0, 2, 4, 6 oder 8 endet"], "zweifel": ["ungerade", "Quersumme"], "verneinung_ok": []}, {"id": "R05", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 5", "frage": "Wann ist eine Zahl durch 5 teilbar?", "muster": "Wenn die Einerstelle 0 oder 5 ist.", "m": ["0 / null", "5 / fünf", "Einerstelle / letzte / endet / Ende / hinten / Einer / Schluss / aufhört"], "m2": [], "auch": ["wenn sie auf 0 oder 5 endet", "wenn die letzte Ziffer 0 oder 5 ist"], "zweifel": ["Quersumme"], "verneinung_ok": []}, {"id": "R10", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 10", "frage": "Wann ist eine Zahl durch 10 teilbar?", "muster": "Wenn die Einerstelle 0 ist.", "m": ["0 / null", "Einerstelle / letzte / endet / Ende / hinten / Einer / Schluss / aufhört"], "m2": [], "auch": ["wenn sie auf 0 endet", "wenn die letzte Ziffer eine 0 ist"], "zweifel": ["Quersumme", "0 oder 5"], "verneinung_ok": []}, {"id": "R04", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 4", "frage": "Wann ist eine Zahl durch 4 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 4 teilbar ist.", "m": ["Zehner / letzten zwei / letzten beiden / letzten 2 / zwei Ziffern / 2 Ziffern / zweistellig / hinteren zwei / hinteren beiden", "4 / vier"], "m2": [], "auch": ["wenn die letzten zwei Ziffern eine durch 4 teilbare Zahl bilden", "wenn die letzten beiden Ziffern durch 4 teilbar sind"], "zweifel": ["Quersumme"], "verneinung_ok": []}, {"id": "R25", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 25", "frage": "Wann ist eine Zahl durch 25 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 25 teilbar ist.", "m": ["Zehner / letzten zwei / letzten beiden / letzten 2 / zwei Ziffern / 2 Ziffern / zweistellig / hinteren zwei / hinteren beiden / 00 25 50 75", "25 / fünfundzwanzig"], "m2": ["00", "25", "50", "75", "endet / aufhört / Ende / hinten / letzten"], "auch": ["wenn sie auf 00, 25, 50 oder 75 endet", "wenn die letzten zwei Ziffern durch 25 teilbar sind"], "zweifel": ["Quersumme"], "verneinung_ok": []}, {"id": "R03", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 3", "frage": "Wann ist eine Zahl durch 3 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 3 teilbar ist.", "m": ["Ziffernsumme / Quersumme / Summe der Ziffern / Ziffern zusammen / Ziffern addiert / Ziffern plus / alle Ziffern", "3 / drei"], "m2": [], "auch": ["wenn die Quersumme durch 3 teilbar ist", "wenn man alle Ziffern zusammenzählt und das Ergebnis durch 3 teilbar ist"], "zweifel": ["Einerstelle", "letzte Ziffer"], "verneinung_ok": []}, {"id": "R09", "kapitel": "Teilbarkeit", "begriff": "Teilbarkeitsregel 9", "frage": "Wann ist eine Zahl durch 9 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 9 teilbar ist.", "m": ["Ziffernsumme / Quersumme / Summe der Ziffern / Ziffern zusammen / Ziffern addiert / Ziffern plus / alle Ziffern", "9 / neun"], "m2": [], "auch": ["wenn die Quersumme durch 9 teilbar ist", "wenn man alle Ziffern zusammenzählt und das Ergebnis durch 9 teilbar ist"], "zweifel": ["Einerstelle", "letzte Ziffer"], "verneinung_ok": []}, {"id": "P01", "kapitel": "Teilbarkeit", "begriff": "Primzahl", "frage": "Was ist eine Primzahl?", "muster": "Eine Primzahl ist eine natürliche Zahl, die genau zwei Teiler hat: die 1 und sich selbst.", "m": ["1 / eins / zwei Teiler / 2 Teiler", "selbs / selber / zwei Teiler / 2 Teiler"], "m2": [], "auch": ["Zahl, die nur durch 1 und sich selbst teilbar ist", "Zahl mit genau zwei Teilern"], "zweifel": ["ungerade"], "verneinung_ok": []}, {"id": "P02", "kapitel": "Teilbarkeit", "begriff": "Primfaktoren", "frage": "Was sind Primfaktoren?", "muster": "Jede zusammengesetzte Zahl lässt sich als Produkt von Primzahlen schreiben. Diese Primzahlen heißen Primfaktoren.", "m": ["Primzahl", "Produkt / mal / multiplizier / zerleg / malgenommen / malnimm / mal nimm / mal gerechnet / ergeben"], "m2": [], "auch": ["die Primzahlen, in die man eine Zahl zerlegen kann", "Primzahlen, die multipliziert die Zahl ergeben"], "zweifel": ["Summe", "plus"], "verneinung_ok": []}, {"id": "P03", "kapitel": "Teilbarkeit", "begriff": "ggT", "frage": "Was bedeutet ggT? Schreib die Abkürzung aus und erkläre sie.", "muster": "ggT heißt größter gemeinsamer Teiler. Das ist die größte Zahl, durch die beide Zahlen teilbar sind.", "m": ["größte", "gemeinsam", "Teiler / teilbar / teilen / teilt / dividier / hineinpass / passt / geht auf / aufgeht / ohne Rest"], "m2": ["größt", "durch die beide / durch die die beiden / durch welche beide / in beide / beide teilt / die beiden teilt / in die beiden"], "auch": [], "zweifel": ["kleinst", "Vielfach"], "verneinung_ok": []}, {"id": "P04", "kapitel": "Teilbarkeit", "begriff": "teilerfremd", "frage": "Wann sind zwei Zahlen teilerfremd?", "muster": "Zahlen, die außer 1 keinen gemeinsamen Teiler haben, heißen teilerfremd.", "m": ["1 / eins", "kein / keine / keinen / nur / einzig", "gemeinsam / beide / ggT"], "m2": [], "auch": ["ggT 1", "ggT ist 1", "ggT gleich 1", "ggT eins", "ggT ist eins", "Zahlen, deren einziger gemeinsamer Teiler 1 ist"], "zweifel": ["Primzahl"], "verneinung_ok": ["kein", "keine", "keinen"]}, {"id": "P05", "kapitel": "Teilbarkeit", "begriff": "kgV", "frage": "Was bedeutet kgV? Schreib die Abkürzung aus und erkläre sie.", "muster": "kgV heißt kleinstes gemeinsames Vielfaches. Das ist die kleinste Zahl unter den gemeinsamen Vielfachen, also die kleinste Zahl, die durch beide Zahlen teilbar ist.", "m": ["kleinst / kleine", "gemeinsam", "Vielfach"], "m2": ["kleinst / kleine", "die durch beide / die durch die beiden / von beiden teilbar / in der Vielfachenmenge von beiden / beide hineinpassen / beide reinpassen / beide passen"], "auch": [], "zweifel": ["größt", "Teiler"], "verneinung_ok": []}, {"id": "K01", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Kreis", "frage": "Was ist ein Kreis?", "muster": "Ein Kreis besteht aus allen Punkten, die vom Mittelpunkt gleich weit entfernt sind.", "m": ["Punkte / Linie / rund", "Mittelpunkt / Mitte / Zentrum / M", "gleich weit / gleichen Abstand / gleich entfernt / gleicher Abstand / gleich lang / gleiche Entfernung / selben Abstand / Radius"], "m2": [], "auch": ["eine runde Linie, bei der jeder Punkt gleich weit vom Mittelpunkt entfernt ist"], "zweifel": ["Endpunkt", "A und B"], "verneinung_ok": []}, {"id": "K02", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Kreislinie", "frage": "Was ist die Kreislinie?", "muster": "Die Kreislinie k ist der Rand der Kreisfläche.", "m": ["Rand / Umrandung / außen / äußer / Grenze / Umriss / begrenz / rundherum / rundum / um den Kreis", "Kreis / Fläche"], "m2": [], "auch": ["die Linie, die den Kreis begrenzt", "die Linie außen um den Kreis"], "zweifel": ["Mittelpunkt zum", "durch den Mittelpunkt"], "verneinung_ok": []}, {"id": "K03", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Radius", "frage": "Was ist der Radius?", "muster": "Der Radius r ist der Abstand vom Mittelpunkt M zur Kreislinie k.", "m": ["Mittelpunkt / Mitte / Zentrum / M", "Kreislinie / Rand / außen / k / zum Kreis / bis zum Kreis / Umfang"], "m2": ["halbe / halber / Hälfte / halb so", "Durchmesser"], "auch": ["halber Durchmesser", "Hälfte des Durchmessers"], "zweifel": ["Rand zu Rand", "durch den Mittelpunkt", "durch die Mitte", "doppelt"], "verneinung_ok": []}, {"id": "K04", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Durchmesser", "frage": "Was ist der Durchmesser?", "muster": "Der Durchmesser d halbiert den Kreis. Er ist eine Strecke durch den Mittelpunkt von Rand zu Rand und doppelt so lang wie der Radius.", "m": ["halbiert / halbieren / Hälfte / Hälften / Mittelpunkt / Mitte / Zentrum / doppelt / zweimal / 2 mal / 2x", "Kreis / Rand / Radius / Strecke / Linie / durch den Mittelpunkt / durch die Mitte / durch M"], "m2": [], "auch": ["doppelter Radius", "zweimal der Radius", "2 Radien", "zwei Radien", "Strecke durch den Mittelpunkt", "Linie durch die Mitte", "halbiert den Kreis"], "zweifel": ["halbe Radius", "halber Radius", "Mittelpunkt zum Rand", "Mittelpunkt zur Kreislinie", "Mitte zum Rand", "Mittelpunkt bis zum Rand"], "verneinung_ok": []}, {"id": "K05", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "konzentrisch", "frage": "Wann sind Kreise konzentrisch?", "muster": "Konzentrische Kreise besitzen denselben Mittelpunkt.", "m": ["gleich / selbe / gemeinsam / einen / ein Mittelpunkt", "Mittelpunkt / Mitte / Zentrum"], "m2": [], "auch": ["Kreise mit demselben Mittelpunkt", "Kreise ineinander mit gleicher Mitte"], "zweifel": ["Radius", "gleich groß"], "verneinung_ok": []}, {"id": "S01", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Streckensymmetrale", "frage": "Was ist die Streckensymmetrale einer Strecke AB?", "muster": "Auf der Streckensymmetrale s_AB der Strecke AB liegen alle Punkte, die von den Endpunkten A und B gleich weit entfernt sind.", "m": ["gleich weit / gleichen Abstand / gleich entfernt / gleicher Abstand / gleich lang / gleiche Entfernung / selben Abstand", "Endpunkt / A B / Enden / A und B"], "m2": ["normal / senkrecht / rechten Winkel / 90 / rechtwinklig", "Mitte / halbiert / Mittelpunkt / halbieren"], "auch": ["Gerade, die normal durch die Mitte der Strecke geht", "halbiert die Strecke im rechten Winkel"], "zweifel": ["parallel"], "verneinung_ok": []}, {"id": "KS01", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Koordinatensystem", "frage": "Was ist ein Koordinatensystem?", "muster": "Zwei Zahlenstrahlen (Koordinatenachsen), die aufeinander normal stehen und denselben Anfangspunkt (Ursprung) haben. Damit kann man die Lage eines Punktes eindeutig festlegen.", "m": ["zwei / 2 / Achsen / Zahlenstrahlen / x Achse / y Achse", "normal / senkrecht / rechten Winkel / 90 / rechtwinklig", "Ursprung / Anfangspunkt / schneiden / kreuzen / gleichen Punkt / Lage / Punkt"], "m2": ["Achse / Zahlenstrahl", "Lage / Position / Koordinaten / Punkte einzeichnen / Punkte eintragen / Punkte angeben / wo ein Punkt"], "auch": ["zwei Achsen, mit denen man die Lage von Punkten angeben kann"], "zweifel": ["parallel"], "verneinung_ok": []}, {"id": "KS02", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Ursprung", "frage": "Was ist der Ursprung im Koordinatensystem?", "muster": "Der Ursprung ist der gemeinsame Anfangspunkt (0|0) der Zahlenstrahlen (Achsen).", "m": ["0 0 / Nullpunkt / Null / 0 / Anfangspunkt / Anfang / Start / Beginn", "Achse / Zahlenstrahl / schneiden / treffen / kreuzen / gemeinsam / Koordinatensystem"], "m2": ["schneiden / kreuzen / treffen / Schnittpunkt / Kreuzung / berühren", "Achse / Zahlenstrahl / x / y"], "auch": ["0 0", "Schnittpunkt der Achsen", "Nullpunkt"], "zweifel": ["Mittelpunkt eines Kreises"], "verneinung_ok": []}, {"id": "KS03", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "x-Achse", "frage": "Was ist die x-Achse?", "muster": "Die x-Achse ist die waagrechte Achse, die 1. Achse.", "m": ["waagrecht / waagerecht / horizontal / liegend / quer / erste / 1 / links nach rechts / seitlich / nach rechts"], "m2": [], "auch": [], "zweifel": ["senkrecht", "vertikal", "zweite"], "verneinung_ok": []}, {"id": "KS04", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "y-Achse", "frage": "Was ist die y-Achse?", "muster": "Die y-Achse ist die senkrechte Achse, die 2. Achse.", "m": ["senkrecht / vertikal / hoch / stehend / zweite / 2 / oben nach unten / unten nach oben / aufrecht / rauf / nach oben / aufwärts"], "m2": [], "auch": [], "zweifel": ["waagrecht", "waagerecht", "horizontal", "erste"], "verneinung_ok": []}, {"id": "KS05", "kapitel": "Symmetrie und Koordinatensystem", "begriff": "Lage eines Punktes", "frage": "Wodurch ist die Lage eines Punktes im Koordinatensystem festgelegt?", "muster": "Die Lage eines Punktes ist durch seine beiden Koordinaten (ein Zahlenpaar) eindeutig bestimmt, z. B. P(3|2).", "m": ["Koordinate / Zahlenpaar / x und y / x y / zwei Zahlen / 2 Zahlen / x Wert / x Koordinate"], "m2": [], "auch": ["zuerst x, dann y", "mit zwei Zahlen, x und y"], "zweifel": [], "verneinung_ok": []}];
+// Bewertung Version 4 – gleiche Logik wie Werkzeug_Version4/bewertung.py
+const WEISS_NICHT = ["weiss nicht","weis nicht","keine ahnung","kein plan","vergessen","kp"];
+const VERNEINUNG = ["nicht","nich","nichts","uicht","nlcht","niht","nicth","nihct","kein","keine","keinen","keiner","keines","nie","niemals"];
+function norm(s){
+  s = s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+  s = s.replace(/[^a-z0-9]+/g," ").replace(/([0-9])([a-z])/g,"$1 $2").replace(/([a-z])([0-9])/g,"$1 $2").replace(/([a-z])\1+/g,"$1");
+  return " " + s.trim() + " ";
+}
+function lev(a,b){
+  if (Math.abs(a.length-b.length)>2) return 9;
+  const d=[]; for(let i=0;i<=a.length;i++){ d.push(new Array(b.length+1).fill(0)); d[i][0]=i; }
+  for(let j=0;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]?1:0));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+  return d[a.length][b.length];
+}
+function hat(ans, alt){
+  const a = norm(alt).trim();
+  if (!a) return false;
+  if (a.length<=3){
+    if (alt.toLowerCase().replace(/[^a-z0-9]/g,"").length>3) return ans.includes(" "+a);
+    return ans.includes(" "+a+" ");
+  }
+  if (ans.includes(a)) return true;
+  if (a.length>=7 && ans.split(" ").join("").includes(a.split(" ").join(""))) return true;
+  if (a.length<5) return false;
+  const tol = a.length<10?1:2, n=a.split(" ").length, w=ans.trim().split(" ");
+  if (a.length<7){
+    if (n!==1) return false;
+    return w.some(x=>x.length>=a.length && Math.min(...[a.length-1,a.length,a.length+1].map(L=>lev(a,x.slice(0,L))))<=1);
+  }
+  for (const k of [n,n+1]) for(let i=0;i<=w.length-k;i++){
+    const win = k===n ? w.slice(i,i+k).join(" ") : w.slice(i,i+k).join("");
+    for(let L=a.length-1;L<a.length+3;L++) if (lev(a,win.slice(0,L))<=tol) return true; }
+  return false;
+}
+function gruppeOk(ans,g){ return g.split(" / ").some(x=>hat(ans,x)); }
+function bewerte(v, antwort){
+  let ans = norm(antwort);
+  if (!v.begriff.startsWith("Teilbarkeitsregel")){
+    const b = norm(v.begriff).trim();
+    ans = ans.split(" "+b+" ").join(" ").split(" "+b).join(" ");
+  }
+  if (!ans.trim()) return ["falsch","leer"];
+  if (ans.trim().split(" ").length<=4 && WEISS_NICHT.some(x=>ans.includes(" "+norm(x).trim()+" "))) return ["falsch","weiß nicht"];
+  for (const z of v.zweifel) if (hat(ans,z)) return ["Zweifel","enthält „"+z+"“"];
+  const erl = v.verneinung_ok||[];
+  for (const z of VERNEINUNG) if (!erl.includes(z) && ans.includes(" "+z+" ")) return ["Zweifel","Verneinung „"+z+"“"];
+  if (ans.includes(" nicht")) return ["Zweifel","Verneinung „nicht…“"];
+  for (const a of v.auch) if (ans.includes(norm(a).trim())) return ["richtig","Auch richtig: "+a];
+  const fehl = v.m.filter(g=>!gruppeOk(ans,g));
+  if (!fehl.length) return ["richtig","alle Merkmale"];
+  if (v.m2.length && v.m2.every(g=>gruppeOk(ans,g))) return ["richtig","andere Lösung"];
+  if (v.m.length>=3 && fehl.length===1) return ["Zweifel","knapp: nur „"+fehl[0].split(" / ")[0]+" …“ fehlt"];
+  const zahlen = (ans.match(/\b\d+\b/g)||[]).length;
+  if (zahlen>=3 && ans.trim().split(" ").length<=12) return ["Zweifel","nur Zahlenbeispiel"];
+  return ["falsch","fehlt: "+fehl.map(g=>g.split(" / ")[0]+" …").join(" | ")];
+}
+{
+const $=id=>document.getElementById(id);
+const KEY="m2cd_auswertung_probe_v1";
+const ID={}; for(const v of V) ID[v.id]=v;
+let P=[]; try{P=JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){$("speicher").hidden=false;}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const Z={richtig:"✓ richtig",falsch:"✗ falsch",Zweifel:"? gelb"};
+const urteil=u=>'<span class="urteil '+u+'">'+Z[u]+'</span>';
+// Einfügen: jede Zeile mit M2CD-PROBE
+$("einlesen").onclick=()=>{
+  let neu=0,doppelt=0; const da=new Set(P.map(p=>p.schluessel));
+  $("eingabe").value.split(/\r?\n/).forEach(z=>{
+    const s=z.indexOf("M2CD-PROBE"); if(s<0) return;
+    const t=z.slice(s).split(" | "); const datum=(t[1]||"").trim();
+    const teile=t.slice(2).filter(x=>x.includes(" ~ "));
+    teile.forEach((teil,k)=>{ const m=teil.split(" ~ "); const id=(m[0]||"").trim(); if(!ID[id]) return;
+      const antwort=(m.slice(1).join(" ~ ")||"").trim().replace(/"+$/,"");
+      const schluessel=z.slice(s).trim()+"#"+k; if(da.has(schluessel)){doppelt++;return;}
+      da.add(schluessel); P.push({schluessel,datum,id,antwort:antwort==="(leer)"?"":antwort,lk:""}); neu++; });
+  });
+  sichern(); $("meldung").textContent=neu+" Antworten übernommen"+(doppelt?", "+doppelt+" waren schon da":"")+"."; $("eingabe").value=""; zeige();
+};
+function zeige(){
+  const offen=P.filter(p=>!p.lk);
+  if(offen.length){ const p=offen[0], v=ID[p.id];
+    $("bewerten").innerHTML='<div class="karte"><div class="klein">Noch '+offen.length+' zu bewerten · '+esc(p.datum)+'</div><h2>'+esc(v.frage)+'</h2><p>„'+esc(p.antwort||"(leer)")+'“</p>'+
+      '<div class="zeile"><button data-l="richtig">richtig</button><button data-l="falsch">falsch</button></div><p class="klein">Bewerte selbst. Was die App sagt, siehst du erst danach in der Liste.</p></div>';
+    $("bewerten").querySelectorAll("button").forEach(b=>b.onclick=()=>{p.lk=b.dataset.l;sichern();zeige();});
+  } else $("bewerten").innerHTML=P.length?'<p>Alle Antworten sind bewertet.</p>':'';
+  const runden=[...new Set(P.map(p=>p.datum))].sort(); const f=$("filter"); const alt=f.value;
+  f.innerHTML='<option value="">alle Tage</option>'+runden.map(r=>'<option>'+esc(r)+'</option>').join(""); f.value=runden.includes(alt)?alt:"";
+  const L=P.filter(p=>p.lk&&(!f.value||p.datum===f.value)).map(p=>{const [u,g]=bewerte(ID[p.id],p.antwort);return {...p,app:u,grund:g};});
+  const zw=L.filter(p=>p.app==="Zweifel"), fe=L.filter(p=>p.app!=="Zweifel"&&p.app!==p.lk);
+  const streng=fe.filter(p=>p.app==="falsch").length, n=L.length, q=n?fe.length/n:0;
+  $("zahlen").innerHTML=n?'<div class="karte">Bewertet: <b>'+n+'</b><br>Gleich wie du: <b>'+(n-fe.length-zw.length)+'</b><br>Gelb (du entscheidest, kein Fehler): <b>'+zw.length+'</b> ('+Math.round(100*zw.length/n)+' %)<br>Anders als du: <b>'+fe.length+'</b> (App zu streng: '+streng+', zu mild: '+(fe.length-streng)+')<br>Ziel höchstens 1 von 20 (5 %): <b>'+(100*q).toFixed(1).replace(".",",")+' %</b> '+(n>=20?(q<=.05?'→ <b>erfüllt</b>':'→ <b>nicht erfüllt</b>'):'<span class="klein">(ab 20 Antworten aussagekräftig)</span>')+'</div>':'';
+  $("liste").innerHTML=n?'<table><tr><th>Tag</th><th>Begriff</th><th>Antwort</th><th>App</th><th>Du</th><th></th></tr>'+L.slice().reverse().map(p=>'<tr><td>'+esc(p.datum)+'</td><td>'+esc(ID[p.id].begriff)+'</td><td>'+esc(p.antwort)+'</td><td>'+urteil(p.app)+'<br><span class="klein">'+esc(p.grund)+'</span></td><td>'+urteil(p.lk)+'<br><button class="klein um" data-s="'+esc(p.schluessel)+'">ändern</button></td><td>'+(p.app!=="Zweifel"&&p.app!==p.lk?'<span class="abw">ANDERS</span>':'')+'</td></tr>').join("")+'</table>':'';
+  $("liste").querySelectorAll(".um").forEach(b=>b.onclick=()=>{const p=P.find(x=>x.schluessel===b.dataset.s); p.lk=p.lk==="richtig"?"falsch":"richtig"; sichern(); zeige();});
+}
+$("filter").onchange=zeige;
+$("kopieren").onclick=async()=>{
+  const t=["datum\tid\tbegriff\tantwort\tapp\tgrund\tlk"].concat(P.filter(p=>p.lk).map(p=>{const [u,g]=bewerte(ID[p.id],p.antwort);return [p.datum,p.id,ID[p.id].begriff,p.antwort,u,g,p.lk].join("\t");})).join("\n");
+  try{await navigator.clipboard.writeText(t);$("meldung").textContent="Protokoll kopiert (ohne Namen). Du kannst es Claude schicken.";}
+  catch(e){$("eingabe").value=t;$("eingabe").select();$("meldung").textContent="Bitte den markierten Text oben selbst kopieren.";}
+};
+$("loeschen1").onclick=()=>{$("loeschen2").hidden=false;};
+$("loeschen2").onclick=()=>{P=[];sichern();$("loeschen2").hidden=true;zeige();};
+zeige();
+}
+</script></body></html>
