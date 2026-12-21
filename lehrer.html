@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<title>MatheWortschatz 2CD – Lehrer-Übersicht</title>
+<style>
+@font-face{font-family:"Dancing Script";src:url(schrift_dancing.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:"Nunito";src:url(schrift_nunito.woff2) format("woff2");font-weight:200 1000}
+:root{--ink:#14295E;--hand:#1B2F7A;--gelb:#F4CC59;--rot:#A43132;--gruen:#2E6B33;--F:"Nunito",system-ui,sans-serif;--HW:"Dancing Script",cursive}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:500 17px/1.45 var(--F);background:#FCF8EE;background-image:repeating-linear-gradient(to bottom,transparent 0 30px,#CFE0F1 30px 31.5px);padding:10px 18px 60px}
+.seite{max-width:1250px;margin:0 auto}
+h1{font:600 40px/1.2 var(--HW);color:var(--hand);margin:4px 0}
+h2{font:600 32px/1.2 var(--HW);color:var(--hand);margin:14px 0 6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+nav button,.k{font:800 16px var(--F);color:var(--ink);background:#FFFDF7;border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+nav button[aria-current="true"],.k.voll{background:var(--ink);color:#fff}
+.k:disabled{opacity:.45;cursor:default}
+.box{background:#FFFDF7;border:2.5px solid var(--ink);border-radius:18px;padding:12px 18px;margin:10px 0}
+.zeile{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.klein{font-size:14px}
+.warnung{background:#fff;border:3px solid var(--rot);color:var(--rot);border-radius:12px;padding:8px 14px;margin:8px 0;font-weight:800}
+.warnung ul{margin:4px 0 0;font-weight:500}
+.gut{background:#fff;border:3px solid var(--gruen);color:var(--gruen);border-radius:12px;padding:8px 14px;margin:8px 0;font-weight:800}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
+th,td{border:1px solid #9aa9c4;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#E6EDF7;position:sticky;top:0}
+.ur{font:800 14px var(--F);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer;white-space:nowrap;background:#fff;min-height:34px}
+.ur.richtig{background:#E3F2DF;border-color:var(--gruen)}.ur.falsch{background:#F8E1DE;border-color:var(--rot)}.ur.Zweifel{background:#FFF3C4;border-color:#9A7400}
+.ur.geaendert{box-shadow:0 0 0 3px var(--gelb)}
+.punkte{font:900 20px var(--F);text-align:center}
+.code-gross{font:900 clamp(44px,9vw,120px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;margin:10px 0}
+.qr{width:260px;max-width:100%;background:#fff;padding:6px;border:2px solid var(--ink);border-radius:10px}
+.qr svg{display:block;width:100%;height:auto}
+label{cursor:pointer}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:110px;font:14px ui-monospace,Menlo,monospace}
+.begriffe{columns:3 260px;margin:6px 0}
+.begriffe label{display:block;break-inside:avoid;padding:2px 0}
+.balken{height:24px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.balken div{height:100%;background:var(--gelb)}
+#beamer{position:fixed;inset:0;background:#FCF8EE;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px}
+#beamer[hidden]{display:none}
+#beamer .qr{width:min(40vh,380px)}
+.antwort{max-width:280px}
+.lernweg{position:relative;width:100%;aspect-ratio:2/1;border-radius:20px;overflow:hidden}
+.lernweg>img{position:absolute;inset:0;width:100%;height:100%}
+.schild{position:absolute;transform:translate(-50%,-50%);background:url(bild_schild.png) center/100% 100% no-repeat;padding-bottom:1.6%!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 1.6%;font:900 clamp(10px,1.45vw,19px)/1.12 var(--F);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.schild small{font:800 clamp(9px,1.25vw,15px) var(--F)}
+.punkt{position:absolute;transform:translate(-50%,-50%);width:5.4%;aspect-ratio:1;border-radius:50%;background:#fff;border:clamp(3px,.6vw,7px) solid var(--ink);display:flex;align-items:center;justify-content:center}
+.punkt.fertig{background:#2E8B3E;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.punkt.hier{border-color:#2F6BD8}
+.hierbist{position:absolute;transform:translate(-50%,0);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 16px;font:600 clamp(13px,2vw,28px) var(--HW);white-space:nowrap}
+.lernweg>img.wegtier{inset:auto;left:1.5%;bottom:4%;width:12%;height:auto}
+#beamer .lernweg{width:min(96vw,170vh);flex:none}
+.podest{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:10px 0}
+.podest div{background:#FFFDF7;border:3px solid var(--ink);border-radius:16px 16px 0 0;width:min(22vw,240px);text-align:center;padding:10px;font:800 26px var(--F)}
+.podest .p1{height:260px;background:#FFF1C2}.podest .p2{height:200px}.podest .p3{height:160px}
+.podest b{display:block;font-size:56px;color:var(--hand)}
+.uhr-gross{font:900 min(22vw,200px)/1 var(--F);color:var(--hand)}
+@media print{nav,.k,.nichtdrucken{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="seite">
+<h1>MatheWortschatz <span id="klasse">2CD</span> – Lehrer-Übersicht</h1>
+<nav id="nav">
+  <button data-v="start">Start</button>
+  <button data-v="wh">Wiederholung freischalten</button>
+  <button data-v="live">Live-Runde</button>
+  <button data-v="laden">Ergebnisse laden</button>
+  <button data-v="auswertung">Auswertung Wiederholung</button>
+  <button data-v="verlauf">Verlauf</button>
+  <button data-v="lk">Lernkartei</button>
+  <button data-v="sicher">Sicherungen</button>
+  <button data-v="einst">Einstellungen</button>
+  <button data-v="link">Link und QR-Code</button>
+</nav>
+<div id="warn"></div>
+<main id="main"></main>
+</div>
+<div id="beamer" hidden></div>
+<script src="vokabeln.js"></script>
+<script src="einstellungen.js"></script>
+<script src="bewertung.js"></script>
+<script src="gemeinsam.js"></script>
+<script>
+var QR = (function () {
+  var TAB = { // Version: [EC-Codewörter je Block, [Anzahl, Datenwörter], ...]
+    1: [10, [1, 16]], 2: [16, [1, 28]], 3: [26, [1, 44]], 4: [18, [2, 32]], 5: [24, [2, 43]],
+    6: [16, [4, 27]], 7: [18, [4, 31]], 8: [22, [2, 38], [2, 39]], 9: [22, [3, 36], [2, 37]], 10: [26, [4, 43], [1, 44]]
+  };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+  function gfMul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 0xFF; }
+  function rsDivisor(deg) { var r = [], i, j, root = 1; for (i = 0; i < deg - 1; i++) r.push(0); r.push(1); for (i = 0; i < deg; i++) { for (j = 0; j < r.length; j++) { r[j] = gfMul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = gfMul(root, 2); } return r; }
+  function rsRest(data, div) { var r = div.map(function () { return 0; }); data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= gfMul(c, f); }); }); return r; }
+  function utf8(s) { var u = unescape(encodeURIComponent(s)), a = []; for (var i = 0; i < u.length; i++) a.push(u.charCodeAt(i)); return a; }
+  function kapazitaet(v) { var t = TAB[v], n = 0; for (var i = 1; i < t.length; i++) n += t[i][0] * t[i][1]; return n; }
+  function erzeuge(text) {
+    var daten = utf8(text), v, cap;
+    for (v = 1; v <= 10; v++) { cap = kapazitaet(v); if (4 + 8 + daten.length * 8 <= cap * 8) break; }
+    if (v > 10) throw new Error('Link zu lang für den QR-Code.');
+    var bits = [];
+    function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    put(4, 4); put(daten.length, 8); daten.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    var cw = []; for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+    for (var p = 0; cw.length < cap; p++) cw.push(p % 2 ? 0x11 : 0xEC);
+    var t = TAB[v], ecLen = t[0], div = rsDivisor(ecLen), bloecke = [], ecs = [], pos = 0;
+    for (var g = 1; g < t.length; g++) for (var k = 0; k < t[g][0]; k++) { var bl = cw.slice(pos, pos + t[g][1]); pos += t[g][1]; bloecke.push(bl); ecs.push(rsRest(bl, div)); }
+    var alle = [], max = Math.max.apply(null, bloecke.map(function (b) { return b.length; }));
+    for (i = 0; i < max; i++) bloecke.forEach(function (b) { if (i < b.length) alle.push(b[i]); });
+    for (i = 0; i < ecLen; i++) ecs.forEach(function (e) { alle.push(e[i]); });
+    var n = 17 + 4 * v, M = [], F = [];
+    for (i = 0; i < n; i++) { M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false)); }
+    function setF(x, y, d) { M[y][x] = d; F[y][x] = true; }
+    function finder(x, y) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= n || yy >= n) continue; var d = Math.max(Math.abs(dx), Math.abs(dy)); setF(xx, yy, d !== 2 && d !== 4); } }
+    for (i = 0; i < n; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+    var al = ALIGN[v];
+    al.forEach(function (ay, ai) { al.forEach(function (ax, aj) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === al.length - 1) || (ai === al.length - 1 && aj === 0)) return;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) setF(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }); });
+    function format(maske) {
+      var d = (0 << 3) | maske, r = d; for (var q = 0; q < 10; q++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var b = ((d << 10) | r) ^ 0x5412;
+      function bit(i) { return ((b >>> i) & 1) !== 0; }
+      for (var q2 = 0; q2 <= 5; q2++) setF(8, q2, bit(q2));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (q2 = 9; q2 < 15; q2++) setF(14 - q2, 8, bit(q2));
+      for (q2 = 0; q2 < 8; q2++) setF(n - 1 - q2, 8, bit(q2));
+      for (q2 = 8; q2 < 15; q2++) setF(8, n - 15 + q2, bit(q2));
+      setF(8, n - 8, true);
+    }
+    format(0);
+    if (v >= 7) {
+      var r = v; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      var vb = (v << 12) | r;
+      for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) !== 0, a = n - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bt); setF(c, a, bt); }
+    }
+    var bi = 0;
+    for (var right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < n; vert++) for (j = 0; j < 2; j++) {
+        var x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
+        if (!F[y][x] && bi < alle.length * 8) { M[y][x] = ((alle[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; }
+      }
+    }
+    function maskeAn(mk, x, y) {
+      switch (mk) { case 0: return (x + y) % 2 === 0; case 1: return y % 2 === 0; case 2: return x % 3 === 0; case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; case 5: return x * y % 2 + x * y % 3 === 0;
+        case 6: return (x * y % 2 + x * y % 3) % 2 === 0; default: return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+    }
+    function anwenden(mk) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && maskeAn(mk, x, y)) M[y][x] = !M[y][x]; }
+    function strafe() {
+      var s = 0, x, y, run, dunkel = 0;
+      for (y = 0; y < n; y++) { run = 1; for (x = 1; x < n; x++) { if (M[y][x] === M[y][x - 1]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; } }
+      for (x = 0; x < n; x++) { run = 1; for (y = 1; y < n; y++) { if (M[y][x] === M[y - 1][x]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; } }
+      for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) { var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) s += 3; }
+      var muster = [true, false, true, true, true, false, true];
+      function passt(get) { for (var k = 0; k < 7; k++) if (get(k) !== muster[k]) return false; return true; }
+      for (y = 0; y < n; y++) for (x = 0; x + 6 < n; x++) if (passt(function (k) { return M[y][x + k]; })) s += 40;
+      for (x = 0; x < n; x++) for (y = 0; y + 6 < n; y++) if (passt(function (k) { return M[y + k][x]; })) s += 40;
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (M[y][x]) dunkel++;
+      s += Math.floor(Math.abs(dunkel * 20 - n * n * 10) / (n * n)) * 10;
+      return s;
+    }
+    var beste = 0, min = Infinity;
+    for (var mk = 0; mk < 8; mk++) { anwenden(mk); format(mk); var st = strafe(); if (st < min) { min = st; beste = mk; } anwenden(mk); }
+    anwenden(beste); format(beste);
+    return M;
+  }
+  function svg(text, rand) {
+    var M = erzeuge(text), n = M.length, r = rand === undefined ? 4 : rand, d = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) d += 'M' + (x + r) + ' ' + (y + r) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * r) + ' ' + (n + 2 * r) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+  return { svg: svg };
+})();
+
+
+(function () {
+'use strict';
+var main = document.getElementById('main');
+if (!window.MLK || !window.VOKABELN) { main.innerHTML = '<div class="warnung">Es fehlt eine Datei (vokabeln.js, gemeinsam.js oder bewertung.js). Bitte alle Dateien hochladen.</div>'; return; }
+var M = MLK, esc = M.esc, E = M.einstellungen(), V = window.VOKABELN, KAP = window.KAPITEL, ID = {};
+V.forEach(function (v) { ID[v.id] = v; });
+document.getElementById('klasse').textContent = E.klasse || '2CD';
+function $(id) { return document.getElementById(id); }
+function kapName(k) { for (var i = 0; i < KAP.length; i++) if (KAP[i].k === k) return KAP[i].name; return k; }
+function appLink() { var u = location.href.split('#')[0].split('?')[0]; return /lehrer\.html$/.test(u) ? u.replace(/lehrer\.html$/, '') : u.replace(/[^\/]*$/, ''); }
+function qr(text) { try { return QR.svg(text, 3); } catch (e) { return '<p class="klein">QR-Code zu lang.</p>'; } }
+function datumKurz(d) { return d ? d.getDate() + '.' + (d.getMonth() + 1) + '. ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : ''; }
+function herunterladen(name, inhalt, typ) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(inhalt instanceof Blob ? inhalt : new Blob([inhalt], { type: typ })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function kopieren(text, knopf) {
+  function ok() { if (knopf) { var t = knopf.textContent; knopf.textContent = 'Kopiert!'; setTimeout(function () { knopf.textContent = t; }, 1500); } }
+  function alt() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, alt); else alt();
+}
+function warnung() {
+  var P = M.einstellungsProbleme();
+  $('warn').innerHTML = P.length ? '<div class="warnung">Achtung, die Einstellungen sind nicht in Ordnung. Die Kinder können so vielleicht nicht abgeben. Im Reiter „Einstellungen“ eine neue einstellungen.js erzeugen und hochladen.<ul>' + P.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' : '';
+  return P;
+}
+
+/* ---------- Dateien lesen (aus der Physik-Vorlage übernommen) ---------- */
+function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+async function entpacke(buf, wanted) {
+  var b = new Uint8Array(buf), eocd = -1, i;
+  for (i = b.length - 22; i >= Math.max(0, b.length - 70000); i--) if (u32(b, i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('Das ist keine gültige Excel-Datei.');
+  var anz = u16(b, eocd + 10), off = u32(b, eocd + 16), out = {}, dec = new TextDecoder('utf-8');
+  for (i = 0; i < anz; i++) {
+    var meth = u16(b, off + 10), csize = u32(b, off + 20), nlen = u16(b, off + 28), xlen = u16(b, off + 30), clen = u16(b, off + 32), lho = u32(b, off + 42);
+    var name = dec.decode(b.subarray(off + 46, off + 46 + nlen)); off += 46 + nlen + xlen + clen;
+    if (!wanted.test(name)) continue;
+    var start = lho + 30 + u16(b, lho + 26) + u16(b, lho + 28), roh = b.subarray(start, start + csize);
+    if (meth === 0) out[name] = dec.decode(roh);
+    else if (meth === 8) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('Dieser Browser kann Excel-Dateien nicht öffnen. Bitte die Tabelle kopieren und unten einfügen.');
+      out[name] = await new Response(new Blob([roh]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    }
+  }
+  return out;
+}
+function spalteNr(ref) { var m = ref.match(/^[A-Z]+/)[0], n = 0; for (var i = 0; i < m.length; i++) n = n * 26 + m.charCodeAt(i) - 64; return n - 1; }
+async function liesXlsx(buf) {
+  var f = await entpacke(buf, /^xl\/(sharedStrings\.xml|worksheets\/sheet\d+\.xml)$/), P = new DOMParser(), ss = [];
+  if (f['xl/sharedStrings.xml']) {
+    var sd = P.parseFromString(f['xl/sharedStrings.xml'], 'application/xml');
+    Array.prototype.forEach.call(sd.getElementsByTagName('si'), function (si) { var t = ''; Array.prototype.forEach.call(si.getElementsByTagName('t'), function (x) { t += x.textContent; }); ss.push(t); });
+  }
+  var blatt = Object.keys(f).filter(function (k) { return /sheet\d+\.xml$/.test(k); }).sort()[0];
+  if (!blatt) throw new Error('In der Excel-Datei wurde keine Tabelle gefunden.');
+  var d = P.parseFromString(f[blatt], 'application/xml'), rows = [];
+  Array.prototype.forEach.call(d.getElementsByTagName('row'), function (r) {
+    var z = [];
+    Array.prototype.forEach.call(r.getElementsByTagName('c'), function (c) {
+      var t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], w = '';
+      if (t === 's') w = ss[+v.textContent] || '';
+      else if (t === 'inlineStr') { var is = c.getElementsByTagName('t'); for (var j = 0; j < is.length; j++) w += is[j].textContent; }
+      else if (v) w = v.textContent;
+      z[spalteNr(c.getAttribute('r'))] = w;
+    });
+    for (var j = 0; j < z.length; j++) if (z[j] == null) z[j] = '';
+    rows.push(z);
+  });
+  return rows;
+}
+function liesText(t) {
+  t = t.replace(/\r\n?/g, '\n');
+  var erste = t.split('\n')[0], trenn = erste.indexOf('\t') >= 0 ? '\t' : (erste.split(';').length > erste.split(',').length ? ';' : ',');
+  var rows = [], z = [], f = '', q = false, i, ch;
+  for (i = 0; i < t.length; i++) {
+    ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; continue; }
+    if (ch === '"' && f === '') q = true; else if (ch === trenn) { z.push(f); f = ''; } else if (ch === '\n') { z.push(f); rows.push(z); z = []; f = ''; } else f += ch;
+  }
+  if (f !== '' || z.length) { z.push(f); rows.push(z); }
+  return rows.filter(function (r) { return r.some(function (x) { return String(x).trim(); }); });
+}
+function excelDatum(v) {
+  if (v === '' || v == null) return null;
+  if (/^\d+(\.\d+)?$/.test(String(v))) return new Date(Math.round((+v - 25569) * 86400000) + new Date().getTimezoneOffset() * 60000);
+  var m = String(v).match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})\D+(\d{1,2}):(\d{2})/);
+  if (m) return new Date(+(m[3].length === 2 ? '20' + m[3] : m[3]), m[2] - 1, +m[1], +m[4], +m[5]);
+  var d = new Date(v); return isNaN(d) ? null : d;
+}
+
+/* ---------- Abgaben auswerten ---------- */
+var DATEN = null;
+function echt(s) { var p = s.match(/^(.*) \| Prüfcode:\s*([0-9a-z]+)\s*$/); return !!(p && M.pruefcode(p[1]) === p[2]); }
+function zahl(re, s) { var m = s.match(re); return m ? +m[1] : null; }
+function lesLK(s) {
+  var e = { typ: 'LK', sterne: zahl(/Sterne:\s*(\d+)/, s), abz: zahl(/Abzeichen:\s*(\d+)/, s), arbeit: zahl(/in Arbeit:\s*(\d+)/, s), antw: zahl(/Antworten:\s*(\d+)/, s),
+    quote: zahl(/richtig:\s*(\d+)\s*%/, s), tage: zahl(/Lerntage:\s*(\d+)/, s), kap: {}, schwierig: [], stufen: (s.match(/Stufen:\s*([^|]+)/) || [])[1] || '' };
+  var w = s.match(/Sterne Woche (\d{4}-W\d{2}):\s*(\d+)/); e.woche = w ? w[1] : ''; e.sterneWoche = w ? +w[2] : 0;
+  var k = s.match(/Begriffe sicher:\s*(\d+)\s*von\s*(\d+)/); e.sicher = k ? +k[1] : 0; e.gesamt = k ? +k[2] : 0;
+  var re = /Kapitel ([A-Z]):\s*(\d+)\s*%/g, m; while ((m = re.exec(s))) e.kap[m[1]] = +m[2];
+  var sw = s.match(/Schwierig:\s*([A-Z0-9,]*)/); if (sw) e.schwierig = sw[1].split(',').filter(Boolean);
+  return e;
+}
+function lesLIVE(s) {
+  var e = { typ: 'LIVE', code: (s.match(/Code:\s*(\S+)/) || [])[1] || '', datum: (s.match(/Datum:\s*(\S+)/) || [])[1] || '',
+    sterne: zahl(/Sterne:\s*(\d+)/, s) || 0, karten: zahl(/Karten:\s*(\d+)/, s) || 0, richtig: zahl(/richtig:\s*(\d+)/, s) || 0 };
+  var r = M.liveCodeLesen(e.code); e.info = r.fehler ? null : r; return e;
+}
+function lesWH(s) {
+  var e = { typ: 'WH', items: [] };
+  s.split(' | ').forEach(function (t) {
+    var m;
+    if ((m = t.match(/^Code:\s*(\S+)/))) e.code = m[1];
+    else if ((m = t.match(/^Datum:\s*(\S+)/))) e.datum = m[1];
+    else if ((m = t.match(/^App:\s*(.*)$/))) e.app = m[1].split(',');
+    else if ((m = t.match(/^Zeit:\s*(.*)$/))) e.dauer = m[1];
+    else if ((m = t.match(/^([A-Z]{1,3}\d{2}) ~ (.*)$/))) e.items.push({ id: m[1], antwort: m[2] === '(leer)' ? '' : m[2] });
+  });
+  var r = M.whCodeLesen(e.code || ''); e.info = r.fehler ? null : r;
+  e.basis = r.fehler ? 'unbekannt-' + e.code : r.basis; e.nachhol = !r.fehler && r.nachhol;
+  e.items.forEach(function (it) { var v = ID[it.id]; it.bew = v ? bewerte(v, it.antwort) : ['Zweifel', 'Begriff unbekannt']; });
+  return e;
+}
+function auswerten(rows) {
+  if (!rows.length) throw new Error('Die Tabelle ist leer.');
+  var kopf = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  function finde(n) { for (var j = 0; j < n.length; j++) for (var i = 0; i < kopf.length; i++) if (kopf[i] === n[j]) return i; for (j = 0; j < n.length; j++) for (i = 0; i < kopf.length; i++) if (kopf[i].indexOf(n[j]) >= 0) return i; return -1; }
+  var cName = finde(['name']), cMail = finde(['e-mail', 'email']), cZeit = finde(['fertigstellungszeit', 'completion time', 'startzeit', 'start time', 'zeit']), cErg = -1;
+  for (var r = 1; r < rows.length && cErg < 0; r++) for (var i = 0; i < rows[r].length; i++) if (/^\s*"?(LK|WH|LIVE) \|/.test(String(rows[r][i]))) { cErg = i; break; }
+  if (cErg < 0) throw new Error('In dieser Tabelle steht kein Ergebnis der Mathe-App (Text mit „LK |“, „WH |“ oder „LIVE |“). Ist es die richtige Datei aus Microsoft Forms?');
+  var abg = [];
+  rows.slice(1).forEach(function (z, idx) {
+    var s = String(z[cErg] || '').trim().replace(/^"+|"+$/g, ''); if (!/^(LK|WH|LIVE) \|/.test(s)) return;
+    var e = s.indexOf('WH |') === 0 ? lesWH(s) : s.indexOf('LIVE |') === 0 ? lesLIVE(s) : lesLK(s);
+    e.roh = s; e.echt = echt(s); e.reihe = idx;
+    e.name = (cName >= 0 && String(z[cName]).trim()) || (cMail >= 0 && String(z[cMail]).trim()) || ('Abgabe ' + (idx + 1));
+    e.zeit = cZeit >= 0 ? excelDatum(z[cZeit]) : null;
+    var sm = s.match(/Sicherung:\s*(MLK1\.[^\s|]+)/); e.sicherung = sm ? sm[1] : '';
+    abg.push(e);
+  });
+  if (!abg.length) throw new Error('Es wurden keine Abgaben gefunden.');
+  abg.sort(function (a, b) { return (a.zeit && b.zeit) ? a.zeit - b.zeit : a.reihe - b.reihe; });
+  var namen = {}; abg.forEach(function (e) { namen[e.name] = 1; });
+  return { abg: abg, namen: Object.keys(namen).sort(function (a, b) { return a.localeCompare(b, 'de'); }), zeilen: rows.length - 1 };
+}
+function neuesteLK() { var p = {}; DATEN.abg.forEach(function (e) { if (e.typ === 'LK') p[e.name] = e; }); return p; }
+function stunden() {
+  var S = {};
+  DATEN.abg.forEach(function (e) {
+    if (e.typ !== 'WH') return;
+    var s = S[e.basis] || (S[e.basis] = { basis: e.basis, info: e.info, code: e.code, kinder: {} });
+    s.kinder[e.name] = e; // die neueste Abgabe pro Kind zählt
+  });
+  return Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return ((b.info && b.info.tag) || 0) - ((a.info && a.info.tag) || 0); });
+}
+function stundeName(s) {
+  if (!s.info) return 'Unbekannter Code ' + s.code;
+  return M.tagLesbar(s.info.tag) + ' · ' + (s.info.modus ? '4 Begriffe: ' + s.info.ids.map(function (i) { return ID[i] ? ID[i].begriff : i; }).join(', ') : 'zufällig aus ' + s.info.kapitel.map(kapName).join(' und '));
+}
+/* Entscheidungen der Lehrkraft (bleiben in diesem Browser) */
+var EKEY = 'mlk2cd-lehrer-entscheidungen';
+var ENT = {}; try { ENT = JSON.parse(localStorage.getItem(EKEY)) || {}; } catch (e) {}
+function entKey(name, s, id) { return name + '|' + s.basis + '|' + id; }
+function urteilVon(name, s, it) { return ENT[entKey(name, s, it.id)] || it.bew[0]; }
+function punkte(name, s, e) {
+  var p = 0, offen = 0; e.items.forEach(function (it) { var u = urteilVon(name, s, it); if (u === 'richtig') p++; else if (u === 'Zweifel') offen++; });
+  return { p: p, offen: offen, text: p + (offen ? ' + ' + offen + '?' : '') };
+}
+
+/* ---------- Ansichten ---------- */
+var WAHL_STUNDE = null;
+function zeige(v) {
+  Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) { b.setAttribute('aria-current', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+  warnung(); main.innerHTML = '';
+  if ({ auswertung: 1, verlauf: 1, lk: 1, sicher: 1 }[v] && !DATEN) { main.innerHTML = '<div class="box">Zuerst die Excel-Datei aus Forms laden.</div>'; ansichtLaden(); return; }
+  if (BEAMERUHR) { clearInterval(BEAMERUHR); BEAMERUHR = null; }
+  ({ live: ansichtLive, start: ansichtStart, wh: ansichtWH, laden: ansichtLaden, auswertung: ansichtAuswertung, verlauf: ansichtVerlauf, lk: ansichtLK, sicher: ansichtSicher, einst: ansichtEinst, link: ansichtLink })[v]();
+}
+Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) { b.onclick = function () { zeige(b.getAttribute('data-v')); }; });
+
+function ansichtStart() {
+  var P = M.einstellungsProbleme(), proKap = KAP.map(function (k) { return k.name + ': ' + V.filter(function (v) { return v.kap === k.k; }).length + ' Begriffe'; });
+  main.innerHTML = (P.length ? '' : '<div class="gut">Die Einstellungen sind in Ordnung. Die Kinder können abgeben.</div>') +
+    (E.lehrerKennwort ? '' : '<div class="box"><b>Noch kein Kennwort:</b> Jeder, der die Adresse kennt, kann diese Seite öffnen. Im Reiter „Einstellungen“ ein Kennwort festlegen und einstellungen.js hochladen.</div>') +
+    '<div class="box"><h2>So läuft eine Wiederholung</h2><ol>' +
+    '<li><b>Wiederholung freischalten:</b> Code erzeugen und am Beamer zeigen. Die Kinder tippen in der App auf „Wiederholung“ und geben den Code ein.</li>' +
+    '<li>Die Kinder geben über Forms ab. Danach in Forms die Antworten als Excel herunterladen (Pfeil neben „Ergebnisse in Excel öffnen“ → „Kopie herunterladen“).</li>' +
+    '<li><b>Ergebnisse laden:</b> diese Excel-Datei hier auswählen.</li>' +
+    '<li><b>Auswertung Wiederholung:</b> 0/1/2 Punkte je Kind. Gelbe Felder (?) mit einem Tipp entscheiden. Dann „Excel herunterladen“ oder „Punkte kopieren“.</li></ol>' +
+    '<p class="klein">Begriffe in der App: ' + esc(proKap.join(' · ')) + '. Freigeschaltet: ' + esc(String(E.freigeschaltet).split('').map(kapName).join(', ')) + '. App-Version ' + M.APP_VERSION + '.</p>' +
+    '<p class="klein">Diese Seite schickt nichts weg. Die Excel-Datei wird nur hier im Browser gelesen.</p></div>';
+}
+
+/* Wiederholung freischalten */
+function ansichtWH() {
+  var heute = new Date(), iso = heute.getFullYear() + '-' + ('0' + (heute.getMonth() + 1)).slice(-2) + '-' + ('0' + heute.getDate()).slice(-2);
+  var frei = String(E.freigeschaltet || '').split('');
+  main.innerHTML = '<div class="box"><h2>Wiederholung freischalten</h2>' +
+    '<div class="zeile"><label><input type="radio" name="modus" value="0" checked> <b>Alles zufällig</b>: jedes Kind bekommt 2 zufällige Begriffe aus</label></div>' +
+    '<div class="zeile" style="margin-left:28px">' + KAP.map(function (k) { return '<label><input type="checkbox" class="kapwahl" value="' + k.k + '"' + (frei.indexOf(k.k) >= 0 ? ' checked' : '') + '> ' + esc(k.name) + '</label>'; }).join(' ') + '</div>' +
+    '<div class="zeile"><label><input type="radio" name="modus" value="1"> <b>4 Begriffe selbst bestimmen</b>: jedes Kind bekommt 2 davon, in eigener Reihenfolge</label></div>' +
+    '<div class="begriffe" style="margin-left:28px">' + V.map(function (v, i) { return '<label><input type="checkbox" class="bwahl" value="' + i + '"> ' + esc(v.begriff) + ' <span class="klein">(' + esc(v.kap) + ')</span></label>'; }).join('') + '</div>' +
+    '<div class="zeile"><label>Datum: <input type="date" id="datum" value="' + iso + '"></label><label><input type="checkbox" id="nachhol"> Nachhol-Code (gilt 7 Tage ab dem Datum, für Kinder, die gefehlt haben)</label></div>' +
+    '<div class="zeile"><button class="k voll" id="erzeugen">Code erzeugen</button><span id="fehler" class="klein" style="color:var(--rot);font-weight:800"></span></div></div><div id="ergebnis"></div>';
+  Array.prototype.forEach.call(main.querySelectorAll('.bwahl'), function (c) { c.onchange = function () { document.querySelector('input[name=modus][value="1"]').checked = true; }; });
+  $('erzeugen').onclick = function () {
+    var modus = +document.querySelector('input[name=modus]:checked').value, f = '';
+    var kap = Array.prototype.filter.call(main.querySelectorAll('.kapwahl'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    var nr = Array.prototype.filter.call(main.querySelectorAll('.bwahl'), function (c) { return c.checked; }).map(function (c) { return +c.value; });
+    if (modus === 0 && !kap.length) f = 'Bitte mindestens ein Kapitel wählen.';
+    if (modus === 1 && nr.length !== 4) f = 'Bitte genau 4 Begriffe wählen (jetzt: ' + nr.length + ').';
+    var d = $('datum').value.split('-'); if (d.length !== 3) f = 'Bitte ein Datum wählen.';
+    $('fehler').textContent = f; if (f) return;
+    var tag = M.tagNr(new Date(+d[0], +d[1] - 1, +d[2]));
+    var code = M.whCodeBauen({ tag: tag, nachhol: $('nachhol').checked, modus: modus, kapitel: kap, nummern: nr });
+    var r = M.whCodeLesen(code), link = appLink() + '#wh=' + code;
+    var was = modus ? '4 Begriffe: ' + r.ids.map(function (i) { return ID[i].begriff; }).join(', ') : 'zufällig aus ' + r.kapitel.map(kapName).join(' und ');
+    $('ergebnis').innerHTML = '<div class="box" style="text-align:center"><p><b>' + ($('nachhol').checked ? 'Nachhol-Code, gültig ' + M.tagLesbar(tag) + ' bis ' + M.tagLesbar(tag + 7) : 'Gültig nur am ' + M.tagLesbar(tag)) + '</b> · ' + esc(was) + '</p>' +
+      '<div class="code-gross" id="codeText">' + code + '</div><div class="zeile" style="justify-content:center"><div class="qr">' + qr(link) + '</div></div>' +
+      '<p class="klein">Die Kinder öffnen die App über das Symbol am Home-Bildschirm, tippen auf „Wiederholung“ und geben den Code ein. Der QR-Code ist nur ein Notbehelf: Er öffnet die App in Safari, dort fehlt der Lernstand.</p>' +
+      '<div class="zeile" style="justify-content:center"><button class="k voll" id="beamerAn">Groß für den Beamer</button><button class="k" id="kop">Code kopieren</button></div></div>';
+    $('kop').onclick = function () { kopieren(code, this); };
+    $('beamerAn').onclick = function () {
+      var b = $('beamer'); b.hidden = false;
+      b.innerHTML = '<h1 style="font-size:60px">Wiederholung</h1><p style="font-size:26px;margin:0">App über das Symbol öffnen → <b>Wiederholung</b> → Code eingeben</p><div class="code-gross" style="font-size:min(14vw,150px)">' + code + '</div><div class="qr">' + qr(link) + '</div><button class="k" id="beamerAus">Schließen</button>';
+      $('beamerAus').onclick = function () { b.hidden = true; };
+    };
+  };
+}
+
+/* Ergebnisse laden */
+function ansichtLaden() {
+  var d = document.createElement('div');
+  d.innerHTML = '<div class="box"><h2>Ergebnisse laden</h2><p>In Forms: <b>Antworten</b> → Pfeil neben „Ergebnisse in Excel öffnen“ → <b>„Kopie herunterladen“</b>. Diese Datei hier auswählen.</p>' +
+    '<div class="zeile"><input type="file" id="datei" accept=".xlsx,.csv,.txt"></div>' +
+    '<details><summary>Oder: Tabelle kopieren und einfügen</summary><textarea id="text" placeholder="Hier die kopierte Tabelle einfügen (mit Kopfzeile)"></textarea><button class="k" id="einlesen">Einlesen</button></details>' +
+    '<div id="status" role="status"></div></div>';
+  main.appendChild(d);
+  function fertig(rows) {
+    try {
+      DATEN = auswerten(rows); var wh = DATEN.abg.filter(function (e) { return e.typ === 'WH'; }).length, lk = DATEN.abg.filter(function (e) { return e.typ === 'LK'; }).length, lv = DATEN.abg.filter(function (e) { return e.typ === 'LIVE'; }).length, unecht = DATEN.abg.filter(function (e) { return !e.echt; }).length;
+      $('status').innerHTML = '<div class="gut">Geladen: ' + DATEN.abg.length + ' Abgaben von ' + DATEN.namen.length + ' Kindern (' + wh + ' Wiederholungen, ' + lk + ' Lernkartei, ' + lv + ' Live-Runde).</div>' +
+        (unecht ? '<div class="warnung">Bei ' + unecht + ' Abgaben passt der Prüfcode nicht. Der Text wurde vermutlich verändert. Diese Abgaben sind mit ⚠ markiert.</div>' : '') +
+        '<div class="zeile"><button class="k voll" id="zurAusw">Zur Auswertung Wiederholung</button><button class="k" id="zurLK">Zur Lernkartei</button>' + (lv ? '<button class="k" id="zurLive">Zur Live-Siegerehrung</button>' : '') + '</div>';
+      $('zurAusw').onclick = function () { zeige('auswertung'); }; $('zurLK').onclick = function () { zeige('lk'); }; if ($('zurLive')) $('zurLive').onclick = function () { zeige('live'); };
+    } catch (e) { $('status').innerHTML = '<div class="warnung">' + esc(e.message) + '</div>'; }
+  }
+  $('datei').onchange = function () {
+    var f = this.files[0]; if (!f) return; $('status').textContent = 'Lese …';
+    var r = new FileReader();
+    r.onload = function () { if (/\.xlsx$/i.test(f.name)) liesXlsx(r.result).then(fertig, function (e) { $('status').innerHTML = '<div class="warnung">' + esc(e.message) + '</div>'; }); else fertig(liesText(new TextDecoder().decode(r.result))); };
+    r.readAsArrayBuffer(f);
+  };
+  $('einlesen').onclick = function () { fertig(liesText($('text').value)); };
+}
+window.__ladeText = function (t) { DATEN = auswerten(liesText(t)); }; // für den Selbsttest
+
+/* Auswertung Wiederholung */
+function ansichtAuswertung() {
+  var S = stunden();
+  if (!S.length) { main.innerHTML = '<div class="box">In der geladenen Datei gibt es noch keine Wiederholung.</div>'; return; }
+  if (!WAHL_STUNDE || !S.some(function (s) { return s.basis === WAHL_STUNDE; })) WAHL_STUNDE = S[0].basis;
+  var s = S.filter(function (x) { return x.basis === WAHL_STUNDE; })[0], namen = Object.keys(s.kinder).sort(function (a, b) { return a.localeCompare(b, 'de'); });
+  var fehlt = DATEN.namen.filter(function (n) { return !s.kinder[n]; });
+  var h = '<div class="box"><div class="zeile"><label>Stunde: <select id="stunde">' + S.map(function (x) { return '<option value="' + esc(x.basis) + '"' + (x.basis === WAHL_STUNDE ? ' selected' : '') + '>' + esc(stundeName(x)) + ' (' + Object.keys(x.kinder).length + ' Kinder)</option>'; }).join('') + '</select></label></div>' +
+    '<p class="klein">Tippe auf eine Bewertung, um sie zu ändern (richtig ↔ falsch). Gelbe Felder (? prüfen) sind Zweifelsfälle: Die App ist unsicher, du entscheidest. Deine Entscheidungen bleiben in diesem Browser gespeichert.</p>' +
+    '<div class="zeile"><button class="k voll" id="xlsx">Excel herunterladen</button><button class="k" id="kopP">Punkte kopieren (Name und Punkte)</button><button class="k" onclick="window.print()">Drucken</button></div></div>' +
+    '<table><thead><tr><th>Name</th><th>Begriff 1</th><th>Antwort</th><th>Bewertung</th><th>Begriff 2</th><th>Antwort</th><th>Bewertung</th><th>Punkte</th></tr></thead><tbody>';
+  namen.forEach(function (n) {
+    var e = s.kinder[n], p = punkte(n, s, e);
+    h += '<tr><td><b>' + esc(n) + '</b>' + (e.nachhol ? '<br><span class="klein">nachgeholt</span>' : '') + (e.echt ? '' : '<br><span class="klein" style="color:var(--rot)">⚠ Prüfcode</span>') + (e.dauer ? '<br><span class="klein">Zeit ' + esc(e.dauer) + '</span>' : '') + '</td>';
+    for (var i = 0; i < 2; i++) {
+      var it = e.items[i];
+      if (!it) { h += '<td></td><td></td><td></td>'; continue; }
+      var u = urteilVon(n, s, it), ge = !!ENT[entKey(n, s, it.id)];
+      h += '<td>' + esc(ID[it.id] ? ID[it.id].begriff : it.id) + '</td><td class="antwort">' + esc(it.antwort || '(leer)') + '</td>' +
+        '<td><button class="ur ' + u + (ge ? ' geaendert' : '') + '" data-n="' + esc(n) + '" data-id="' + it.id + '">' + (u === 'richtig' ? '✓ richtig' : u === 'falsch' ? '✗ falsch' : '? prüfen') + '</button>' +
+        '<div class="klein">' + (ge ? 'von dir entschieden · App: ' + esc(it.bew[0] === 'Zweifel' ? 'unsicher' : it.bew[0]) : esc(it.bew[1])) + '</div></td>';
+    }
+    h += '<td class="punkte">' + p.text + '</td></tr>';
+  });
+  h += '</tbody></table>';
+  if (fehlt.length) h += '<div class="box"><b>Ohne Abgabe in dieser Stunde</b> (haben sonst schon etwas abgegeben): ' + fehlt.map(esc).join(', ') + '<p class="klein">Für sie im Reiter „Wiederholung freischalten“ einen Nachhol-Code erzeugen (mit denselben Einstellungen und demselben Datum).</p></div>';
+  var gefragt = {}; namen.forEach(function (n) { s.kinder[n].items.forEach(function (it) { gefragt[it.id] = 1; }); });
+  h += '<details class="box"><summary>Musterantworten der gefragten Begriffe</summary>' + Object.keys(gefragt).map(function (id) { return ID[id] ? '<p><b>' + esc(ID[id].begriff) + ':</b> ' + esc(ID[id].muster) + '</p>' : ''; }).join('') + '</details>';
+  main.innerHTML = h;
+  $('stunde').onchange = function () { WAHL_STUNDE = this.value; zeige('auswertung'); };
+  Array.prototype.forEach.call(main.querySelectorAll('.ur'), function (b) {
+    b.onclick = function () {
+      var n = b.getAttribute('data-n'), id = b.getAttribute('data-id'), e = s.kinder[n], it = e.items.filter(function (x) { return x.id === id; })[0], k = entKey(n, s, id);
+      var neu = urteilVon(n, s, it) === 'richtig' ? 'falsch' : 'richtig';
+      if (neu === it.bew[0]) delete ENT[k]; else ENT[k] = neu;
+      try { localStorage.setItem(EKEY, JSON.stringify(ENT)); } catch (x) {}
+      var y = window.scrollY; zeige('auswertung'); window.scrollTo(0, y);
+    };
+  });
+  function tabelle() {
+    var z = [['Name', 'Datum', 'Begriff 1', 'Antwort 1', 'Bewertung 1', 'Begriff 2', 'Antwort 2', 'Bewertung 2', 'Punkte', 'noch offen']];
+    namen.forEach(function (n) { var e = s.kinder[n], p = punkte(n, s, e), r = [n, s.info ? M.tagDatum(s.info.tag) : ''];
+      for (var i = 0; i < 2; i++) { var it = e.items[i]; r.push(it ? (ID[it.id] || {}).begriff || it.id : '', it ? it.antwort : '', it ? urteilVon(n, s, it).replace('Zweifel', 'offen') : ''); }
+      r.push(String(p.p), p.offen ? String(p.offen) : ''); z.push(r); });
+    fehlt.forEach(function (n) { z.push([n, s.info ? M.tagDatum(s.info.tag) : '', '', '', '', '', '', '', 'fehlt', '']); });
+    return z;
+  }
+  $('xlsx').onclick = function () { herunterladen('Wiederholung_' + (s.info ? M.tagDatum(s.info.tag) : 'unbekannt') + '.xlsx', xlsxBauen('Wiederholung', tabelle(), [24, 11, 18, 40, 11, 18, 40, 11, 8, 10])); };
+  $('kopP').onclick = function () { kopieren(tabelle().map(function (r) { return r[0] + '\t' + r[8]; }).join('\n'), this); };
+}
+
+/* Verlauf */
+function ansichtVerlauf() {
+  var S = stunden().slice().reverse();
+  if (!S.length) { main.innerHTML = '<div class="box">Noch keine Wiederholung in der geladenen Datei.</div>'; return; }
+  var h = '<h2>Verlauf je Kind</h2><p class="klein">Punkte je Wiederholung (Lade dafür die ganze Forms-Excel mit allen Wochen.)</p><table><thead><tr><th>Name</th>' + S.map(function (s) { return '<th>' + (s.info ? M.tagLesbar(s.info.tag).replace(/\d{4}$/, '') : '?') + '</th>'; }).join('') + '<th>Schnitt</th></tr></thead><tbody>';
+  DATEN.namen.forEach(function (n) {
+    var sum = 0, anz = 0;
+    h += '<tr><td><b>' + esc(n) + '</b></td>' + S.map(function (s) { var e = s.kinder[n]; if (!e) return '<td class="klein">–</td>'; var p = punkte(n, s, e); sum += p.p; anz++; return '<td class="punkte">' + p.text + '</td>'; }).join('') +
+      '<td class="punkte">' + (anz ? (sum / anz).toFixed(1).replace('.', ',') : '–') + '</td></tr>';
+  });
+  h += '</tbody></table><h2>Welche Begriffe sitzen am schlechtesten?</h2><table><thead><tr><th>Begriff</th><th>gefragt</th><th>richtig</th><th>Anteil richtig</th></tr></thead><tbody>';
+  var st = {};
+  S.forEach(function (s) { Object.keys(s.kinder).forEach(function (n) { s.kinder[n].items.forEach(function (it) { var x = st[it.id] || (st[it.id] = { n: 0, r: 0 }); x.n++; if (urteilVon(n, s, it) === 'richtig') x.r++; }); }); });
+  Object.keys(st).sort(function (a, b) { return st[a].r / st[a].n - st[b].r / st[b].n; }).forEach(function (id) {
+    h += '<tr><td>' + esc(ID[id] ? ID[id].begriff : id) + '</td><td>' + st[id].n + '</td><td>' + st[id].r + '</td><td>' + Math.round(100 * st[id].r / st[id].n) + ' %</td></tr>';
+  });
+  main.innerHTML = h + '</tbody></table>';
+}
+
+/* Lernkartei */
+function ansichtLK() {
+  var P = neuesteLK(), namen = Object.keys(P).sort(function (a, b) { return a.localeCompare(b, 'de'); });
+  if (!namen.length) { main.innerHTML = '<div class="box">Noch keine Lernkartei-Abgabe in der geladenen Datei. Die Kinder geben in der App unter „Mein Fortschritt“ → „Lernstand abgeben“ ab.</div>'; return; }
+  var summe = namen.reduce(function (a, n) { return a + (P[n].sterne || 0); }, 0), ziel = +E.klassenziel || 0;
+  var h = '<div class="box"><h2>Klassenziel</h2><p><b>' + summe + '</b> von ' + ziel + ' Sternen' + (E.klassenzielBelohnung ? ' · Belohnung: ' + esc(E.klassenzielBelohnung) : '') + '</p><div class="balken"><div style="width:' + Math.min(100, ziel ? 100 * summe / ziel : 0) + '%"></div></div></div>' +
+    '<div class="zeile"><button class="k" id="kstand">Klassenstand in die Einstellungen übernehmen</button><button class="k" id="klweg">Klassen-Lernweg für den Beamer</button></div>' +
+    '<div class="zeile"><button class="k voll" id="rang">Rangliste für den Beamer</button><label>nur die ersten <select id="rangN"><option>3</option><option selected>5</option><option>10</option></select></label><label><select id="rangArt"><option value="w">Sterne dieser Woche</option><option value="g">Sterne gesamt</option></select></label></div>' +
+    '<table><thead><tr><th>Name</th><th>Abgabe</th><th>Sterne</th><th>Woche</th><th>sicher</th><th>in Arbeit</th><th>Antworten</th><th>richtig</th><th>Lerntage</th>' + KAP.map(function (k) { return '<th>' + esc(k.name) + '</th>'; }).join('') + '<th>Stufen</th><th>schwierig</th></tr></thead><tbody>';
+  namen.forEach(function (n) { var e = P[n];
+    h += '<tr><td><b>' + esc(n) + '</b>' + (e.echt ? '' : ' <span style="color:var(--rot)">⚠</span>') + '</td><td>' + datumKurz(e.zeit) + '</td><td>' + e.sterne + '</td><td>' + e.sterneWoche + '</td><td>' + e.sicher + ' / ' + e.gesamt + '</td><td>' + e.arbeit + '</td><td>' + e.antw + '</td><td>' + e.quote + ' %</td><td>' + e.tage + '</td>' +
+      KAP.map(function (k) { return '<td>' + (e.kap[k.k] != null ? e.kap[k.k] + ' %' : '') + '</td>'; }).join('') + '<td class="klein">' + esc(e.stufen) + '</td><td class="klein">' + e.schwierig.map(function (i) { return esc(ID[i] ? ID[i].begriff : i); }).join(', ') + '</td></tr>'; });
+  main.innerHTML = h + '</tbody></table><p class="klein">⚠ = Prüfcode passt nicht, der Text wurde vermutlich verändert. Es zählt jeweils die neueste Abgabe eines Kindes. Stufen: E = Eule, L = Löwe, F = Fuchs (gewusste Karten).</p>';
+  $('kstand').onclick = function () { KLASSENSTAND_NEU = summe; zeige('einst'); };
+  $('klweg').onclick = function () { klassenLernweg(namen.map(function (n) { return P[n]; }), FREI_L[0]); };
+  $('rang').onclick = function () {
+    var N = +$('rangN').value, art = $('rangArt').value, wk = M.wocheKey();
+    var L = namen.map(function (n) { var e = P[n]; return { n: n, s: art === 'w' ? (e.woche === wk ? e.sterneWoche : 0) : e.sterne }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, N);
+    var b = $('beamer'); b.hidden = false;
+    b.innerHTML = '<h1 style="font-size:56px">' + (art === 'w' ? 'Sterne dieser Woche' : 'Sterne gesamt') + '</h1><ol style="font:800 34px var(--F)">' + L.map(function (x) { return '<li>' + esc(x.n.split(' ')[0]) + ' · ' + x.s + ' ★</li>'; }).join('') + '</ol><button class="k" id="beamerAus">Schließen</button>';
+    $('beamerAus').onclick = function () { b.hidden = true; };
+  };
+}
+
+/* Sicherungen */
+function ansichtSicher() {
+  var p = {}; DATEN.abg.forEach(function (e) { if (e.sicherung) p[e.name] = e; });
+  var namen = Object.keys(p).sort(function (a, b) { return a.localeCompare(b, 'de'); });
+  var h = '<div class="box"><h2>Sicherungen</h2><p>Hat ein Kind seinen Lernstand verloren (neues iPad, Safari-Daten gelöscht): Sicherungscode kopieren und dem Kind schicken, zum Beispiel im Teams-Chat. Das Kind öffnet die App → <b>„Mein Fortschritt“</b> → <b>„Sicherung einspielen“</b>, fügt den Code ein und tippt zweimal auf „Sicherung einspielen“.</p></div>' +
+    '<table><thead><tr><th>Name</th><th>aus der Abgabe vom</th><th>Sterne</th><th>Karten</th><th></th></tr></thead><tbody>';
+  namen.forEach(function (n, i) { var e = p[n], r = M.sicherungLesen(e.sicherung);
+    h += '<tr><td><b>' + esc(n) + '</b></td><td>' + datumKurz(e.zeit) + ' (' + (e.typ === 'WH' ? 'Wiederholung' : 'Lernkartei') + ')</td><td>' + (r.fehler ? '⚠ ' + esc(r.fehler) : r.sterne) + '</td><td>' + (r.fehler ? '' : Object.keys(r.karten).length) + '</td><td><button class="k" data-i="' + i + '">Code kopieren</button></td></tr>'; });
+  main.innerHTML = h + '</tbody></table>';
+  Array.prototype.forEach.call(main.querySelectorAll('button[data-i]'), function (b) { b.onclick = function () { kopieren(p[namen[+b.getAttribute('data-i')]].sicherung, b); }; });
+}
+
+/* Einstellungen */
+function ansichtEinst() {
+  var frei = String(E.freigeschaltet || '').split('');
+  main.innerHTML = '<div class="box"><h2>Einstellungen</h2><p>Hier ändern, dann <b>„einstellungen.js herunterladen“</b> und die Datei auf GitHub hochladen (die alte wird ersetzt). Nach 1–2 Minuten gilt sie in der App.</p>' +
+    '<p><label>Name der App<br><input type="text" id="e_titel" size="30"></label></p>' +
+    '<p><label>Klasse<br><input type="text" id="e_klasse" size="8"></label></p>' +
+    '<p><label>Forms-Link (vorausgefüllt, mit XXX)<br><input type="text" id="e_link" style="width:100%"></label></p>' +
+    '<p><b>Freigeschaltete Kapitel</b><br>' + KAP.map(function (k) { return '<label><input type="checkbox" class="e_kap" value="' + k.k + '"' + (frei.indexOf(k.k) >= 0 ? ' checked' : '') + '> ' + esc(k.name) + '</label>'; }).join('<br>') + '</p>' +
+    '<p><label>Karten pro Runde (Vokabel-Champion) <input type="number" id="e_runde" min="1" max="50" style="width:80px"></label></p>' +
+    '<p><label>Neue Karten pro Tag <input type="number" id="e_neu" min="1" max="50" style="width:80px"></label></p>' +
+    '<p><label>Klassenziel (Sterne der ganzen Klasse) <input type="number" id="e_ziel" min="0" style="width:110px"></label></p>' +
+    '<p><label>Belohnung beim Klassenziel<br><input type="text" id="e_bel" size="40"></label></p>' +
+    '<p><label>Klassenstand für die App (Sterne der Klasse, leer = nicht anzeigen) <input type="number" id="e_kstand" min="0" style="width:110px"></label><br><span class="klein">Wird in der App unter „Mein Fortschritt“ als Balken gezeigt. Am einfachsten im Reiter „Lernkartei“ mit „Klassenstand in die Einstellungen übernehmen“.</span></p>' +
+    '<p><label><input type="checkbox" id="e_zeit"> In der Wiederholung die Zeit anzeigen</label></p>' +
+    '<p><label>Dauer der Live-Runde in Minuten <input type="number" id="e_live" min="1" max="15" style="width:80px"></label></p>' +
+    '<p><label>Abgabetag (Hinweis in der App) <select id="e_tag">' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'].map(function (t, i) { return '<option value="' + i + '">' + t + '</option>'; }).join('') + '</select></label></p>' +
+    '<p><label>Kennwort für diese Lehrer-Übersicht<br><input type="text" id="e_kw" size="24" autocomplete="off" placeholder="' + (E.lehrerKennwort ? 'leer lassen = bisheriges behalten' : 'neues Kennwort') + '"></label>' +
+    (E.lehrerKennwort ? ' <label><input type="checkbox" id="e_kwweg"> Kennwort entfernen</label>' : '') +
+    '<br><span class="klein">Das Kennwort steht nicht lesbar in der Datei. Es ist nur eine Hürde für Neugierige, kein echter Schutz. Gut merken!</span></p>' +
+    '<div id="e_pruef"></div><div class="zeile"><button class="k voll" id="e_laden">einstellungen.js herunterladen</button><button class="k" id="e_kop">Text kopieren</button></div>' +
+    '<details><summary>Vorschau der Datei</summary><textarea id="e_vor" readonly style="min-height:240px"></textarea></details></div>';
+  $('e_titel').value = E.titel || ''; $('e_klasse').value = E.klasse || ''; $('e_link').value = E.formularLink || ''; $('e_runde').value = E.kartenProRunde; $('e_neu').value = E.neueProTag;
+  $('e_ziel').value = E.klassenziel; $('e_bel').value = E.klassenzielBelohnung || ''; $('e_zeit').checked = !!E.whZeitanzeige;
+  $('e_live').value = E.liveMinuten || 7; $('e_tag').value = String(E.abgabetag == null ? 5 : E.abgabetag);
+  $('e_kstand').value = KLASSENSTAND_NEU != null ? KLASSENSTAND_NEU : (E.klassenstand == null ? '' : E.klassenstand);
+  if (KLASSENSTAND_NEU != null) main.insertAdjacentHTML('afterbegin', '<div class="gut">Klassenstand ' + KLASSENSTAND_NEU + ' Sterne übernommen. Jetzt unten „einstellungen.js herunterladen“ und auf GitHub hochladen.</div>');
+  var kstandAlt = E.klassenstand; KLASSENSTAND_NEU = null;
+  function objekt() {
+    var ksT = $('e_kstand').value.trim(), ks = ksT === '' ? null : Math.max(0, Math.round(+ksT));
+    return { titel: $('e_titel').value.trim() || 'MatheWortschatz', klasse: $('e_klasse').value.trim() || '2CD', formularLink: $('e_link').value.trim(),
+      freigeschaltet: Array.prototype.filter.call(main.querySelectorAll('.e_kap'), function (c) { return c.checked; }).map(function (c) { return c.value; }).join(''),
+      kartenProRunde: Math.round(+$('e_runde').value), neueProTag: Math.round(+$('e_neu').value), klassenziel: Math.max(0, Math.round(+$('e_ziel').value || 0)),
+      klassenzielBelohnung: $('e_bel').value.trim(), klassenstand: ks, klassenstandDatum: ks == null ? '' : (ks === kstandAlt && E.klassenstandDatum ? E.klassenstandDatum : new Date().toLocaleDateString('de-AT')),
+      whZeitanzeige: $('e_zeit').checked, liveMinuten: Math.round(+$('e_live').value), abgabetag: +$('e_tag').value,
+      lehrerKennwort: $('e_kw').value.trim() ? M.kennwortHash($('e_kw').value) : (($('e_kwweg') && $('e_kwweg').checked) ? '' : (E.lehrerKennwort || '')), version: M.APP_VERSION };
+  }
+  function text() { return '/* Einstellungen der Mathe-App ' + objekt().klasse + '. Erzeugt in der Lehrer-Übersicht am ' + new Date().toLocaleDateString('de-AT') + '.\n   Bitte nicht von Hand ändern, sondern dort neu erzeugen und hochladen. */\nwindow.EINSTELLUNGEN = ' + JSON.stringify(objekt(), null, 2) + ';\n'; }
+  function pruefen() {
+    var alt = window.EINSTELLUNGEN; window.EINSTELLUNGEN = objekt(); var P = M.einstellungsProbleme(); window.EINSTELLUNGEN = alt;
+    $('e_pruef').innerHTML = P.length ? '<div class="warnung">So geht es noch nicht:<ul>' + P.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' : '<div class="gut">Alles in Ordnung.</div>';
+    $('e_laden').disabled = !!P.length; $('e_vor').value = text(); return P;
+  }
+  Array.prototype.forEach.call(main.querySelectorAll('input,select'), function (i) { i.oninput = i.onchange = pruefen; });
+  pruefen();
+  $('e_laden').onclick = function () { if (!pruefen().length) herunterladen('einstellungen.js', text(), 'text/javascript'); };
+  $('e_kop').onclick = function () { kopieren(text(), this); };
+}
+
+/* Live-Runde */
+var BEAMERUHR = null, KLASSENSTAND_NEU = null, LETZTER_LIVE = null;
+var FREI_L = String(E.freigeschaltet || '').split('').filter(function (b) { return KAP.some(function (k) { return k.k === b; }); });
+function mmss(sek) { sek = Math.max(0, sek); return Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2); }
+function liveBeamer(r) {
+  var b = $('beamer'), start = M.liveStart(r), ende = start + r.minuten * 60000; b.hidden = false;
+  b.innerHTML = '<h1 style="font-size:56px;margin:0">Live-Runde</h1><p style="font-size:24px;margin:0">App über das Symbol öffnen → <b>Live-Runde</b> → Code eingeben → Stufe wählen → <b>Mitmachen</b></p>' +
+    '<div class="code-gross" style="font-size:min(11vw,120px)">' + r.code + '</div><div id="bstat" style="font:800 34px var(--F)"></div><div class="uhr-gross" id="buhr"></div><button class="k" id="beamerAus">Schließen</button>';
+  function tick() {
+    var jetzt = Date.now();
+    if (jetzt < start) { $('bstat').textContent = 'Start um ' + M.uhrzeit(r.startMin) + ' Uhr · noch'; $('buhr').textContent = mmss(Math.ceil((start - jetzt) / 1000)); }
+    else if (jetzt < ende) { $('bstat').textContent = 'Los geht’s! Noch'; $('buhr').textContent = mmss(Math.ceil((ende - jetzt) / 1000)); }
+    else { $('bstat').innerHTML = 'Zeit ist um! Jetzt <b>„Live-Ergebnis abgeben“</b> und im Formular „Absenden“.'; $('buhr').textContent = '0:00'; clearInterval(BEAMERUHR); BEAMERUHR = null; }
+  }
+  if (BEAMERUHR) clearInterval(BEAMERUHR); tick(); BEAMERUHR = setInterval(tick, 500);
+  $('beamerAus').onclick = function () { b.hidden = true; if (BEAMERUHR) { clearInterval(BEAMERUHR); BEAMERUHR = null; } };
+}
+function liveListe() {
+  var C = {}; if (!DATEN) return C;
+  DATEN.abg.forEach(function (e) { if (e.typ !== 'LIVE' || !e.info) return; var c = C[e.code] || (C[e.code] = { code: e.code, info: e.info, kinder: {} }); var alt = c.kinder[e.name]; if (!alt || e.sterne >= alt.sterne) c.kinder[e.name] = e; });
+  return C;
+}
+function siegerehrung(c) {
+  var L = Object.keys(c.kinder).map(function (n) { return { n: n.split(' ')[0], s: c.kinder[n].sterne, echt: c.kinder[n].echt }; }).sort(function (a, b) { return b.s - a.s; });
+  var platz = []; L.forEach(function (x, i) { x.p = i && x.s === L[i - 1].s ? L[i - 1].p : i + 1; platz.push(x); });
+  var top = platz.filter(function (x) { return x.p <= 5; });
+  var b = $('beamer'); b.hidden = false;
+  var pod = [top.filter(function (x) { return x.p === 2; }), top.filter(function (x) { return x.p === 1; }), top.filter(function (x) { return x.p === 3; })];
+  b.innerHTML = '<h1 style="font-size:60px;margin:0">Siegerehrung Live-Runde</h1>' +
+    '<div class="podest">' + pod.map(function (g, i) { var cls = ['p2', 'p1', 'p3'][i], pl = [2, 1, 3][i]; return g.length ? '<div class="' + cls + '"><b>' + pl + '.</b>' + g.map(function (x) { return esc(x.n) + '<br>' + x.s + ' ★'; }).join('<br>') + '</div>' : ''; }).join('') + '</div>' +
+    (top.filter(function (x) { return x.p > 3; }).length ? '<ol start="4" style="font:800 30px var(--F)">' + top.filter(function (x) { return x.p > 3; }).map(function (x) { return '<li value="' + x.p + '">' + esc(x.n) + ' · ' + x.s + ' ★</li>'; }).join('') + '</ol>' : '') +
+    '<p style="font-size:20px">' + L.length + ' Kinder haben mitgemacht. Toll gemacht, alle!</p><button class="k" id="beamerAus">Schließen</button>';
+  $('beamerAus').onclick = function () { b.hidden = true; };
+}
+function ansichtLive() {
+  var jetzt = new Date();
+  main.innerHTML = '<div class="box"><h2>Live-Runde</h2><p>Alle Kinder spielen gleichzeitig <b>' + (E.liveMinuten || 7) + ' Minuten</b> im Vokabel-Champion. Es zählen nur die Sterne aus dieser Runde. Danach geben alle ab, und du zeigst die besten 5 am Beamer.</p>' +
+    '<p><b>Kapitel:</b> ' + KAP.map(function (k) { return '<label><input type="checkbox" class="lkap" value="' + k.k + '"' + (FREI_L.indexOf(k.k) >= 0 ? ' checked' : '') + '> ' + esc(k.name) + '</label>'; }).join(' ') + '</p>' +
+    '<p><label><b>Start:</b> <select id="lstart"><option value="1">in 1 Minute</option><option value="2" selected>in 2 Minuten</option><option value="3">in 3 Minuten</option><option value="5">in 5 Minuten</option></select></label>' +
+    ' <span class="klein">Die Kinder brauchen etwa eine Minute, um den Code einzugeben. Die Uhren der iPads müssen stimmen (automatische Uhrzeit).</span></p>' +
+    '<div class="zeile"><button class="k voll" id="lerzeugen">Live-Code erzeugen</button><span id="lfehler" class="klein" style="color:var(--rot);font-weight:800"></span></div></div><div id="lerg"></div>' +
+    '<div class="box"><h2>Siegerehrung</h2><div id="sieger"></div></div>';
+  $('lerzeugen').onclick = function () {
+    var kap = Array.prototype.filter.call(main.querySelectorAll('.lkap'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (!kap.length) { $('lfehler').textContent = 'Bitte mindestens ein Kapitel wählen.'; return; }
+    var d = new Date(), startMin = d.getHours() * 60 + d.getMinutes() + (+$('lstart').value);
+    if (startMin >= 1440 - 16) { $('lfehler').textContent = 'So spät am Tag geht keine Live-Runde mehr.'; return; }
+    $('lfehler').textContent = '';
+    var code = M.liveCodeBauen({ tag: M.tagNr(d), startMin: startMin, minuten: +E.liveMinuten || 7, kapitel: kap }), r = M.liveCodeLesen(code);
+    LETZTER_LIVE = r;
+    $('lerg').innerHTML = '<div class="box" style="text-align:center"><p><b>Start ' + M.uhrzeit(r.startMin) + ' Uhr, Ende ' + M.uhrzeit(r.startMin + r.minuten) + ' Uhr</b> · ' + esc(kap.map(kapName).join(' und ')) + '</p>' +
+      '<div class="code-gross">' + code + '</div><div class="zeile" style="justify-content:center"><button class="k voll" id="lbeamer">Groß für den Beamer (mit Countdown)</button><button class="k" id="lkop">Code kopieren</button></div>' +
+      '<p class="klein">Nach dem Ende: in Forms die Excel herunterladen, im Reiter „Ergebnisse laden“ einlesen und hier unten die Siegerehrung zeigen.</p></div>';
+    $('lbeamer').onclick = function () { liveBeamer(r); };
+    $('lkop').onclick = function () { kopieren(code, this); };
+  };
+  var C = liveListe(), codes = Object.keys(C).sort(function (a, b) { var x = C[a].info, y = C[b].info; return (y.tag * 1440 + y.startMin) - (x.tag * 1440 + x.startMin); });
+  if (!DATEN) $('sieger').innerHTML = '<p>Zuerst im Reiter „Ergebnisse laden“ die Forms-Excel einlesen.</p><button class="k" id="zuLaden">Ergebnisse laden</button>';
+  else if (!codes.length) $('sieger').innerHTML = '<p>In der geladenen Datei ist noch keine Live-Runde. Haben alle auf „Absenden“ getippt? Dann die Excel neu herunterladen und laden.</p><button class="k" id="zuLaden">Ergebnisse neu laden</button>';
+  else {
+    $('sieger').innerHTML = '<p><label>Live-Runde: <select id="lwahl">' + codes.map(function (c) { var i = C[c].info; return '<option value="' + c + '">' + M.tagLesbar(i.tag) + ', ' + M.uhrzeit(i.startMin) + ' Uhr (' + Object.keys(C[c].kinder).length + ' Kinder)</option>'; }).join('') + '</select></label></p>' +
+      '<div class="zeile"><button class="k voll" id="lsieg">Siegerehrung für den Beamer</button></div><div id="ltab"></div>';
+    var tab = function () {
+      var c = C[$('lwahl').value], L = Object.keys(c.kinder).map(function (n) { return c.kinder[n]; }).sort(function (a, b) { return b.sterne - a.sterne; });
+      $('ltab').innerHTML = '<table><thead><tr><th>Name</th><th>Sterne</th><th>Karten</th><th>richtig</th></tr></thead><tbody>' + L.map(function (e) { return '<tr><td>' + esc(e.name) + (e.echt ? '' : ' <span style="color:var(--rot)">⚠</span>') + '</td><td>' + e.sterne + '</td><td>' + e.karten + '</td><td>' + e.richtig + '</td></tr>'; }).join('') + '</tbody></table><p class="klein">⚠ = Prüfcode passt nicht, der Text wurde vermutlich verändert.</p>';
+    };
+    $('lwahl').onchange = tab; tab();
+    $('lsieg').onclick = function () { siegerehrung(C[$('lwahl').value]); };
+  }
+  if ($('zuLaden')) $('zuLaden').onclick = function () { zeige('laden'); };
+}
+
+/* Klassen-Lernweg: Anteil sicherer Begriffe je Station, aus den Sicherungen der neuesten Lernkartei-Abgaben, ohne Namen */
+function klassenLernweg(abgaben, kapStart) {
+  var kinder = abgaben.map(function (e) { return e.sicherung ? M.sicherungLesen(e.sicherung) : null; }).filter(function (r) { return r && !r.fehler; });
+  var b = $('beamer'); b.hidden = false;
+  function zeichne(kap) {
+    var vv = V.filter(function (v) { return v.kap === kap; }), themen = [];
+    vv.forEach(function (v) { if (themen.indexOf(v.thema) < 0) themen.push(v.thema); });
+    function anteil(liste) { var n = 0, s = 0; kinder.forEach(function (r) { liste.forEach(function (v) { n++; var k = r.karten[v.id]; if (k && k.f >= 4) s++; }); }); return n ? Math.round(100 * s / n) : 0; }
+    var SCH = [[24, 57.5, 22, 15], [46, 53, 22, 15], [68, 47, 23, 15], [76, 26, 19, 14]], PKT = [[24, 70.5], [46, 66.3], [68, 60.5], [88.6, 22]];
+    var st = themen.slice(0, 3).map(function (t) { return { t: t, p: anteil(vv.filter(function (v) { return v.thema === t; })) }; });
+    st.push({ t: 'Alle sicher!', p: anteil(vv), gipfel: true });
+    var hier = -1; for (var i = 0; i < st.length; i++) if (st[i].p < 80) { hier = i; break; }
+    var w = '<div class="lernweg"><img src="bild_lernweg.jpg" alt=""><img class="wegtier" src="bild_eule.png" alt="">';
+    st.forEach(function (x, i) { var p = SCH[i], q = PKT[i];
+      w += '<div class="schild" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (p[2] + 2) + '%;min-height:' + p[3] + '%">' + esc(x.t) + '<small>' + x.p + ' % sicher</small></div>';
+      w += '<div class="punkt' + (x.p >= 80 ? ' fertig' : '') + (i === hier ? ' hier' : '') + '" style="left:' + q[0] + '%;top:' + q[1] + '%"></div>';
+      if (i === hier) w += '<div class="hierbist" style="left:' + q[0] + '%;top:' + (q[1] + 6) + '%">Hier sind wir</div>'; });
+    w += '</div>';
+    b.innerHTML = '<h1 style="font-size:50px;margin:0">Unser Lernweg · ' + esc(kapName(kap)) + '</h1>' + w +
+      '<p style="font-size:18px;margin:4px 0">Anteil der Begriffe, die in der Klasse sicher sitzen (Kasten 4 oder 5). Grundlage: ' + kinder.length + ' Kinder, letzte Abgaben.</p>' +
+      '<div class="zeile" style="justify-content:center">' + FREI_L.map(function (k) { return '<button class="k' + (k === kap ? ' voll' : '') + '" data-kw="' + k + '">' + esc(kapName(k)) + '</button>'; }).join('') + '<button class="k" id="beamerAus">Schließen</button></div>';
+    Array.prototype.forEach.call(b.querySelectorAll('[data-kw]'), function (x) { x.onclick = function () { zeichne(x.getAttribute('data-kw')); }; });
+    $('beamerAus').onclick = function () { b.hidden = true; };
+  }
+  zeichne(kapStart || KAP[0].k);
+}
+
+/* Link und QR */
+function ansichtLink() {
+  var L = appLink();
+  main.innerHTML = '<div class="box" style="text-align:center"><h2>Link zur App für die Kinder</h2><p style="font:800 22px var(--F);word-break:break-all">' + esc(L) + '</p>' +
+    '<div class="zeile" style="justify-content:center"><div class="qr" style="width:320px">' + qr(L) + '</div></div>' +
+    '<div class="zeile" style="justify-content:center"><button class="k voll" id="kop">Link kopieren</button><button class="k" onclick="window.print()">Drucken</button></div>' +
+    '<p class="klein">Diese Seite (lehrer.html) nicht an die Kinder weitergeben.</p></div>';
+  $('kop').onclick = function () { kopieren(L, this); };
+}
+
+/* ---------- Excel schreiben (aus der Physik-Vorlage übernommen) ---------- */
+var CRC = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { var c = 0xffffffff; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipBauen(dateien) {
+  var enc = new TextEncoder(), teile = [], zentral = [], off = 0;
+  function w16(a, v) { a.push(v & 255, (v >>> 8) & 255); }
+  function w32(a, v) { a.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); }
+  dateien.forEach(function (d) {
+    var name = enc.encode(d[0]), daten = enc.encode(d[1]), crc = crc32(daten), h = [];
+    w32(h, 0x04034b50); w16(h, 20); w16(h, 0x0800); w16(h, 0); w16(h, 0); w16(h, 0x21); w32(h, crc); w32(h, daten.length); w32(h, daten.length); w16(h, name.length); w16(h, 0);
+    teile.push(new Uint8Array(h), name, daten);
+    var z = []; w32(z, 0x02014b50); w16(z, 20); w16(z, 20); w16(z, 0x0800); w16(z, 0); w16(z, 0); w16(z, 0x21); w32(z, crc); w32(z, daten.length); w32(z, daten.length);
+    w16(z, name.length); w16(z, 0); w16(z, 0); w16(z, 0); w16(z, 0); w32(z, 0); w32(z, off); zentral.push(new Uint8Array(z), name);
+    off += h.length + name.length + daten.length;
+  });
+  var g = zentral.reduce(function (s, x) { return s + x.length; }, 0), e = [];
+  w32(e, 0x06054b50); w16(e, 0); w16(e, 0); w16(e, dateien.length); w16(e, dateien.length); w32(e, g); w32(e, off); w16(e, 0);
+  return new Blob(teile.concat(zentral, [new Uint8Array(e)]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xmlEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+function sp(i) { var s = ''; i++; while (i > 0) { var r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xlsxBauen(blatt, zeilen, breiten) {
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+    breiten.map(function (b, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + b + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>';
+  zeilen.forEach(function (z, r) { x += '<row r="' + (r + 1) + '">' + z.map(function (w, c) {
+    if (r > 0 && /^\d+$/.test(String(w))) return '<c r="' + sp(c) + (r + 1) + '" s="2"><v>' + w + '</v></c>';
+    return '<c r="' + sp(c) + (r + 1) + '" t="inlineStr" s="' + (r === 0 ? 1 : 2) + '"><is><t xml:space="preserve">' + xmlEsc(w) + '</t></is></c>'; }).join('') + '</row>'; });
+  x += '</sheetData></worksheet>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs></styleSheet>';
+  return zipBauen([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xmlEsc(blatt) + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml', styles], ['xl/worksheets/sheet1.xml', x]]);
+}
+
+var KWKEY = 'mlk2cd-lehrer-kennwort';
+function gesperrt() { var h = E.lehrerKennwort; if (!h) return false; try { return localStorage.getItem(KWKEY) !== h; } catch (e) { return true; } }
+if (gesperrt()) {
+  $('nav').style.display = 'none';
+  main.innerHTML = '<div class="box" style="max-width:520px;margin:40px auto;text-align:center"><h2>Kennwort</h2><p>Diese Seite ist nur für die Lehrkraft.</p>' +
+    '<p><input type="password" id="kw" autocomplete="current-password" style="font-size:22px;width:80%"></p><p id="kwf" class="warnung" hidden>Das Kennwort stimmt nicht.</p>' +
+    '<button class="k voll" id="kwok">Öffnen</button><p class="klein">Dieses Gerät merkt sich das Kennwort. Kennwort vergessen? Dann in einer neuen einstellungen.js ein neues festlegen (Hilfe in der Anleitung).</p></div>';
+  var pr = function () { if (M.kennwortHash($('kw').value) === E.lehrerKennwort) { try { localStorage.setItem(KWKEY, E.lehrerKennwort); } catch (e) {} $('nav').style.display = ''; zeige('start'); } else { $('kwf').hidden = false; } };
+  $('kwok').onclick = pr; $('kw').onkeydown = function (e) { if (e.key === 'Enter') pr(); };
+  $('kw').focus();
+} else zeige('start');
+})();
+</script>
+</body>
+</html>

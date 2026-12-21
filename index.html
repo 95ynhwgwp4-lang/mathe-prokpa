@@ -1,63 +1,1009 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathe 2CD – Probe</title><style>
-html{color-scheme:light}
-body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:14px 16px 60px;max-width:760px;font-size:19px;line-height:1.45;color:#000;background:#fff}
-h1{font-size:24px;margin:4px 0 12px} h2{font-size:21px;margin:16px 0 8px}
-button,.knopf{font:inherit;padding:10px 18px;border:2px solid #000;background:#fff;color:#000;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px;box-sizing:border-box}
-.haupt{background:#000;color:#fff}
-button:disabled{opacity:.4}
-textarea{font:inherit;width:100%;box-sizing:border-box;min-height:150px;border:2px solid #000;border-radius:8px;padding:10px}
-.karte{border:2px solid #000;border-radius:10px;padding:14px;margin:14px 0}
-.klein{font-size:16px;color:#333}
-.hinweis{border-left:5px solid #000;padding:6px 12px;margin:12px 0}
-.zeile{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.urteil{white-space:nowrap;font-weight:bold;padding:2px 8px;border:2px solid #000;border-radius:4px;display:inline-block}
-.richtig{background:#e6f4e6}.falsch{background:#f6e3e3}.Zweifel{background:#fff3c4}
-.gewaehlt{background:#000;color:#fff}
-.abw{font-weight:bold;text-decoration:underline}
-table{border-collapse:collapse;width:100%;font-size:15px} td,th{border:1px solid #000;padding:4px;vertical-align:top;text-align:left}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mathe 2CD">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>MatheWortschatz 2CD</title>
+<style>
+@font-face{font-family:"Dancing Script";src:url(schrift_dancing.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(schrift_nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+/* Farben und Schriften aus Schritt3_Design/Designvorlage_Version1/design.css */
+:root{--ink:#14295E;--hand:#1B2F7A;--karo:#7FBDEB;--heftrand:rgba(91,131,200,.75);--gelb:#F4CC59;--rot:#A43132;--papier:#FCF8EE;--linie:#CFE0F1;--karte:#FFFDF7;
+  --F:"Nunito",-apple-system,system-ui,sans-serif;--HW:"Dancing Script","Segoe Script",cursive}
+body[data-stufe="E"]{--papier:#EAF2FB;--linie:#BBD3EE;--karte:#F6FAFF}
+body[data-stufe="L"]{--papier:#FFF4D6;--linie:#EAD9A8;--karte:#FFFBEE}
+body[data-stufe="F"]{--papier:#FDE8DC;--linie:#EBC9B8;--karte:#FFF7F2}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 19px/1.45 var(--F);transition:background-color .4s;background-color:var(--papier);
+  background-image:linear-gradient(to right,transparent 18px,var(--heftrand) 18px,var(--heftrand) 20.5px,transparent 20.5px,transparent 27px,var(--heftrand) 27px,var(--heftrand) 29.5px,transparent 29.5px),
+    repeating-linear-gradient(to bottom,transparent 0 30px,var(--linie) 30px 31.5px);
+  background-attachment:local;padding:max(10px,env(safe-area-inset-top)) 18px 40px 46px}
+.seite{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid var(--gelb);outline-offset:4px}
 [hidden]{display:none!important}
-</style></head><body><h1>Mathe 2CD – Probe-Wiederholung</h1><div id="inhalt"><p>Du bekommst 2 Fachbegriffe. Schreib zu jedem eine Erklärung mit dem Pencil oder tippe sie. Danach gibst du ab.</p><button id="los" class="haupt">Los geht’s</button></div><script>
-const V=[{"id": "T01", "kapitel": "Teilbarkeit", "frage": "Was ist ein Teiler?", "muster": "Teiler sind jene Zahlen, die eine natürliche Zahl ohne Rest teilen."}, {"id": "T02", "kapitel": "Teilbarkeit", "frage": "Was ist die Teilermenge einer Zahl?", "muster": "Die Teilermenge enthält alle Teiler einer natürlichen Zahl, z. B. T₁₂ = {1, 2, 3, 4, 6, 12}."}, {"id": "T03", "kapitel": "Teilbarkeit", "frage": "Was ist die Vielfachenmenge einer Zahl?", "muster": "Die Vielfachenmenge enthält jene Zahlen, die Vielfache einer natürlichen Zahl sind, z. B. V₄ = {4, 8, 12, …}."}, {"id": "R02", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 2 teilbar?", "muster": "Wenn sie gerade ist, also 0, 2, 4, 6 oder 8 an der Einerstelle steht."}, {"id": "R05", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 5 teilbar?", "muster": "Wenn die Einerstelle 0 oder 5 ist."}, {"id": "R10", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 10 teilbar?", "muster": "Wenn die Einerstelle 0 ist."}, {"id": "R04", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 4 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 4 teilbar ist."}, {"id": "R25", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 25 teilbar?", "muster": "Wenn die aus Einer- und Zehnerziffer gebildete Zahl durch 25 teilbar ist."}, {"id": "R03", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 3 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 3 teilbar ist."}, {"id": "R09", "kapitel": "Teilbarkeit", "frage": "Wann ist eine Zahl durch 9 teilbar?", "muster": "Wenn die Ziffernsumme (Quersumme) durch 9 teilbar ist."}, {"id": "P01", "kapitel": "Teilbarkeit", "frage": "Was ist eine Primzahl?", "muster": "Eine Primzahl ist eine natürliche Zahl, die genau zwei Teiler hat: die 1 und sich selbst."}, {"id": "P02", "kapitel": "Teilbarkeit", "frage": "Was sind Primfaktoren?", "muster": "Jede zusammengesetzte Zahl lässt sich als Produkt von Primzahlen schreiben. Diese Primzahlen heißen Primfaktoren."}, {"id": "P03", "kapitel": "Teilbarkeit", "frage": "Was bedeutet ggT? Schreib die Abkürzung aus und erkläre sie.", "muster": "ggT heißt größter gemeinsamer Teiler. Das ist die größte Zahl, durch die beide Zahlen teilbar sind."}, {"id": "P04", "kapitel": "Teilbarkeit", "frage": "Wann sind zwei Zahlen teilerfremd?", "muster": "Zahlen, die außer 1 keinen gemeinsamen Teiler haben, heißen teilerfremd."}, {"id": "P05", "kapitel": "Teilbarkeit", "frage": "Was bedeutet kgV? Schreib die Abkürzung aus und erkläre sie.", "muster": "kgV heißt kleinstes gemeinsames Vielfaches. Das ist die kleinste Zahl unter den gemeinsamen Vielfachen, also die kleinste Zahl, die durch beide Zahlen teilbar ist."}, {"id": "K01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist ein Kreis?", "muster": "Ein Kreis besteht aus allen Punkten, die vom Mittelpunkt gleich weit entfernt sind."}, {"id": "K02", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die Kreislinie?", "muster": "Die Kreislinie k ist der Rand der Kreisfläche."}, {"id": "K03", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Radius?", "muster": "Der Radius r ist der Abstand vom Mittelpunkt M zur Kreislinie k."}, {"id": "K04", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Durchmesser?", "muster": "Der Durchmesser d halbiert den Kreis. Er ist eine Strecke durch den Mittelpunkt von Rand zu Rand und doppelt so lang wie der Radius."}, {"id": "K05", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Wann sind Kreise konzentrisch?", "muster": "Konzentrische Kreise besitzen denselben Mittelpunkt."}, {"id": "S01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die Streckensymmetrale einer Strecke AB?", "muster": "Auf der Streckensymmetrale s_AB der Strecke AB liegen alle Punkte, die von den Endpunkten A und B gleich weit entfernt sind."}, {"id": "KS01", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist ein Koordinatensystem?", "muster": "Zwei Zahlenstrahlen (Koordinatenachsen), die aufeinander normal stehen und denselben Anfangspunkt (Ursprung) haben. Damit kann man die Lage eines Punktes eindeutig festlegen."}, {"id": "KS02", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist der Ursprung im Koordinatensystem?", "muster": "Der Ursprung ist der gemeinsame Anfangspunkt (0|0) der Zahlenstrahlen (Achsen)."}, {"id": "KS03", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die x-Achse?", "muster": "Die x-Achse ist die waagrechte Achse, die 1. Achse."}, {"id": "KS04", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Was ist die y-Achse?", "muster": "Die y-Achse ist die senkrechte Achse, die 2. Achse."}, {"id": "KS05", "kapitel": "Symmetrie und Koordinatensystem", "frage": "Wodurch ist die Lage eines Punktes im Koordinatensystem festgelegt?", "muster": "Die Lage eines Punktes ist durch seine beiden Koordinaten (ein Zahlenpaar) eindeutig bestimmt, z. B. P(3|2)."}];
-{
-const FORM="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xVwlTJdKdkGD7A296794wIEkfwOtk55NrW3QY9sQpGNUOVk5QVI4TjFVSklGRUg4N1IzSkJJRjhWTS4u&r0b3616dafbd8432898a87554181ccfe3=XXX";
-const $=id=>document.getElementById(id);
-const ID={}; for(const v of V) ID[v.id]=v;
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function heute(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function sauber(s){return String(s).replace(/[|~\r\n\t]+/g," ").replace(/\s+/g," ").trim();}
-let ids=[],antw=["",""],i=0,code="";
-// Zwei verschiedene Begriffe, nach Möglichkeit aus beiden Kapiteln
-function ziehe(){const k1=V.filter(v=>v.kapitel===V[0].kapitel),k2=V.filter(v=>v.kapitel!==V[0].kapitel);
-  const z=a=>a[Math.floor(Math.random()*a.length)].id; const p=[z(k1),z(k2)]; if(Math.random()<.5)p.reverse(); return p;}
-function start(){code=Math.random().toString(36).slice(2,6);ids=ziehe();antw=["",""];i=0;frage();}
-function frage(){const v=ID[ids[i]];
-  $("inhalt").innerHTML='<div class="klein">Begriff '+(i+1)+' von 2</div><h2>'+esc(v.frage)+'</h2>'+
-  '<textarea id="feld" placeholder="Hier mit dem Pencil schreiben oder tippen" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>'+
-  '<div class="hinweis klein">Schreib groß und Wort für Wort. Lies danach den erkannten Text und verbessere falsche Wörter mit der Tastatur.</div>'+
-  '<div class="zeile">'+(i>0?'<button id="zurueck">Zurück</button>':'')+'<button id="weiter" class="haupt">'+(i===0?'Weiter':'Fertig')+'</button></div>';
-  $("feld").value=antw[i];
-  $("weiter").onclick=()=>{antw[i]=$("feld").value; if(!antw[i].trim()){ if(!confirmLeer())return; } i++; i<2?frage():uebersicht();};
-  if(i>0)$("zurueck").onclick=()=>{antw[i]=$("feld").value;i--;frage();};
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Tintenrahmen (handgezeichnet, SVG-Filter #ink) */
+.pill,.gross,.knopf,.box,.fragekarte,.tier,.option,.werkzeug button,.karowrap,.ergebnis,.lueckentext,.wort,.hinweisbox,input.whcode{position:relative;isolation:isolate;background:transparent;border-color:transparent!important}
+.pill::before,.gross::before,.knopf::before,.box::before,.fragekarte::before,.tier::before,.option::before,.werkzeug button::before,.karowrap::before,.ergebnis::before,.lueckentext::before,.wort::before,.hinweisbox::before{
+  content:"";position:absolute;inset:0;border:3px solid var(--rahmen,var(--ink));border-radius:inherit;background:var(--fill,transparent);filter:url(#ink);z-index:-1;pointer-events:none}
+/* Kopf */
+.kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0 10px}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px var(--F);letter-spacing:-.4px;white-space:nowrap}
+.logo img{height:34px}
+.trenn{width:2.5px;height:36px;background:var(--ink);opacity:.7}
+nav.bereiche{display:flex;gap:10px;flex-wrap:wrap}
+.pill{--fill:#FFFDF7;font:800 18px var(--F);color:var(--ink);border:3px solid;border-radius:999px;padding:6px 14px;min-height:48px;white-space:nowrap}
+.pill[aria-current="page"]{--fill:var(--ink);color:#fff}
+.pill.wh{--fill:var(--gelb)}
+.pill.blass{opacity:.7}.pill.blass[aria-current="page"]{opacity:1}
+.pill small{font-size:.7em;font-weight:700;margin-left:4px}
+.pill.live{--fill:#FFE9A8}
+.tagbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FFF6D8;border:3px solid #C0972E;border-radius:16px;padding:8px 16px;margin:8px 0;font-weight:800}
+.tierwahl{display:inline-flex;gap:6px;vertical-align:middle;margin-left:8px}
+.tierwahl button{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;padding:2px;cursor:pointer;opacity:.55}
+.tierwahl button[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 3px var(--gelb)}
+.tierwahl img{width:100%;height:100%;object-fit:contain}
+.vorlesen{position:absolute;top:10px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-size:22px;cursor:pointer;line-height:1}
+.tippknopf{font:700 15px var(--F);color:var(--ink);background:#fff;border:2px dashed var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.selbst{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.selbst .knopf[aria-pressed="true"]{--fill:var(--ink);color:#fff}
+.live-uhr{font:900 26px var(--F);color:var(--rot)}
+.countdown{font:900 clamp(60px,14vw,150px)/1 var(--F);text-align:center;color:var(--hand);margin:10px 0}
+.lernweg>img.spur{position:absolute;inset:auto;height:auto;transform:translate(-50%,-50%);width:4.6%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--ink);padding:2px;object-fit:contain}
+.wegliste h3{margin:14px 0 4px}
+.wegliste .zeileB{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px dashed #9fb3d1}
+.wegliste .zeileB button{font:700 16px var(--F);color:var(--ink);background:none;border:0;text-align:left;cursor:pointer;flex:1;padding:4px 0;text-decoration:underline dotted}
+.wegliste .kst{font-weight:800;font-size:14px;white-space:nowrap}
+.mbalken{height:18px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:4px 0}
+.mbalken div{height:100%;background:var(--gelb)}
+.orange{color:#B85C00;font-weight:800}
+.pill.wh[aria-current="page"]{--fill:var(--ink)}
+.stats{margin-left:auto;display:flex;align-items:center;gap:8px;font:800 24px var(--F)}
+.stats span{display:flex;align-items:center;gap:4px}
+.stats img{height:32px}
+/* Überschrift mit Blättern */
+.ueber{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px;text-align:center}
+.ueber h1,.ueber h2{margin:0;font:600 46px/1.2 var(--HW);color:var(--hand)}
+.ueber svg{flex:none}
+/* große Knöpfe */
+.fuss{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;position:relative}
+.gross{--fill:var(--ink);display:inline-flex;align-items:center;gap:14px;font:800 30px var(--F);color:#fff;border:0;border-radius:999px;padding:12px 56px;min-height:66px;text-decoration:none}
+.gross:disabled{opacity:.45}
+.gross svg{flex:none}
+.zaehler{position:absolute;right:4px;font:800 26px var(--F)}
+.knopf{--fill:#FFFDF7;font:800 19px var(--F);color:var(--ink);border:3px solid;border-radius:16px;padding:8px 18px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.knopf.voll{--fill:var(--ink);color:#fff}
+.knopf:disabled{opacity:.45}
+.zeile{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mitte{justify-content:center}
+.box{--fill:var(--karte);border:3px solid;border-radius:24px;padding:14px 22px;margin:12px 0}
+.klein{font-size:16px}
+.hinweisbox{--fill:rgba(255,255,255,.7);border:3px solid;border-radius:16px;padding:8px 16px;margin:10px 0}
+.warnung{background:#fff;border:3px solid var(--rot);color:var(--rot);border-radius:14px;padding:10px 16px;margin:8px 0;font-weight:800}
+.warnung ul{margin:6px 0 0;padding-left:22px;font-weight:500}
+/* Bücherregal */
+.regal{position:relative;padding:0 10px;margin-top:26px}
+.buecher{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:24px;padding:0 20px;margin-bottom:-26px}
+.buch{position:relative;width:156px;height:192px;border:0;background:none;padding:0;transition:transform .15s}
+.buch img{width:100%;height:100%;object-fit:contain;display:block}
+.buch .titel{position:absolute;left:22%;right:8%;top:14%;bottom:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:900 20px/1.1 var(--F);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45);hyphens:auto;-webkit-hyphens:auto}
+.buch .titel small{font:800 18px var(--F)}
+.buch.gelb .titel{color:var(--ink);text-shadow:none}
+.buch[aria-pressed="true"]{transform:translateY(-8px)}
+.buch[aria-pressed="true"] img{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 1.5px var(--ink))}
+.buch:disabled{opacity:.6}
+.brett{display:block;width:100%;height:60px;object-fit:fill;position:relative;z-index:0}
+.haken{position:absolute;top:-16px;right:-14px;width:46px;height:46px;border-radius:50%;background:var(--ink);border:4px solid #fff;display:flex;align-items:center;justify-content:center;z-index:3}
+/* Tierstufen */
+.tiere{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:0 10px}
+.tier{--fill:var(--karte);display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid;border-radius:26px;padding:12px 10px 16px}
+.tier[aria-pressed="true"]::before{border-width:5px}
+.tier img{height:140px;max-width:100%;object-fit:contain}
+.tier .name{font:800 24px var(--F);border-radius:999px;padding:3px 20px}
+.tier .sub{font-size:15px;font-weight:700}
+.tE .name{background:#DCEBC8}.tL .name{background:#FBE8A6}.tF .name{background:#F8D5D0}
+/* Lernkarte */
+.info{font:800 18px var(--F);margin:2px 0 4px}
+.fragekarte{--fill:var(--karte);display:flex;align-items:center;gap:16px;border:3px solid;border-radius:28px;padding:12px 20px;min-height:220px;width:100%;text-align:inherit}
+.fragekarte>img{flex:none;height:190px;max-width:26%;object-fit:contain;align-self:flex-end}
+.fragekarte .mitte{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fragekarte .geo{flex:none;width:230px;height:auto;align-self:center}
+.stufe{font:800 24px var(--F)}
+.frage{margin:0;font:600 40px/1.25 var(--HW);color:var(--hand);overflow-wrap:anywhere}
+.frage.kurz{font-size:54px}
+.skizze{max-width:260px;width:100%;background:#fff;border-radius:10px;padding:4px}
+.skizze svg{display:block;width:100%;height:auto}
+.antwortkopf{display:flex;align-items:center;gap:14px;margin:16px 0 10px;flex-wrap:wrap}
+.antwortkopf b{font:800 30px var(--F)}
+.antwortkopf .strich{flex:1;min-width:30px;height:2.5px;background:var(--ink)}
+.werkzeug{display:flex;gap:12px}
+.werkzeug button{--fill:#FFFDF7;min-width:64px;min-height:52px;border:3px solid;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font:800 18px var(--F);padding:4px 12px}
+.werkzeug button img{height:34px}
+.werkzeug button[aria-pressed="true"]{--fill:#DCE8F5}
+.karowrap{border:3px solid;border-radius:26px;padding:3px}
+.karo{display:block;width:100%;min-height:256px;border:0;border-radius:23px;padding:6px 18px;font:600 30px/64px var(--F);color:var(--ink);resize:vertical;
+  background-color:#fff;background-image:linear-gradient(var(--karo) 1.6px,transparent 1.6px),linear-gradient(90deg,var(--karo) 1.6px,transparent 1.6px);background-size:32px 32px;background-position:-1px -1px}
+.karo.einzeilig{min-height:128px}
+/* Auswahl */
+.optionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.option{--fill:#fff;text-align:left;border:3px solid;border-radius:18px;padding:12px 16px;font:700 21px/1.35 var(--F);min-height:66px;display:flex;align-items:center;gap:12px}
+.option[aria-pressed="true"]{--fill:#DCE8F5}
+.option[aria-pressed="true"]::before{border-width:5px}
+.option.ok{--fill:#E3F2DF;--rahmen:#2E6B33}
+.option.nein{--fill:#F8E1DE;--rahmen:var(--rot)}
+.option .mk{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;background:#fff}
+.option[aria-pressed="true"] .mk{background:var(--ink);color:#fff}
+.option small{display:block;font-weight:500;font-size:16px}
+/* Lückentext */
+.lueckentext{--fill:#fff;border:3px solid;border-radius:20px;padding:14px 20px;font:600 25px/2.3 var(--F)}
+.luecke{display:inline-block;min-width:140px;min-height:46px;vertical-align:middle;border:0;border-bottom:3px solid var(--ink);background:rgba(244,204,89,.28);border-radius:8px 8px 0 0;padding:0 12px;font:800 24px var(--F);color:var(--hand);margin:0 4px}
+.luecke.aktiv{outline:3px solid var(--gelb)}
+.luecke.ok{background:#E3F2DF}.luecke.nein{background:#F8E1DE;text-decoration:line-through}
+.wortbank{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.wort{--fill:#FFFDF7;border:3px solid;border-radius:999px;padding:6px 20px;font:800 22px var(--F);min-height:50px}
+.wort:disabled{opacity:.25}
+.reihe{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px}
+.reihe .option{width:100%}
+/* Ergebnis */
+.ergebnis{--fill:#fff;border:3px solid;border-radius:22px;padding:14px 20px}
+.ergebnis .freut{float:right;width:110px;margin:-4px 0 4px 10px}
+.lernweg>img.wegtier{inset:auto;left:1.5%;bottom:4%;width:12%;height:auto}
+.ergebnis h3{margin:0 0 6px;font:900 28px var(--F);display:flex;align-items:center;gap:10px}
+.ergebnis.richtig{--fill:#F1F9EE;--rahmen:#2E6B33}
+.ergebnis.gelb{--fill:#FFF8DD;--rahmen:#9A7400}
+.ergebnis.falsch{--fill:#FDF0EE;--rahmen:var(--rot)}
+.muster{font:600 30px/1.3 var(--HW);color:var(--hand);margin:4px 0}
+.eigen{font-size:18px;margin:4px 0}
+.symbol{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:900 22px var(--F)}
+.richtig .symbol{background:#2E6B33}.gelb .symbol{background:#9A7400}.falsch .symbol{background:var(--rot)}
+/* Lernweg + Kästen */
+.lernweg{position:relative;width:100%;aspect-ratio:2/1;border-radius:20px;overflow:hidden}
+.lernweg>img{position:absolute;inset:0;width:100%;height:100%}
+.schild{position:absolute;transform:translate(-50%,-50%);background:url(bild_schild.png) center/100% 100% no-repeat;padding-bottom:1.6%!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 1.6%;font:900 clamp(10px,1.45vw,19px)/1.12 var(--F);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.schild small{font:800 clamp(9px,1.25vw,15px) var(--F)}
+.punkt{position:absolute;transform:translate(-50%,-50%);width:5.4%;aspect-ratio:1;border-radius:50%;background:#fff;border:clamp(3px,.6vw,7px) solid var(--ink);display:flex;align-items:center;justify-content:center}
+.punkt.fertig{background:#2E8B3E;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.punkt.hier{border-color:#2F6BD8}
+.hierbist{position:absolute;transform:translate(-50%,0);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 16px;font:600 clamp(13px,2vw,28px) var(--HW);white-space:nowrap}
+.kaesten{position:relative;width:100%;aspect-ratio:1100/231}
+.kaesten img{width:100%;height:100%;display:block}
+.kzahl{position:absolute;top:79.8%;transform:translate(-50%,-50%);width:6.2%;aspect-ratio:1;border-radius:50%;background:#FBF3E0;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 clamp(14px,3vw,36px) var(--F);color:#8E2A24}
+.abzeichen{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.abz{display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:800;font-size:16px}
+.abz img{height:42px}
+.abz.zu{opacity:.4;border-style:dashed}
+details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+textarea.code{width:100%;min-height:80px;font:15px ui-monospace,Menlo,monospace;border:2px solid var(--ink);border-radius:10px;padding:8px}
+input.whcode{font:900 36px ui-monospace,Menlo,monospace;letter-spacing:3px;text-transform:uppercase;width:100%;max-width:440px;text-align:center;border:3px solid var(--ink)!important;border-radius:18px;padding:10px;background:#fff;color:var(--ink)}
+@media (max-width:1000px){.fragekarte .geo{display:none}}
+@media (max-width:900px){
+  .logo{font-size:23px}.logo img{height:30px}.pill{font-size:17px;padding:5px 14px;min-height:46px}.stats{font-size:22px}.stats img{height:30px}
+  .frage{font-size:33px}.frage.kurz{font-size:42px}.fragekarte>img{height:130px}.tier img{height:105px}.ueber h1,.ueber h2{font-size:38px}
+  .buch{width:122px;height:152px}.buch .titel{font-size:15px}.gross{font-size:25px;padding:10px 36px}
 }
-let leerOk=false;
-function confirmLeer(){ if(leerOk){leerOk=false;return true;} leerOk=true; $("weiter").textContent="Trotzdem leer lassen"; return false; }
-function text(){ return ["M2CD-PROBE v4",heute(),code].concat(ids.map((id,k)=>id+" ~ "+(sauber(antw[k])||"(leer)"))).join(" | "); }
-function link(){ return FORM.replace("XXX",encodeURIComponent(text())); }
-function uebersicht(){
-  let h='<h2>Deine Antworten</h2>';
-  ids.forEach((id,k)=>{h+='<div class="karte"><b>'+esc(ID[id].frage)+'</b><br>„'+esc(antw[k]||"(leer)")+'“</div>';});
-  h+='<div class="zeile"><button id="aendern">Ändern</button><a class="knopf haupt" id="abgeben" href="'+esc(link())+'" target="_blank" rel="noopener">Abgeben</a></div>'+
-     '<div class="hinweis klein">Ein Formular öffnet sich. Melde dich dort mit deinem Schulkonto an, falls nötig. Deine Antworten sind schon eingetragen. Tippe nur noch auf „Absenden“.</div>';
-  $("inhalt").innerHTML=h;
-  $("aendern").onclick=()=>{i=0;frage();};
-  $("abgeben").onclick=()=>setTimeout(fertig,400);
+@media (max-width:620px){
+  body{padding-left:34px;padding-right:10px}
+  .trenn{display:none}.optionen{grid-template-columns:1fr}.fragekarte{flex-direction:column}.fragekarte>img{height:90px;max-width:60%;align-self:center}
+  .tiere{gap:8px;padding:0}.tier .name{font-size:16px;padding:2px 8px}.tier img{height:70px}.buecher{gap:8px}.buch{width:92px;height:118px}.buch .titel{font-size:12px}
+  .zaehler{position:static}.fuss{flex-wrap:wrap}.ueber h1,.ueber h2{font-size:32px}.ueber svg{display:none}.werkzeug{gap:6px}.werkzeug button{min-width:48px}
 }
-function fertig(){
-  let h='<h2>Danke!</h2><p>So lauten die Musterantworten:</p>';
-  ids.forEach((id,k)=>{h+='<div class="karte"><b>'+esc(ID[id].frage)+'</b><br>Deine Antwort: „'+esc(antw[k]||"(leer)")+'“<br><span class="klein">Musterantwort: '+esc(ID[id].muster)+'</span></div>';});
-  h+='<div class="zeile"><button id="nochmal">Formular noch einmal öffnen</button></div><p class="klein">Nur nötig, wenn das Absenden nicht geklappt hat.</p>';
-  $("inhalt").innerHTML=h; $("nochmal").onclick=()=>{window.open(link(),"_blank");};
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<div class="seite">
+<header class="kopf">
+  <div class="logo"><img src="bild_buch.png" alt=""><span id="apptitel">MatheWortschatz</span></div>
+  <span class="trenn" aria-hidden="true"></span>
+  <nav class="bereiche" aria-label="Bereiche">
+    <button class="pill" data-v="lernen">Lernen</button>
+    <button class="pill" data-v="champion">Vokabel-Champion</button>
+    <button class="pill live" data-v="live">Live-Runde</button>
+    <button class="pill blass" data-v="wh" title="Nur mit Code aus der Mathestunde">Wiederholung<small id="whmark">mit Code</small></button>
+    <button class="pill" data-v="stand">Mein Fortschritt</button>
+  </nav>
+  <div class="stats"><span title="Sterne"><img src="bild_stern.png" alt="Sterne"><b id="sterne">0</b></span><span class="trenn" aria-hidden="true"></span><span title="Abzeichen"><img src="bild_medaille.png" alt="Abzeichen"><b id="abzn">0</b></span></div>
+</header>
+<div id="warnung"></div>
+<div id="tagbanner"></div>
+<main id="main"></main>
+</div>
+<script src="vokabeln.js"></script>
+<script src="einstellungen.js"></script>
+<script src="bewertung.js"></script>
+<script src="gemeinsam.js"></script>
+<script>
+(function () {
+'use strict';
+if (!window.MLK || !window.VOKABELN) {
+  document.getElementById('main').innerHTML = '<div class="warnung">Die App konnte nicht vollständig geladen werden. Es fehlt eine Datei (vokabeln.js, gemeinsam.js oder bewertung.js). Sag bitte in der Mathestunde Bescheid.</div>';
+  return;
 }
-$("los").onclick=start;
+var M = MLK, esc = M.esc, E = M.einstellungen(), V = window.VOKABELN, KAP = window.KAPITEL;
+var ID = {}; V.forEach(function (v) { ID[v.id] = v; });
+var PROBLEME = M.einstellungsProbleme();
+var STERNE = { E: 1, L: 2, F: 3 }, STUFE_NR = { E: 1, L: 2, F: 3 };
+var STUFE_NAME = { E: 'Eule · leicht', L: 'Löwe · mittel', F: 'Fuchs · schwierig' };
+var TIER_BILD = { E: 'bild_eule_tinte.png', L: 'bild_loewe.png', F: 'bild_fuchs.png' };
+var FREUT_BILD = { E: 'bild_eule_freut.png', L: 'bild_loewe_freut.png', F: 'bild_fuchs_freut.png' }, WEG_TIER = { E: 'bild_eule.png', L: 'bild_loewe.png', F: 'bild_fuchs.png' };
+var INTERVALL = [0, 1, 2, 4, 7, 14];
+var KASTEN_X = [10.06, 30.18, 50.15, 70.05, 89.79];
+var BUCH = ['blau', 'gruen', 'gelb', 'tuerkis'];
+var BUCH_ZEICHEN = { T: '12 : 3 = 4', S: '<svg width="56" height="40" viewBox="0 0 56 40" fill="none" stroke="#fff" stroke-width="3"><circle cx="20" cy="20" r="15"/><path d="M38 36V6M38 36H54"/></svg>' };
+var FREI = String(E.freigeschaltet || '').split('').filter(function (b) { return KAP.some(function (k) { return k.k === b; }); });
+if (!FREI.length) FREI = KAP.map(function (k) { return k.k; });
+var KEY = 'mlk2cd-v1';
+var heute = M.tagNr();
+document.title = (E.titel || 'MatheWortschatz') + ' ' + (E.klasse || '');
+document.getElementById('apptitel').textContent = E.titel || 'MatheWortschatz';
+
+/* ---------- Speicher ---------- */
+function neuerStand() { return { v: 1, karten: {}, sterne: 0, woche: { key: '', n: 0 }, abz: [], antworten: 0, richtig: 0, lerntage: 0, letzterTag: 0,
+  stufen: { E: 0, L: 0, F: 0 }, neuTag: { t: 0, n: 0 }, wh: {}, kapWahl: FREI.slice(), stufe: 'E', homeOk: false, lernKap: FREI[0],
+  lernRichtung: 'B', selbst: {}, nurNochUeben: false, ton: false, letzteAbgabe: 0, live: {} }; }
+var S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || neuerStand(); } catch (e) { S = neuerStand(); }
+(function () { var n = neuerStand(); for (var k in n) if (S[k] == null) S[k] = n[k]; })();
+function speichern() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { zeigeWarnung(['Der Lernstand konnte nicht gespeichert werden. Ist das ein privates Safari-Fenster?']); } }
+if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) {} }
+
+/* ---------- Hilfen ---------- */
+function $(id) { return document.getElementById(id); }
+var LEAF = '<svg width="84" height="24" viewBox="0 0 90 24" aria-hidden="true" fill="none" stroke="#1B2F7A" stroke-width="1.6" stroke-linecap="round"><path d="M88 12 H30 C24 12 18 12 10 12"/><path d="M20 12 C16 5 10 4 6 6 C9 10 14 12 20 12Z" fill="#cfe0f0"/><path d="M30 12 C26 18 20 20 15 18 C18 14 24 12 30 12Z" fill="#cfe0f0"/><path d="M40 12 C37 6 32 4 28 5 C30 9 35 12 40 12Z" fill="#cfe0f0"/></svg>';
+var LEAF_R = LEAF.replace('<svg ', '<svg style="transform:scaleX(-1)" ');
+var CURL = '<svg width="56" height="22" viewBox="0 0 56 22" aria-hidden="true" fill="none" stroke="#14295E" stroke-width="2" stroke-linecap="round"><path d="M54 11 H28 C20 11 16 4 11 6 C6 8 8 15 13 14 C17 13 16 8 12 9"/></svg>';
+var CURL_R = CURL.replace('<svg ', '<svg style="transform:scaleX(-1)" ');
+var RAYS = '<svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true" stroke="#14295E" stroke-width="2.4" stroke-linecap="round"><path d="M4 8 L18 14 M2 20 H20 M4 32 L18 26"/></svg>';
+var RAYS_R = RAYS.replace('<svg ', '<svg style="transform:scaleX(-1)" ');
+var GEO = '<svg viewBox="0 0 240 124" role="img" aria-label="Geodreieck" class="geo"><path d="M4 120 L236 120 L120 4 Z" fill="#BAD3E8" fill-opacity=".28" stroke="#132F54" stroke-width="2" stroke-linejoin="round"/><path d="M40 120 A80 80 0 0 1 200 120 L184 120 A64 64 0 0 0 56 120 Z" fill="#F4CC59" fill-opacity=".85" stroke="#132F54" stroke-width="1"/><line x1="200.0" y1="120.0" x2="193.0" y2="120.0" stroke="#132F54" stroke-width=".8"/><line x1="199.7" y1="113.0" x2="195.7" y2="113.4" stroke="#132F54" stroke-width=".8"/><line x1="198.8" y1="106.1" x2="191.9" y2="107.3" stroke="#132F54" stroke-width=".8"/><line x1="197.3" y1="99.3" x2="193.4" y2="100.3" stroke="#132F54" stroke-width=".8"/><line x1="195.2" y1="92.6" x2="188.6" y2="95.0" stroke="#132F54" stroke-width=".8"/><line x1="192.5" y1="86.2" x2="188.9" y2="87.9" stroke="#132F54" stroke-width=".8"/><line x1="189.3" y1="80.0" x2="183.2" y2="83.5" stroke="#132F54" stroke-width=".8"/><line x1="185.5" y1="74.1" x2="182.3" y2="76.4" stroke="#132F54" stroke-width=".8"/><line x1="181.3" y1="68.6" x2="175.9" y2="73.1" stroke="#132F54" stroke-width=".8"/><line x1="176.6" y1="63.4" x2="173.7" y2="66.3" stroke="#132F54" stroke-width=".8"/><line x1="171.4" y1="58.7" x2="166.9" y2="64.1" stroke="#132F54" stroke-width=".8"/><line x1="165.9" y1="54.5" x2="163.6" y2="57.7" stroke="#132F54" stroke-width=".8"/><line x1="160.0" y1="50.7" x2="156.5" y2="56.8" stroke="#132F54" stroke-width=".8"/><line x1="153.8" y1="47.5" x2="152.1" y2="51.1" stroke="#132F54" stroke-width=".8"/><line x1="147.4" y1="44.8" x2="145.0" y2="51.4" stroke="#132F54" stroke-width=".8"/><line x1="140.7" y1="42.7" x2="139.7" y2="46.6" stroke="#132F54" stroke-width=".8"/><line x1="133.9" y1="41.2" x2="132.7" y2="48.1" stroke="#132F54" stroke-width=".8"/><line x1="127.0" y1="40.3" x2="126.6" y2="44.3" stroke="#132F54" stroke-width=".8"/><line x1="120.0" y1="40.0" x2="120.0" y2="47.0" stroke="#132F54" stroke-width=".8"/><line x1="113.0" y1="40.3" x2="113.4" y2="44.3" stroke="#132F54" stroke-width=".8"/><line x1="106.1" y1="41.2" x2="107.3" y2="48.1" stroke="#132F54" stroke-width=".8"/><line x1="99.3" y1="42.7" x2="100.3" y2="46.6" stroke="#132F54" stroke-width=".8"/><line x1="92.6" y1="44.8" x2="95.0" y2="51.4" stroke="#132F54" stroke-width=".8"/><line x1="86.2" y1="47.5" x2="87.9" y2="51.1" stroke="#132F54" stroke-width=".8"/><line x1="80.0" y1="50.7" x2="83.5" y2="56.8" stroke="#132F54" stroke-width=".8"/><line x1="74.1" y1="54.5" x2="76.4" y2="57.7" stroke="#132F54" stroke-width=".8"/><line x1="68.6" y1="58.7" x2="73.1" y2="64.1" stroke="#132F54" stroke-width=".8"/><line x1="63.4" y1="63.4" x2="66.3" y2="66.3" stroke="#132F54" stroke-width=".8"/><line x1="58.7" y1="68.6" x2="64.1" y2="73.1" stroke="#132F54" stroke-width=".8"/><line x1="54.5" y1="74.1" x2="57.7" y2="76.4" stroke="#132F54" stroke-width=".8"/><line x1="50.7" y1="80.0" x2="56.8" y2="83.5" stroke="#132F54" stroke-width=".8"/><line x1="47.5" y1="86.2" x2="51.1" y2="87.9" stroke="#132F54" stroke-width=".8"/><line x1="44.8" y1="92.6" x2="51.4" y2="95.0" stroke="#132F54" stroke-width=".8"/><line x1="42.7" y1="99.3" x2="46.6" y2="100.3" stroke="#132F54" stroke-width=".8"/><line x1="41.2" y1="106.1" x2="48.1" y2="107.3" stroke="#132F54" stroke-width=".8"/><line x1="40.3" y1="113.0" x2="44.3" y2="113.4" stroke="#132F54" stroke-width=".8"/><line x1="40.0" y1="120.0" x2="47.0" y2="120.0" stroke="#132F54" stroke-width=".8"/><text x="180.6" y="87.0" font-size="6" text-anchor="middle" fill="#132F54" font-family="sans-serif">30</text><text x="155.0" y="61.4" font-size="6" text-anchor="middle" fill="#132F54" font-family="sans-serif">60</text><text x="120.0" y="52.0" font-size="6" text-anchor="middle" fill="#132F54" font-family="sans-serif">90</text><text x="85.0" y="61.4" font-size="6" text-anchor="middle" fill="#132F54" font-family="sans-serif">120</text><text x="59.4" y="87.0" font-size="6" text-anchor="middle" fill="#132F54" font-family="sans-serif">150</text><line x1="30" y1="100" x2="210" y2="100" stroke="#132F54" stroke-width=".6" stroke-dasharray="3 3" opacity=".7"/><line x1="46" y1="84" x2="194" y2="84" stroke="#132F54" stroke-width=".6" stroke-dasharray="3 3" opacity=".7"/><line x1="120" y1="120" x2="120" y2="10" stroke="#132F54" stroke-width="1"/><line x1="15.0" y1="120" x2="15.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="16.5" y1="120" x2="16.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="18.0" y1="120" x2="18.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="19.5" y1="120" x2="19.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="21.0" y1="120" x2="21.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="22.5" y1="120" x2="22.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="24.0" y1="120" x2="24.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="25.5" y1="120" x2="25.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="27.0" y1="120" x2="27.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="28.5" y1="120" x2="28.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="30.0" y1="120" x2="30.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="31.5" y1="120" x2="31.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="33.0" y1="120" x2="33.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="34.5" y1="120" x2="34.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="36.0" y1="120" x2="36.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="37.5" y1="120" x2="37.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="39.0" y1="120" x2="39.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="40.5" y1="120" x2="40.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="42.0" y1="120" x2="42.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="43.5" y1="120" x2="43.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="45.0" y1="120" x2="45.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="46.5" y1="120" x2="46.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="48.0" y1="120" x2="48.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="49.5" y1="120" x2="49.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="51.0" y1="120" x2="51.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="52.5" y1="120" x2="52.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="54.0" y1="120" x2="54.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="55.5" y1="120" x2="55.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="57.0" y1="120" x2="57.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="58.5" y1="120" x2="58.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="60.0" y1="120" x2="60.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="61.5" y1="120" x2="61.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="63.0" y1="120" x2="63.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="64.5" y1="120" x2="64.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="66.0" y1="120" x2="66.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="67.5" y1="120" x2="67.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="69.0" y1="120" x2="69.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="70.5" y1="120" x2="70.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="72.0" y1="120" x2="72.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="73.5" y1="120" x2="73.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="75.0" y1="120" x2="75.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="76.5" y1="120" x2="76.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="78.0" y1="120" x2="78.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="79.5" y1="120" x2="79.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="81.0" y1="120" x2="81.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="82.5" y1="120" x2="82.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="84.0" y1="120" x2="84.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="85.5" y1="120" x2="85.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="87.0" y1="120" x2="87.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="88.5" y1="120" x2="88.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="90.0" y1="120" x2="90.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="91.5" y1="120" x2="91.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="93.0" y1="120" x2="93.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="94.5" y1="120" x2="94.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="96.0" y1="120" x2="96.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="97.5" y1="120" x2="97.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="99.0" y1="120" x2="99.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="100.5" y1="120" x2="100.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="102.0" y1="120" x2="102.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="103.5" y1="120" x2="103.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="105.0" y1="120" x2="105.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="106.5" y1="120" x2="106.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="108.0" y1="120" x2="108.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="109.5" y1="120" x2="109.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="111.0" y1="120" x2="111.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="112.5" y1="120" x2="112.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="114.0" y1="120" x2="114.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="115.5" y1="120" x2="115.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="117.0" y1="120" x2="117.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="118.5" y1="120" x2="118.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="120.0" y1="120" x2="120.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="121.5" y1="120" x2="121.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="123.0" y1="120" x2="123.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="124.5" y1="120" x2="124.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="126.0" y1="120" x2="126.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="127.5" y1="120" x2="127.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="129.0" y1="120" x2="129.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="130.5" y1="120" x2="130.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="132.0" y1="120" x2="132.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="133.5" y1="120" x2="133.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="135.0" y1="120" x2="135.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="136.5" y1="120" x2="136.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="138.0" y1="120" x2="138.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="139.5" y1="120" x2="139.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="141.0" y1="120" x2="141.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="142.5" y1="120" x2="142.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="144.0" y1="120" x2="144.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="145.5" y1="120" x2="145.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="147.0" y1="120" x2="147.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="148.5" y1="120" x2="148.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="150.0" y1="120" x2="150.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="151.5" y1="120" x2="151.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="153.0" y1="120" x2="153.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="154.5" y1="120" x2="154.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="156.0" y1="120" x2="156.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="157.5" y1="120" x2="157.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="159.0" y1="120" x2="159.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="160.5" y1="120" x2="160.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="162.0" y1="120" x2="162.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="163.5" y1="120" x2="163.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="165.0" y1="120" x2="165.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="166.5" y1="120" x2="166.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="168.0" y1="120" x2="168.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="169.5" y1="120" x2="169.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="171.0" y1="120" x2="171.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="172.5" y1="120" x2="172.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="174.0" y1="120" x2="174.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="175.5" y1="120" x2="175.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="177.0" y1="120" x2="177.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="178.5" y1="120" x2="178.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="180.0" y1="120" x2="180.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="181.5" y1="120" x2="181.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="183.0" y1="120" x2="183.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="184.5" y1="120" x2="184.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="186.0" y1="120" x2="186.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="187.5" y1="120" x2="187.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="189.0" y1="120" x2="189.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="190.5" y1="120" x2="190.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="192.0" y1="120" x2="192.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="193.5" y1="120" x2="193.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="195.0" y1="120" x2="195.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="196.5" y1="120" x2="196.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="198.0" y1="120" x2="198.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="199.5" y1="120" x2="199.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="201.0" y1="120" x2="201.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="202.5" y1="120" x2="202.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="204.0" y1="120" x2="204.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="205.5" y1="120" x2="205.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="207.0" y1="120" x2="207.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="208.5" y1="120" x2="208.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="210.0" y1="120" x2="210.0" y2="111" stroke="#132F54" stroke-width="0.9"/><line x1="211.5" y1="120" x2="211.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="213.0" y1="120" x2="213.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="214.5" y1="120" x2="214.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="216.0" y1="120" x2="216.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="217.5" y1="120" x2="217.5" y2="114" stroke="#132F54" stroke-width="0.5"/><line x1="219.0" y1="120" x2="219.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="220.5" y1="120" x2="220.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="222.0" y1="120" x2="222.0" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="223.5" y1="120" x2="223.5" y2="116.5" stroke="#132F54" stroke-width="0.5"/><line x1="225.0" y1="120" x2="225.0" y2="111" stroke="#132F54" stroke-width="0.9"/><text x="30.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">6</text><text x="60.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">4</text><text x="90.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">2</text><text x="120.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">0</text><text x="150.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">2</text><text x="180.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">4</text><text x="210.0" y="109" font-size="6.5" text-anchor="middle" fill="#132F54" font-family="sans-serif">6</text></svg>';
+var PLAY = '<svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M3 2 L24 14 L3 26 Z" fill="#fff"/></svg>';
+var HAKEN = '<span class="haken" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>';
+function ico(d) { return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+var I_PEN = ico('<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>'), I_KEY = ico('<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h1M10 9h1M14 9h1M18 9h1M7 15h10"/>'), I_UNDO = ico('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>');
+function ueber(t, tag) { tag = tag || 'h2'; return '<div class="ueber">' + LEAF + '<' + tag + '>' + t + '</' + tag + '>' + LEAF_R + '</div>'; }
+function grossKnopf(id, text, deko, play) {
+  return '<div class="fuss">' + (deko === 'curl' ? CURL : RAYS) + '<button class="gross" id="' + id + '">' + (play ? PLAY : '') + esc(text) + '</button>' + (deko === 'curl' ? CURL_R : RAYS_R) + '</div>';
 }
-</script></body></html>
+function kapName(k) { for (var i = 0; i < KAP.length; i++) if (KAP[i].k === k) return KAP[i].name; return k; }
+function kapitelVon(ids) { var s = {}; ids.forEach(function (id) { s[ID[id].kap] = 1; }); return Object.keys(s); }
+function setStufe(s) { document.body.setAttribute('data-stufe', s || ''); }
+function kopfZahlen() { $('sterne').textContent = S.sterne; $('abzn').textContent = S.abz.length; }
+function zeigeWarnung(extra) {
+  var p = PROBLEME.concat(extra || []);
+  $('warnung').innerHTML = p.length ? '<div class="warnung" role="alert">Achtung: Mit den Einstellungen der App stimmt etwas nicht. Lernen geht, aber Abgeben geht vielleicht nicht. Sag bitte in der Mathestunde Bescheid.<ul>' + p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '';
+}
+function istIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function istApp() { return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+function formsLink(text) { return String(E.formularLink || '').replace('XXX', encodeURIComponent(text)); }
+function abgebenMoeglich() { return !PROBLEME.length; }
+var KANN_SPRECHEN = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+function sprich(t) {
+  if (!KANN_SPRECHEN) return;
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; u.rate = 0.9;
+    var st = speechSynthesis.getVoices().filter(function (x) { return /^de/i.test(x.lang); }); if (st.length) u.voice = st[0]; speechSynthesis.speak(u); } catch (e) {}
+}
+function vorleseKnopf() { return KANN_SPRECHEN ? '<button class="vorlesen" id="vorlesen" aria-label="Vorlesen" title="Vorlesen">🔊</button>' : ''; }
+var AC = null;
+function ton(art) {
+  if (!S.ton || (R && R.live && ANSICHT === 'runde') || ANSICHT === 'wh') return;
+  try {
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = AC || new C();
+    var noten = art === 'abz' ? [784, 988, 1175, 1568] : [880, 1319], t0 = AC.currentTime;
+    noten.forEach(function (f, i) {
+      var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f;
+      var a = t0 + i * 0.11; g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.08, a + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a + 0.25);
+      o.connect(g); g.connect(AC.destination); o.start(a); o.stop(a + 0.3);
+    });
+  } catch (e) {}
+}
+function istAbgabetag() { return new Date().getDay() === +E.abgabetag; }
+function tagbanner() {
+  var b = $('tagbanner');
+  if (istAbgabetag() && S.letzteAbgabe !== heute && abgebenMoeglich() && ['runde', 'wh', 'live', 'start'].indexOf(ANSICHT) < 0) {
+    b.innerHTML = '<div class="tagbanner" role="status">📬 Heute ist Abgabetag. Gib deinen Lernstand ab. <button class="knopf" id="zurAbgabe">Zum Abgeben</button></div>';
+    $('zurAbgabe').onclick = function () { zeige('stand'); var a = $('abgabe'); if (a) a.scrollIntoView(); };
+  } else b.innerHTML = '';
+}
+function navMarken() {
+  var erledigt = Object.keys(S.wh).some(function (c) { return S.wh[c].tag === heute && S.wh[c].fertig; });
+  $('whmark').textContent = erledigt ? '✓ heute erledigt' : 'mit Code';
+}
+
+/* ---------- Karteisystem ---------- */
+function karte(id) { return S.karten[id]; }
+function fachVon(id) { var k = karte(id); return k ? Math.max(1, k.f) : 0; }
+function istSicher(id) { var k = karte(id); return !!k && k.f >= 4; }
+function vokabelnIn(kaps) { return V.filter(function (v) { return kaps.indexOf(v.kap) >= 0 && FREI.indexOf(v.kap) >= 0; }); }
+function neuHeute() { return S.neuTag.t === heute ? S.neuTag.n : 0; }
+function rundeBauen(kaps) {
+  var pool = vokabelnIn(kaps), dran = [], neu = [], rest = [];
+  pool.forEach(function (v) { var k = karte(v.id); if (!k) neu.push(v.id); else if (k.n <= heute) dran.push(v.id); else rest.push(v.id); });
+  dran.sort(function (a, b) { return karte(a).f - karte(b).f || karte(a).n - karte(b).n; });
+  neu = neu.slice(0, Math.max(0, (E.neueProTag || 10) - neuHeute()));
+  rest.sort(function (a, b) { return karte(a).f - karte(b).f || karte(a).n - karte(b).n; });
+  var liste = dran.concat(neu, rest).slice(0, E.kartenProRunde || 10);
+  return M.mische(liste).map(function (id) { return { id: id, faellig: dran.indexOf(id) >= 0 || neu.indexOf(id) >= 0 }; });
+}
+function istDran(id, faellig) { var k = karte(id); return !!faellig || !k || k.f === 0 || k.n <= heute; }
+/* Sterne für eine richtige Karte: nur wenn sie dran ist (in der Live-Runde immer), mit Skizzen-Tipp 1 weniger */
+function sterneFuer(stufe, dran, tipp, live) { return (dran || live) ? Math.max(0, STERNE[stufe] - (tipp ? 1 : 0)) : 0; }
+function eintragen(id, ok, stufe, faellig, opt) {
+  opt = opt || {};
+  if (S.letzterTag !== heute) { S.lerntage++; S.letzterTag = heute; }
+  var dran = istDran(id, faellig), n = 0;
+  var k = karte(id);
+  if (!k) { k = S.karten[id] = { f: 0, s: 0, n: heute, r: 0, w: 0 }; S.neuTag = { t: heute, n: neuHeute() + 1 }; }
+  S.antworten++;
+  var wk = M.wocheKey(); if (S.woche.key !== wk) S.woche = { key: wk, n: 0 };
+  if (ok) {
+    n = sterneFuer(stufe, dran, opt.tipp, opt.live);
+    S.richtig++; S.stufen[stufe]++; S.sterne += n; S.woche.n += n; k.r++;
+    k.s = Math.max(k.s || 0, STUFE_NR[stufe]);
+    if (faellig || k.f === 0 || k.n <= heute) { if (k.f >= 5) k.n = heute + 30; else { k.f = Math.max(1, k.f + 1); k.n = heute + INTERVALL[k.f]; } }
+  } else { k.w++; k.f = 1; k.n = heute; }
+  speichern(); kopfZahlen();
+  return n;
+}
+
+/* ---------- Abzeichen ---------- */
+function abzListe() {
+  var L = [{ k: 'erste', t: 'Erste Runde geschafft' }, { k: 's50', t: '50 Sterne' }, { k: 's200', t: '200 Sterne' }, { k: 's500', t: '500 Sterne' },
+    { k: 't5', t: '5 Lerntage' }, { k: 't15', t: '15 Lerntage' }, { k: 'f10', t: '10 Fuchs-Karten gewusst' }];
+  KAP.forEach(function (k) { if (FREI.indexOf(k.k) >= 0) L.push({ k: 'K' + k.k, t: k.name + ': alle sicher' }); });
+  return L;
+}
+function abzPruefen(rundeFertig) {
+  var neu = [], hat = function (k) { return S.abz.indexOf(k) >= 0; };
+  function gib(k, bed) { if (bed && !hat(k)) { S.abz.push(k); neu.push(k); } }
+  gib('erste', rundeFertig); gib('s50', S.sterne >= 50); gib('s200', S.sterne >= 200); gib('s500', S.sterne >= 500);
+  gib('t5', S.lerntage >= 5); gib('t15', S.lerntage >= 15); gib('f10', S.stufen.F >= 10);
+  KAP.forEach(function (k) { var vv = vokabelnIn([k.k]); gib('K' + k.k, vv.length && vv.every(function (v) { return istSicher(v.id); })); });
+  if (neu.length) { speichern(); kopfZahlen(); }
+  var L = abzListe(); return neu.map(function (k) { var a = L.filter(function (x) { return x.k === k; })[0]; return a ? a.t : k; });
+}
+
+/* ---------- Navigation ---------- */
+var ANSICHT = '';
+function zeige(v) {
+  ANSICHT = v; stoppeUhr();
+  Array.prototype.forEach.call(document.querySelectorAll('nav.bereiche .pill'), function (b) {
+    var live = R && R.live, dv = b.getAttribute('data-v');
+    var akt = dv === v || ((v === 'runde' || v === 'ende') && dv === (live ? 'live' : 'champion')) || (v === 'liveEnde' && dv === 'live');
+    b.setAttribute('aria-current', akt ? 'page' : 'false');
+  });
+  if (v !== 'runde' && v !== 'champion' && v !== 'ende' && v !== 'live') setStufe('');
+  zeigeWarnung(); tagbanner(); navMarken(); if (KANN_SPRECHEN) try { speechSynthesis.cancel(); } catch (e) {}
+  var m = $('main'); m.innerHTML = '';
+  ({ start: ansichtStart, lernen: ansichtLernen, champion: ansichtChampion, runde: ansichtRunde, ende: ansichtEnde, wh: ansichtWH, stand: ansichtStand, live: ansichtLive, liveEnde: ansichtLiveEnde })[v](m);
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(document.querySelectorAll('nav.bereiche .pill'), function (b) { b.onclick = function () { zeige(b.getAttribute('data-v')); }; });
+
+/* ---------- Start: zuerst Home-Symbol ---------- */
+function ansichtStart(m) {
+  m.innerHTML = ueber('Willkommen!', 'h1') +
+    '<div class="box"><p><b>Wichtig, bevor du anfängst:</b> Öffne die App immer über das Symbol auf deinem Home-Bildschirm. Nur dann bleibt dein Lernstand gespeichert.</p>' +
+    '<ol><li>Hier in Safari oben auf <b>Teilen</b> tippen (Quadrat mit Pfeil).</li><li><b>„Zum Home-Bildschirm“</b> wählen und <b>„Hinzufügen“</b> tippen.</li>' +
+    '<li>Safari schließen und die App über das neue <b>Eulen-Symbol</b> öffnen.</li></ol>' +
+    '<p class="klein">Benutze kein privates Safari-Fenster.</p></div>' +
+    '<div class="zeile mitte"><button class="knopf" id="trotzdem">Ich bin nicht am iPad, trotzdem weiter</button></div>';
+  $('trotzdem').onclick = function () { S.homeOk = true; speichern(); zeige(startAnsicht()); };
+}
+function startAnsicht() { return location.hash.indexOf('wh=') >= 0 ? 'wh' : 'champion'; }
+
+/* ---------- Bücherregal ---------- */
+function regal(auswahl, mehrfach) {
+  var h = '<div class="regal"><div class="buecher" role="group" aria-label="Kapitel">', i = 0;
+  KAP.forEach(function (k, j) {
+    if (FREI.indexOf(k.k) < 0) return;
+    var an = auswahl.indexOf(k.k) >= 0, farbe = BUCH[j % BUCH.length];
+    h += '<button class="buch ' + farbe + '" data-k="' + k.k + '" aria-pressed="' + an + '"><img src="bild_buch_' + farbe + '.png" alt=""><span class="titel">' + esc(k.name) + '<small>' + (BUCH_ZEICHEN[k.k] || '') + '</small></span>' + (an ? HAKEN : '') + '</button>';
+    i++;
+  });
+  for (var x = i; x < 4 && x < i + 2; x++) {
+    var f = BUCH[(x) % BUCH.length];
+    h += '<button class="buch ' + f + '" disabled aria-label="Kapitel kommt bald"><img src="bild_buch_' + f + '.png" alt=""><span class="titel">bald<small>…</small></span></button>';
+  }
+  return h + '</div><img class="brett" src="bild_regalbrett.png" alt=""></div>';
+}
+function regalKlicks(m, auswahl, mehrfach, neu) {
+  Array.prototype.forEach.call(m.querySelectorAll('.buch[data-k]'), function (b) {
+    b.onclick = function () {
+      var k = b.getAttribute('data-k'), i = auswahl.indexOf(k);
+      if (mehrfach) { if (i >= 0) { if (auswahl.length > 1) auswahl.splice(i, 1); } else auswahl.push(k); }
+      else { auswahl.length = 0; auswahl.push(k); }
+      speichern(); neu();
+    };
+  });
+}
+
+/* ---------- Lernen: Karten anschauen ---------- */
+var LZ = { i: 0, offen: false, liste: null, schluessel: null };
+var SELBST = [['n', 'Noch üben'], ['u', 'Unsicher'], ['g', 'Gewusst']];
+function lernListe() { return vokabelnIn([S.lernKap]).filter(function (v) { return !S.nurNochUeben || S.selbst[v.id] === 'n'; }).map(function (v) { return v.id; }); }
+function ansichtLernen(m) {
+  if (FREI.indexOf(S.lernKap) < 0) S.lernKap = FREI[0];
+  var schl = S.lernKap + '|' + S.nurNochUeben;
+  if (!LZ.liste || LZ.schluessel !== schl) { LZ.schluessel = schl; LZ.liste = lernListe(); LZ.i = 0; LZ.offen = false; }
+  var wahl = [S.lernKap], nNoch = vokabelnIn([S.lernKap]).filter(function (v) { return S.selbst[v.id] === 'n'; }).length;
+  var steuer = '<div class="zeile mitte" style="margin-top:12px"><b>Zuerst zeigen:</b>' +
+    '<button class="pill" id="richtB" aria-current="' + (S.lernRichtung !== 'E' ? 'page' : 'false') + '">Begriff</button>' +
+    '<button class="pill" id="richtE" aria-current="' + (S.lernRichtung === 'E' ? 'page' : 'false') + '">Erklärung</button>' +
+    '<span style="width:14px"></span><button class="knopf' + (S.nurNochUeben ? ' voll' : '') + '" id="nurNoch" aria-pressed="' + S.nurNochUeben + '">Nur meine Noch-üben-Karten (' + nNoch + ')</button></div>';
+  if (!LZ.liste.length) {
+    m.innerHTML = ueber('Lernen: Karten anschauen') + regal(wahl, false) + steuer +
+      '<div class="box" style="text-align:center"><p><b>In diesem Kapitel hast du keine Noch-üben-Karten.</b></p><p class="klein">Tippe nach dem Umdrehen einer Karte auf „Noch üben“, dann kommt sie hierher.</p></div>';
+  } else {
+    if (LZ.i >= LZ.liste.length) LZ.i = 0;
+    var v = ID[LZ.liste[LZ.i]], erkl = S.lernRichtung === 'E', vorne;
+    if (!LZ.offen) vorne = erkl
+      ? '<span class="stufe">Welcher Begriff ist das?</span><span class="frage" style="font-size:30px">' + esc(v.muster) + '</span><span class="klein">Tippe auf die Karte, dann siehst du den Begriff.</span>'
+      : '<span class="stufe">Was bedeutet das?</span><span class="frage kurz">' + esc(v.begriff) + '</span><span class="klein">Tippe auf die Karte, dann siehst du die Erklärung.</span>';
+    else vorne = erkl
+      ? '<span class="stufe">Das ist:</span><span class="frage kurz">' + esc(v.begriff) + '</span><span class="klein">' + esc(v.muster) + '</span>' + (v.hinweis ? '<span class="klein">' + esc(v.hinweis) + '</span>' : '') + (v.skizze ? '<span class="skizze">' + v.skizze + '</span>' : '')
+      : '<span class="stufe">' + esc(v.begriff) + '</span><span class="frage" style="font-size:32px">' + esc(v.muster) + '</span>' + (v.hinweis ? '<span class="klein">' + esc(v.hinweis) + '</span>' : '') + (v.skizze ? '<span class="skizze">' + v.skizze + '</span>' : '');
+    var sel = S.selbst[v.id];
+    m.innerHTML = ueber('Lernen: Karten anschauen') + regal(wahl, false) + steuer +
+      '<p class="info" style="margin-top:10px">' + esc(kapName(S.lernKap)) + ' · ' + esc(v.thema) + ' · Karte ' + (LZ.i + 1) + ' von ' + LZ.liste.length + '</p>' +
+      '<button class="fragekarte" id="lkarte" style="width:100%;font:inherit;color:inherit;cursor:pointer" aria-label="Karte umdrehen">' +
+      '<img src="bild_eule_tinte.png" alt=""><span class="mitte">' + vorne + '</span></button>' +
+      (LZ.offen ? '<p class="klein" style="text-align:center;margin:8px 0 0">Wie gut konntest du das?</p><div class="selbst">' + SELBST.map(function (x) { return '<button class="knopf" data-sel="' + x[0] + '" aria-pressed="' + (sel === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="fuss">' + CURL + '<button class="knopf" id="zur" ' + (LZ.i ? '' : 'disabled') + '>◀ Zurück</button><button class="gross" id="dreh">Karte umdrehen</button><button class="knopf" id="vor">Weiter ▶</button>' + CURL_R + '</div>' +
+      '<div class="zeile mitte">' + (KANN_SPRECHEN ? '<button class="knopf" id="lvorlesen">🔊 Vorlesen</button>' : '') + '<button class="knopf" id="misch">Karten mischen</button></div>';
+    $('lkarte').onclick = $('dreh').onclick = function () { LZ.offen = !LZ.offen; zeige('lernen'); };
+    $('zur').onclick = function () { if (LZ.i > 0) { LZ.i--; LZ.offen = false; zeige('lernen'); } };
+    $('vor').onclick = function () { LZ.i = (LZ.i + 1) % LZ.liste.length; LZ.offen = false; zeige('lernen'); };
+    $('misch').onclick = function () { LZ.liste = M.mische(LZ.liste); LZ.i = 0; LZ.offen = false; zeige('lernen'); };
+    if ($('lvorlesen')) $('lvorlesen').onclick = function () {
+      sprich(LZ.offen ? (erkl ? 'Das ist: ' + v.begriff : v.begriff + '. ' + v.muster) : (erkl ? 'Welcher Begriff ist das? ' + v.muster : 'Was bedeutet das? ' + v.begriff));
+    };
+    Array.prototype.forEach.call(m.querySelectorAll('[data-sel]'), function (b) {
+      b.onclick = function () { S.selbst[v.id] = b.getAttribute('data-sel'); speichern(); LZ.i = (LZ.i + 1) % LZ.liste.length; LZ.offen = false; zeige('lernen'); };
+    });
+  }
+  m.insertAdjacentHTML('beforeend', '<p class="klein" style="text-align:center">Beim Lernen gibt es keine Sterne. Sterne sammelst du im Vokabel-Champion.</p>');
+  regalKlicks(m, wahl, false, function () { S.lernKap = wahl[0]; zeige('lernen'); });
+  $('richtB').onclick = function () { S.lernRichtung = 'B'; LZ.offen = false; speichern(); zeige('lernen'); };
+  $('richtE').onclick = function () { S.lernRichtung = 'E'; LZ.offen = false; speichern(); zeige('lernen'); };
+  $('nurNoch').onclick = function () { S.nurNochUeben = !S.nurNochUeben; speichern(); zeige('lernen'); };
+}
+
+/* ---------- Vokabel-Champion: Kapitel und Stufe ---------- */
+function tier(s, bild, sub) {
+  return '<button class="tier t' + s + '" data-s="' + s + '" aria-pressed="' + (S.stufe === s) + '">' + (S.stufe === s ? HAKEN : '') + '<img src="' + bild + '" alt=""><span class="name">' + STUFE_NAME[s] + '</span><span class="sub">' + sub + '</span></button>';
+}
+function tierAuswahl() { return '<div class="tiere">' + tier('E', 'bild_eule.png', 'auswählen · 1 Stern') + tier('L', 'bild_loewe.png', 'Lücken füllen · 2 Sterne') + tier('F', 'bild_fuchs.png', 'selbst erklären · 3 Sterne') + '</div>'; }
+function ansichtChampion(m) {
+  if (!S.homeOk && istIOS() && !istApp()) return ansichtStart(m);
+  S.kapWahl = S.kapWahl.filter(function (k) { return FREI.indexOf(k) >= 0; }); if (!S.kapWahl.length) S.kapWahl = FREI.slice();
+  setStufe(S.stufe);
+  var pool = vokabelnIn(S.kapWahl), dran = pool.filter(function (v) { var k = karte(v.id); return k && k.n <= heute; }).length,
+    neu = Math.min(pool.filter(function (v) { return !karte(v.id); }).length, Math.max(0, (E.neueProTag || 10) - neuHeute()));
+  m.innerHTML = ueber('Wähle dein Kapitel') + regal(S.kapWahl, true) +
+    '<p class="klein" style="text-align:center;margin:4px 0 0">Du kannst ein oder mehrere Kapitel wählen.</p>' +
+    ueber('Wähle deine Stufe') +
+    tierAuswahl() +
+    grossKnopf('los', 'Los geht’s', 'rays', true) +
+    '<p class="klein" style="text-align:center">' + (dran + neu ? 'Heute dran: ' + dran + ' Karten, dazu ' + neu + ' neue.' : 'Heute ist nichts mehr dran. Du kannst trotzdem freiwillig üben.') + ' Eine Runde hat bis zu ' + (E.kartenProRunde || 10) + ' Karten.</p>';
+  regalKlicks(m, S.kapWahl, true, function () { zeige('champion'); });
+  Array.prototype.forEach.call(m.querySelectorAll('.tier'), function (b) { b.onclick = function () { S.stufe = b.getAttribute('data-s'); speichern(); zeige('champion'); }; });
+  $('los').onclick = function () { R = { karten: rundeBauen(S.kapWahl), i: 0, stufe: S.stufe, gewusst: 0, sterne: 0 }; if (!R.karten.length) return; neueKarte(); zeige('runde'); };
+  if (R && R.live && Date.now() < R.live.ende) m.insertAdjacentHTML('afterbegin', '<div class="hinweisbox">Deine Live-Runde läuft noch. <button class="knopf" id="zurLive">Zurück zur Live-Runde</button></div>');
+  if ($('zurLive')) $('zurLive').onclick = function () { zeige('runde'); };
+}
+
+/* ---------- Runde ---------- */
+var R = null, K = null; // R = Runde, K = aktuelle Karte
+var ART_NAME = { auswahl: 'Auswahl', rf: 'Stimmt das?', umkehrA: 'Umkehrkarte', bildA: 'Bildkarte', luecke: 'Lückentext', bg: 'Beispiel oder Gegenbeispiel?', reihe: 'Reihenfolge', frei: 'Erklären', umkehrF: 'Umkehrkarte', bildF: 'Bildkarte' };
+function artWaehlen(v, s) {
+  var haupt = { E: 'auswahl', L: 'luecke', F: 'frei' }[s], extra = [];
+  if (s === 'E') { if (v.rf) extra.push('rf'); if (v.umkehr) extra.push('umkehrA'); if (v.bild) extra.push('bildA'); }
+  if (s === 'L') { if (v.bg) extra.push('bg'); if (v.reihe) extra.push('reihe'); }
+  if (s === 'F') { if (v.umkehr) extra.push('umkehrF'); if (v.bild) extra.push('bildF'); }
+  if (!extra.length || Math.random() < 0.5) return haupt;
+  return extra[Math.floor(Math.random() * extra.length)];
+}
+function neueKarte() {
+  var e = R.karten[R.i], v = ID[e.id];
+  var kk = karte(e.id);
+  K = { v: v, art: artWaehlen(v, R.stufe), faellig: e.faellig, dran: istDran(e.id, e.faellig), tage: kk ? kk.n - heute : 0, fertig: false, urteil: null, versuch: 1, tipp: false };
+  if (K.art === 'auswahl') K.opt = M.mische([{ t: v.eule_richtig, ok: true }].concat(v.eule_falsch.map(function (t) { return { t: t, ok: false }; })));
+  if (K.art === 'umkehrA') K.opt = M.mische([{ t: v.umkehr.antwort, ok: true }].concat(v.umkehr.falsch.map(function (t) { return { t: t, ok: false }; })));
+  if (K.art === 'bildA') K.opt = M.mische([{ t: v.bild.antwort, ok: true }].concat(v.bild.falsch.map(function (t) { return { t: t, ok: false }; })));
+  if (K.art === 'rf') { K.rf = v.rf[Math.floor(Math.random() * v.rf.length)]; K.stufe2 = false; }
+  if (K.art === 'luecke') {
+    K.teile = []; K.loesung = [];
+    v.loewe_text.split(/(\[[^\]]+\])/).forEach(function (t) { if (/^\[.*\]$/.test(t)) { K.loesung.push(t.slice(1, -1)); K.teile.push(null); } else if (t) K.teile.push(t); });
+    K.bank = M.mische(K.loesung.concat(v.loewe_ablenker)).map(function (w, i) { return { w: w, i: i, frei: true }; });
+    K.fuell = K.loesung.map(function () { return null; }); K.aktiv = 0;
+  }
+  if (K.art === 'bg') K.opt = M.mische(v.bg.b.map(function (t) { return { t: t, ok: true }; }).concat(v.bg.g.map(function (g) { return { t: g.t, ok: false, warum: g.warum }; })));
+  if (K.art === 'reihe') { do { K.pool = M.mische(v.reihe.schritte.map(function (t, i) { return { t: t, i: i }; })); } while (K.pool.every(function (p, i) { return p.i === i; }) && v.reihe.schritte.length > 1); K.gelegt = []; }
+  K.text = ''; K.verlauf = [];
+}
+function frageText() {
+  var v = K.v;
+  switch (K.art) {
+    case 'rf': return { stufe: 'Stimmt das?', frage: K.rf.satz };
+    case 'umkehrA': case 'umkehrF': return { stufe: 'Wie heißt der Begriff?', frage: v.umkehr.text.replace(/ Wie heißt (sie|er|es|das)\?$/, '') , klein: true };
+    case 'bildA': case 'bildF': return { stufe: 'Bildkarte', frage: v.bild.frage, bild: v.bild.svg };
+    case 'luecke': return { stufe: 'Fülle die Lücken', frage: v.begriff, kurz: true };
+    case 'bg': return { stufe: 'Beispiel oder Gegenbeispiel?', frage: v.bg.aufgabe };
+    case 'reihe': return { stufe: 'Bring in die richtige Reihenfolge', frage: v.reihe.aufgabe };
+    default: return { stufe: STUFE_NAME[R.stufe], frage: v.frage };
+  }
+}
+var LIVEUHR = null;
+function liveRest() { return Math.max(0, Math.ceil((R.live.ende - Date.now()) / 1000)); }
+function mmss(sek) { return Math.floor(sek / 60) + ':' + ('0' + sek % 60).slice(-2); }
+function ansichtRunde(m) {
+  setStufe(R.stufe);
+  var v = K.v, f = frageText(), live = !!R.live;
+  var tipp = R.stufe !== 'E' && v.skizze && K.art !== 'bildA' && K.art !== 'bildF';
+  var tw = !live && !K.urteil ? '<span class="tierwahl" role="group" aria-label="Stufe wechseln">' + ['E', 'L', 'F'].map(function (s) {
+    return '<button data-tw="' + s + '" aria-pressed="' + (R.stufe === s) + '" aria-label="' + STUFE_NAME[s] + '" title="' + STUFE_NAME[s] + '"><img src="' + { E: 'bild_eule.png', L: 'bild_loewe.png', F: 'bild_fuchs.png' }[s] + '" alt=""></button>'; }).join('') + '</span>' : '';
+  m.innerHTML = '<p class="info">' + (live ? '<b>Live-Runde</b> · noch <span class="live-uhr" id="liveuhr">' + mmss(liveRest()) + '</span> · ' + R.live.sterne + ' Sterne · ' : '') +
+    esc(kapName(v.kap)) + ' · ' + STUFE_NAME[R.stufe] + ' · ' + ART_NAME[K.art] + (live ? '' : ' · Karte ' + (R.i + 1) + ' von ' + R.karten.length) + tw + '</p>' +
+    '<section class="fragekarte">' + vorleseKnopf() + '<img src="' + TIER_BILD[R.stufe] + '" alt=""><div class="mitte"><div class="stufe">' + esc(f.stufe) + '</div>' +
+    (f.bild ? '<div class="skizze">' + f.bild + '</div>' : '') +
+    '<p class="frage' + (f.kurz ? ' kurz' : '') + '"' + (f.klein ? ' style="font-size:32px"' : '') + '>' + esc(f.frage) + '</p>' +
+    (tipp && !K.urteil ? (K.tipp ? '<div class="skizze">' + v.skizze + '</div>' : '<button class="tippknopf" id="tipp">Tipp: Skizze zeigen (1 Stern weniger)</button>') : '') +
+    '</div>' + (f.bild || K.tipp ? '' : GEO) + '</section>' +
+    '<div id="antwortbereich"></div>' +
+    '<div class="fuss">' + CURL + '<button class="gross" id="dreh">Karte umdrehen</button>' + CURL_R + (live ? '' : '<span class="zaehler">' + (R.i + 1) + ' von ' + R.karten.length + '</span>') + '</div>';
+  $('dreh').onclick = umdrehen;
+  if ($('tipp')) $('tipp').onclick = function () { K.tipp = true; zeige('runde'); };
+  if ($('vorlesen')) $('vorlesen').onclick = function () {
+    var t = f.stufe + '. ' + f.frage;
+    if (K.opt && (K.art === 'auswahl' || K.art === 'umkehrA' || K.art === 'bildA' || K.art === 'bg')) t += '. ' + K.opt.map(function (o, i) { return 'ABCDEF'[i] + ': ' + o.t; }).join('. ');
+    sprich(t);
+  };
+  Array.prototype.forEach.call(m.querySelectorAll('[data-tw]'), function (b) {
+    b.onclick = function () {
+      var s2 = b.getAttribute('data-tw'); if (s2 === R.stufe) return;
+      var text = K.text, tipp2 = K.tipp; R.stufe = s2; S.stufe = s2; speichern(); neueKarte(); K.text = text; K.tipp = tipp2; zeige('runde');
+    };
+  });
+  if (LIVEUHR) { clearInterval(LIVEUHR); LIVEUHR = null; }
+  if (live) {
+    LIVEUHR = setInterval(function () {
+      if (ANSICHT !== 'runde' || !R || !R.live) { clearInterval(LIVEUHR); LIVEUHR = null; return; }
+      var rest = liveRest(), u = $('liveuhr'); if (u) u.textContent = mmss(rest);
+      if (rest <= 0) { clearInterval(LIVEUHR); LIVEUHR = null; liveFertig(); }
+    }, 500);
+  }
+  zeichneAntwort();
+}
+function antwortKopf(werkzeug) {
+  return '<div class="antwortkopf"><b>Deine Antwort</b><span class="strich" aria-hidden="true"></span>' + (werkzeug ? '<div class="werkzeug" role="toolbar" aria-label="Werkzeuge">' +
+    '<button id="wStift" aria-label="Stift: mit dem Pencil schreiben" title="Stift"><img src="bild_stift.png" alt=""></button><button id="wTast" aria-label="Tastatur" title="Tastatur">' + I_KEY + '</button>' +
+    '<button id="wUndo" aria-label="Rückgängig" title="Rückgängig">' + I_UNDO + '</button><button id="wLoesch">Löschen</button></div>' : '') + '</div>';
+}
+function textfeldAn(id, einzeilig) {
+  var t = $(id); t.value = K.text;
+  t.oninput = function () { K.verlauf.push(K.text); if (K.verlauf.length > 50) K.verlauf.shift(); K.text = t.value; };
+  $('wStift').onclick = function () { $('stifthinweis').hidden = false; t.focus(); };
+  $('wTast').onclick = function () { $('stifthinweis').hidden = true; t.focus(); };
+  $('wUndo').onclick = function () { if (K.verlauf.length) { K.text = K.verlauf.pop(); t.value = K.text; } t.focus(); };
+  $('wLoesch').onclick = function () { if (K.text) { K.verlauf.push(K.text); K.text = ''; t.value = ''; } t.focus(); };
+}
+function textfeldHtml(id, einzeilig, platzhalter) {
+  return '<div class="karowrap"><textarea id="' + id + '" class="karo' + (einzeilig ? ' einzeilig' : '') + '" aria-label="Deine Antwort" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(platzhalter) + '"></textarea></div>' +
+    '<p class="klein" id="stifthinweis" hidden>Schreib mit dem Pencil direkt ins Karofeld, groß und Wort für Wort. Prüfe danach den erkannten Text.</p>' +
+    '<p class="klein">Tippen oder mit dem Pencil schreiben: beides ist gleich gut.</p>';
+}
+function zeichneAntwort() {
+  var a = $('antwortbereich'), v = K.v;
+  if (K.urteil) return zeichneErgebnis();
+  if (K.art === 'auswahl' || K.art === 'umkehrA' || K.art === 'bildA' || K.art === 'bg') {
+    a.innerHTML = antwortKopf(false) + (K.art === 'bg' ? '<p class="klein">Tippe alle an, die passen. Es können mehrere sein.</p>' : '') + '<div class="optionen">' + K.opt.map(function (o, i) {
+      return '<button class="option" data-i="' + i + '" aria-pressed="' + !!o.an + '"><span class="mk">' + 'ABCDEF'[i] + '</span><span>' + esc(o.t) + '</span></button>'; }).join('') + '</div>';
+    Array.prototype.forEach.call(a.querySelectorAll('.option'), function (b) {
+      b.onclick = function () { var i = +b.getAttribute('data-i'); if (K.art === 'bg') K.opt[i].an = !K.opt[i].an; else K.opt.forEach(function (o, j) { o.an = j === i; }); zeichneAntwort(); };
+    });
+    $('dreh').disabled = !K.opt.some(function (o) { return o.an; });
+  } else if (K.art === 'rf') {
+    $('dreh').disabled = true;
+    if (!K.stufe2) {
+      a.innerHTML = antwortKopf(false) + '<div class="optionen"><button class="option" id="rfJa"><span class="mk">✓</span>Stimmt</button><button class="option" id="rfNein"><span class="mk">✗</span>Stimmt nicht</button></div>';
+      $('rfJa').onclick = function () { rfStufe1(true); }; $('rfNein').onclick = function () { rfStufe1(false); };
+    } else {
+      a.innerHTML = antwortKopf(false) + '<p><b>Richtig erkannt! Warum ' + (K.rf.stimmt ? 'stimmt' : 'stimmt') + ' das ' + (K.rf.stimmt ? '' : 'nicht') + '?</b> Wähle die passende Begründung.</p><div class="optionen">' +
+        K.gruende.map(function (g, i) { return '<button class="option" data-i="' + i + '"><span class="mk">' + 'AB'[i] + '</span><span>' + esc(g.t) + '</span></button>'; }).join('') + '</div>';
+      Array.prototype.forEach.call(a.querySelectorAll('.option'), function (b) {
+        b.onclick = function () { var g = K.gruende[+b.getAttribute('data-i')]; urteil(g.ok ? 'richtig' : 'falsch', g.ok ? '' : 'Die Begründung passt nicht.'); };
+      });
+    }
+  } else if (K.art === 'luecke') {
+    var j = 0;
+    a.innerHTML = antwortKopf(false) + '<div class="lueckentext">' + K.teile.map(function (t) {
+      if (t !== null) return esc(t);
+      var k = j++, w = K.fuell[k];
+      return '<button class="luecke' + (K.aktiv === k ? ' aktiv' : '') + '" data-l="' + k + '" aria-label="Lücke ' + (k + 1) + '">' + (w != null ? esc(K.bank[w].w) : '&nbsp;') + '</button>';
+    }).join('') + '</div><div class="wortbank" aria-label="Wörter">' + K.bank.map(function (b, i) { return '<button class="wort" data-w="' + i + '"' + (b.frei ? '' : ' disabled') + '>' + esc(b.w) + '</button>'; }).join('') + '</div>' +
+      '<p class="klein">Tippe ein Wort an, es kommt in die markierte Lücke. Tippe eine gefüllte Lücke an, dann ist sie wieder leer.</p>';
+    Array.prototype.forEach.call(a.querySelectorAll('.luecke'), function (b) {
+      b.onclick = function () { var k = +b.getAttribute('data-l'); if (K.fuell[k] != null) { K.bank[K.fuell[k]].frei = true; K.fuell[k] = null; } K.aktiv = k; zeichneAntwort(); };
+    });
+    Array.prototype.forEach.call(a.querySelectorAll('.wort'), function (b) {
+      b.onclick = function () {
+        var w = +b.getAttribute('data-w'), k = K.aktiv;
+        if (k == null || K.fuell[k] != null) k = K.fuell.indexOf(null);
+        if (k < 0) return;
+        K.fuell[k] = w; K.bank[w].frei = false; var n = K.fuell.indexOf(null); K.aktiv = n < 0 ? null : n; zeichneAntwort();
+      };
+    });
+    $('dreh').disabled = K.fuell.indexOf(null) >= 0;
+  } else if (K.art === 'reihe') {
+    a.innerHTML = antwortKopf(false) + '<p class="klein">Tippe die Schritte in der richtigen Reihenfolge an. Antippen in deiner Liste nimmt einen Schritt wieder heraus.</p>' +
+      '<ol class="reihe">' + K.gelegt.map(function (p, i) { return '<li><button class="option" data-g="' + i + '"><span class="mk">' + (i + 1) + '</span><span>' + esc(p.t) + '</span></button></li>'; }).join('') + '</ol>' +
+      '<div class="wortbank">' + K.pool.map(function (p, i) { return '<button class="option" style="width:100%" data-p="' + i + '"><span class="mk">?</span><span>' + esc(p.t) + '</span></button>'; }).join('') + '</div>';
+    Array.prototype.forEach.call(a.querySelectorAll('[data-p]'), function (b) { b.onclick = function () { K.gelegt.push(K.pool.splice(+b.getAttribute('data-p'), 1)[0]); zeichneAntwort(); }; });
+    Array.prototype.forEach.call(a.querySelectorAll('[data-g]'), function (b) { b.onclick = function () { K.pool.push(K.gelegt.splice(+b.getAttribute('data-g'), 1)[0]); zeichneAntwort(); }; });
+    $('dreh').disabled = K.pool.length > 0;
+  } else {
+    var einz = K.art !== 'frei';
+    a.innerHTML = antwortKopf(true) + (K.hinweis ? '<div class="hinweisbox"><b>' + esc(K.hinweis) + '</b></div>' : '') +
+      textfeldHtml('feld', einz, einz ? 'Schreib hier den Begriff hin' : 'Schreib hier deine Erklärung hin');
+    textfeldAn('feld', einz);
+    $('dreh').disabled = false;
+  }
+}
+function rfStufe1(sagtStimmt) {
+  if (sagtStimmt !== K.rf.stimmt) return urteil('falsch', 'Die Aussage ' + (K.rf.stimmt ? 'stimmt.' : 'stimmt nicht.'));
+  K.stufe2 = true; K.gruende = M.mische([{ t: K.rf.warum, ok: true }, { t: K.rf.falsch, ok: false }].filter(function (g) { return g.t; }));
+  if (K.gruende.length < 2) return urteil('richtig', '');
+  zeichneAntwort();
+}
+function begriffBewerten(d, eingabe) {
+  var a = norm(eingabe).trim(), richt = [d.antwort].concat(d.auch || []), zw = d.zweifel || [];
+  if (!a) return 'falsch';
+  function gleich(x) { var b = norm(x).trim(); if (a === b) return true; return b.length >= 5 && lev(a, b) <= (b.length < 10 ? 1 : 2); }
+  if (K.versuch === 1 && (d.nochmal || []).some(function (x) { return norm(x).trim() === a; })) return 'nochmal';
+  if (richt.some(gleich)) return 'richtig';
+  if (zw.some(gleich)) return 'gelb';
+  var ans = ' ' + a + ' ';
+  if (richt.some(function (x) { return hat(ans, x); })) return 'richtig';
+  if (zw.some(function (x) { return hat(ans, x); })) return 'gelb';
+  return 'falsch';
+}
+function umdrehen() {
+  if (K.urteil) return weiter();
+  var v = K.v;
+  if (K.art === 'auswahl' || K.art === 'umkehrA' || K.art === 'bildA') { var o = K.opt.filter(function (x) { return x.an; })[0]; if (!o) return; return urteil(o.ok ? 'richtig' : 'falsch'); }
+  if (K.art === 'bg') { var ok = K.opt.every(function (x) { return !!x.an === x.ok; }); return urteil(ok ? 'richtig' : 'falsch'); }
+  if (K.art === 'luecke') { var alle = K.loesung.every(function (w, i) { return K.fuell[i] != null && K.bank[K.fuell[i]].w.toLowerCase() === w.toLowerCase(); }); return urteil(alle ? 'richtig' : 'falsch'); }
+  if (K.art === 'reihe') { return urteil(K.gelegt.every(function (p, i) { return p.t === v.reihe.schritte[i]; }) ? 'richtig' : 'falsch'); }
+  if (K.art === 'frei') { var b = bewerte(v, K.text); return urteil(b[0] === 'richtig' ? 'richtig' : b[0] === 'Zweifel' ? 'gelb' : 'falsch', b[1]); }
+  var d = K.art === 'umkehrF' ? v.umkehr : v.bild, u = begriffBewerten(d, K.text);
+  if (u === 'nochmal') { K.versuch = 2; K.hinweis = window.NOCHMAL_HINWEIS || 'Schreibe den Begriff vollständig aus.'; return zeichneAntwort(); }
+  urteil(u);
+}
+function urteil(u, grund) { K.urteil = u; K.grund = grund || ''; K.zaehlt = u === 'richtig'; if (u === 'richtig') ton('richtig'); zeichneErgebnis(); }
+function loesungHtml() {
+  var v = K.v, h = '';
+  if (K.art === 'auswahl' || K.art === 'umkehrA' || K.art === 'bildA' || K.art === 'bg') {
+    h += '<div class="optionen">' + K.opt.map(function (o, i) {
+      var cls = o.ok ? ' ok' : (o.an ? ' nein' : '');
+      return '<div class="option' + cls + '"><span class="mk">' + (o.ok ? '✓' : (o.an ? '✗' : 'ABCDEF'[i])) + '</span><span>' + esc(o.t) + (o.warum && o.an ? '<small>' + esc(o.warum) + '</small>' : '') + '</span></div>'; }).join('') + '</div>';
+  }
+  if (K.art === 'rf') h += '<p><b>Die Aussage ' + (K.rf.stimmt ? 'stimmt' : 'stimmt nicht') + '.</b> ' + esc(K.rf.warum) + '</p>';
+  if (K.art === 'luecke') { var j = 0; h += '<div class="lueckentext">' + K.teile.map(function (t) { if (t !== null) return esc(t); var k = j++, w = K.fuell[k] != null ? K.bank[K.fuell[k]].w : ''; var ok = w.toLowerCase() === K.loesung[k].toLowerCase();
+    return (ok ? '<span class="luecke ok">' + esc(w) + '</span>' : '<span class="luecke nein">' + esc(w || '…') + '</span><span class="luecke ok">' + esc(K.loesung[k]) + '</span>'); }).join('') + '</div>'; }
+  if (K.art === 'reihe') h += '<ol>' + v.reihe.schritte.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+  if (K.art === 'frei' || K.art === 'umkehrF' || K.art === 'bildF') h += '<p class="eigen">Deine Antwort: „' + esc(K.text || '(leer)') + '“</p>';
+  if (K.art === 'umkehrF' || K.art === 'bildF') h += '<p class="muster">' + esc((K.art === 'umkehrF' ? v.umkehr : v.bild).antwort) + '</p>';
+  h += '<p class="klein" style="margin-bottom:2px"><b>' + esc(v.begriff) + ':</b></p><p class="muster">' + esc(v.muster) + '</p>';
+  if (v.hinweis) h += '<p class="klein">' + esc(v.hinweis) + '</p>';
+  if (v.skizze) h += '<div class="skizze">' + v.skizze + '</div>';
+  return h;
+}
+function zeichneErgebnis() {
+  var a = $('antwortbereich'), u = K.urteil, n = sterneFuer(R.stufe, K.dran, K.tipp, !!R.live);
+  var titel = u === 'richtig' ? (n ? 'Richtig! +' + n + ' ' + (n === 1 ? 'Stern' : 'Sterne') : 'Richtig!') : u === 'gelb' ? 'Vergleiche selbst' : 'Noch nicht ganz';
+  var sym = u === 'richtig' ? '✓' : u === 'gelb' ? '?' : '✗';
+  var selbst = K.art === 'frei' || K.art === 'umkehrF' || K.art === 'bildF';
+  var h = '<div class="ergebnis ' + u + '" role="status">' + (u === 'richtig' ? '<img class="freut" src="' + FREUT_BILD[R.stufe] + '" alt="">' : '') + '<h3><span class="symbol" aria-hidden="true">' + sym + '</span>' + titel + '</h3>';
+  if (u === 'gelb') h += '<p>Die App ist sich nicht sicher. Lies die Musterantwort und entscheide ehrlich.</p>';
+  if (u !== 'falsch' && !K.dran && !R.live) h += '<p class="klein">Diese Karte ist erst ' + (K.tage === 1 ? 'morgen' : 'in ' + K.tage + ' Tagen') + ' wieder dran. Dafür gibt es diesmal keine Sterne.</p>';
+  else if (u !== 'falsch' && K.tipp) h += '<p class="klein">Mit Skizzen-Tipp: 1 Stern weniger.</p>';
+  h += loesungHtml();
+  if (u === 'gelb' || (u === 'falsch' && selbst)) {
+    h += '<div class="zeile" style="margin-top:8px"><button class="knopf' + (K.zaehlt ? ' voll' : '') + '" id="selbstJa" aria-pressed="' + K.zaehlt + '">Ich hatte es richtig</button>' +
+      '<button class="knopf' + (!K.zaehlt ? ' voll' : '') + '" id="selbstNein" aria-pressed="' + !K.zaehlt + '">Noch nicht gewusst</button></div>';
+  }
+  a.innerHTML = antwortKopf(false) + h + '</div>';
+  if ($('selbstJa')) { $('selbstJa').onclick = function () { K.zaehlt = true; zeichneErgebnis(); }; $('selbstNein').onclick = function () { K.zaehlt = false; zeichneErgebnis(); }; }
+  var d = $('dreh'); d.disabled = false; d.textContent = R.live || R.i + 1 < R.karten.length ? 'Nächste Karte' : 'Runde beenden';
+  var tw = document.querySelector('.tierwahl'); if (tw) tw.remove();
+}
+function weiter() {
+  var n = eintragen(K.v.id, K.zaehlt, R.stufe, K.faellig, { tipp: K.tipp, live: !!R.live });
+  if (K.zaehlt) { R.gewusst++; R.sterne += n; }
+  if (R.live) {
+    var L = S.live[R.live.code]; L.karten++; if (K.zaehlt) { L.richtig++; L.sterne += n; } L.stufen[R.stufe] = (L.stufen[R.stufe] || 0) + 1; R.live.sterne = L.sterne; speichern();
+    R.i++; if (R.i >= R.karten.length) { R.karten = M.mische(R.karten); R.i = 0; }
+    R.neueAbz = (R.neueAbz || []).concat(abzPruefen(false));
+    if (Date.now() >= R.live.ende) return liveFertig();
+    neueKarte(); return zeige('runde');
+  }
+  R.i++;
+  if (R.i >= R.karten.length) { R.neueAbz = abzPruefen(true); if (R.neueAbz.length) ton('abz'); return zeige('ende'); }
+  R.neueAbz = (R.neueAbz || []).concat(abzPruefen(false));
+  neueKarte(); zeige('runde');
+}
+function ansichtEnde(m) {
+  setStufe(R.stufe);
+  m.innerHTML = ueber('Runde geschafft!') + '<div class="box" style="text-align:center"><img src="' + TIER_BILD[R.stufe] + '" alt="" style="height:150px"><p style="font-size:26px;margin:6px 0"><b>' + R.gewusst + ' von ' + R.karten.length + '</b> Karten gewusst</p>' +
+    '<p style="font-size:24px;display:flex;align-items:center;justify-content:center;gap:8px"><img src="bild_stern.png" alt="" style="height:34px"> +' + R.sterne + ' Sterne</p>' +
+    ((R.neueAbz || []).length ? '<p><img src="bild_medaille.png" alt="" style="height:40px;vertical-align:middle"> Neues Abzeichen: <b>' + R.neueAbz.map(esc).join(', ') + '</b></p>' : '') + '</div>' +
+    grossKnopf('nochmal', 'Noch eine Runde', 'rays', true) + '<div class="zeile mitte"><button class="knopf" id="zumStand">Mein Fortschritt ansehen</button></div>';
+  $('nochmal').onclick = function () { zeige('champion'); };
+  $('zumStand').onclick = function () { zeige('stand'); };
+}
+
+/* ---------- Live-Runde ---------- */
+var LIVEWARTE = null;
+function liveText(code) {
+  var L = S.live[code];
+  var t = ['LIVE', 'Code: ' + code, 'Datum: ' + M.tagDatum(L.tag), 'Sterne: ' + L.sterne, 'Karten: ' + L.karten, 'richtig: ' + L.richtig,
+    'Stufen: E' + (L.stufen.E || 0) + ' L' + (L.stufen.L || 0) + ' F' + (L.stufen.F || 0), 'Version: ' + M.APP_VERSION].join(' | ');
+  return t + ' | Prüfcode: ' + M.pruefcode(t);
+}
+function liveStarten(r, code) {
+  var ende = M.liveStart(r) + r.minuten * 60000;
+  var ids = V.filter(function (v) { return r.kapitel.indexOf(v.kap) >= 0; }).map(function (v) { return { id: v.id, faellig: false }; });
+  R = { live: { code: code, ende: ende, sterne: S.live[code].sterne }, karten: M.mische(ids), i: 0, stufe: S.live[code].stufe, gewusst: 0, sterne: 0 };
+  neueKarte(); zeige('runde');
+}
+function liveFertig() { if (LIVEUHR) { clearInterval(LIVEUHR); LIVEUHR = null; } var c = R.live.code; R = null; LIVE_ZULETZT = c; zeige('liveEnde'); }
+var LIVE_ZULETZT = null;
+function ansichtLive(m) {
+  if (LIVEWARTE) { clearInterval(LIVEWARTE); LIVEWARTE = null; }
+  if (R && R.live) { if (Date.now() < R.live.ende) return zeige('runde'); return liveFertig(); }
+  setStufe(S.stufe);
+  m.innerHTML = ueber('Live-Runde', 'h1') +
+    '<div class="box" style="text-align:center"><p>Alle spielen gleichzeitig ' + (+E.liveMinuten || 7) + ' Minuten. Es zählen nur die Sterne aus dieser Runde. Am Ende siehst du die Besten am Beamer.</p>' +
+    '<label for="lcode" style="font-weight:700;display:block;margin-bottom:6px">Live-Code eingeben</label>' +
+    '<input id="lcode" class="whcode" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK">' +
+    '<p id="lfehler" class="warnung" hidden></p></div>' + ueber('Wähle deine Stufe') + tierAuswahl() +
+    '<p class="klein" style="text-align:center">Während der Live-Runde bleibt die Stufe gleich.</p>' + grossKnopf('mitmachen', 'Mitmachen', 'rays', true);
+  Array.prototype.forEach.call(m.querySelectorAll('.tier'), function (b) { b.onclick = function () { S.stufe = b.getAttribute('data-s'); speichern(); var c = $('lcode').value; zeige('live'); $('lcode').value = c; }; });
+  $('mitmachen').onclick = function () {
+    var r = M.liveCodeLesen($('lcode').value), f = r.fehler;
+    if (!f && r.tag !== heute) f = 'Dieser Live-Code gilt nur am ' + M.tagLesbar(r.tag) + '.';
+    var start = f ? 0 : M.liveStart(r), ende = start + (r.minuten || 0) * 60000;
+    if (!f && Date.now() >= ende) { if (S.live[r.code]) { LIVE_ZULETZT = r.code; return zeige('liveEnde'); } f = 'Diese Live-Runde ist schon vorbei.'; }
+    if (f) { $('lfehler').textContent = f; $('lfehler').hidden = false; return; }
+    if (!S.live[r.code]) {
+      S.live[r.code] = { tag: heute, sterne: 0, karten: 0, richtig: 0, stufen: {}, stufe: S.stufe, abgegeben: false };
+      Object.keys(S.live).forEach(function (c) { if (heute - (S.live[c].tag || 0) > 30) delete S.live[c]; });
+      speichern();
+    }
+    if (Date.now() >= start) return liveStarten(r, r.code);
+    m.innerHTML = ueber('Gleich geht’s los!', 'h1') + '<div class="box" style="text-align:center"><p>Die Live-Runde startet um ' + M.uhrzeit(r.startMin) + ' Uhr.</p><div class="countdown" id="cd"></div>' +
+      '<p class="klein">Lass die App offen. Es geht von selbst los.</p></div>';
+    var tick = function () {
+      var rest = Math.ceil((start - Date.now()) / 1000);
+      if (rest <= 0) { clearInterval(LIVEWARTE); LIVEWARTE = null; if (ANSICHT === 'live') liveStarten(r, r.code); return; }
+      var c = $('cd'); if (c) c.textContent = mmss(rest);
+    };
+    tick(); LIVEWARTE = setInterval(tick, 500);
+  };
+}
+function ansichtLiveEnde(m) {
+  var code = LIVE_ZULETZT, L = S.live[code]; if (!L) return zeige('live');
+  setStufe(L.stufe);
+  var ok = abgebenMoeglich();
+  m.innerHTML = ueber('Zeit ist um!', 'h1') + '<div class="box" style="text-align:center"><img src="' + TIER_BILD[L.stufe] + '" alt="" style="height:140px">' +
+    '<p style="font-size:24px;display:flex;align-items:center;justify-content:center;gap:8px"><img src="bild_stern.png" alt="" style="height:38px"><b>' + L.sterne + ' Sterne</b></p>' +
+    '<p>' + L.richtig + ' von ' + L.karten + ' Karten richtig</p></div>' +
+    (ok ? '<div class="zeile mitte"><a class="gross" id="liveab" href="' + esc(formsLink(liveText(code))) + '" target="_blank" rel="noopener">Live-Ergebnis abgeben</a></div>' +
+      '<div class="hinweisbox klein">Im Formular nur noch auf <b>„Absenden“</b> tippen. Danach zeigt deine Lehrkraft die Besten am Beamer.' + (L.abgegeben ? ' Du hast schon abgegeben. Nochmal abgeben brauchst du nur, wenn es nicht geklappt hat.' : '') + '</div>'
+      : '<div class="warnung">Abgeben geht gerade nicht, weil die Einstellungen der App fehlerhaft sind. Sag bitte in der Mathestunde Bescheid.</div>') +
+    '<div class="zeile mitte"><button class="knopf" id="liveFertig">Fertig</button></div>';
+  if ($('liveab')) $('liveab').onclick = function () { L.abgegeben = true; speichern(); };
+  $('liveFertig').onclick = function () { zeige('champion'); };
+}
+
+/* ---------- Wiederholung ---------- */
+var W = null, UHR = null;
+function stoppeUhr() { if (UHR) { clearInterval(UHR); UHR = null; } }
+function ansichtWH(m) {
+  if (W && W.phase && ANSICHT === 'wh') return whPhase(m);
+  var vorab = (location.hash.match(/wh=([A-Za-z0-9\-]+)/) || [])[1] || '';
+  m.innerHTML = ueber('Wiederholung', 'h1') +
+    '<div class="box" style="text-align:center"><p>Die Wiederholung gibt es nur in der Mathestunde. Den Code siehst du an der Tafel.</p>' +
+    '<label for="code" style="font-weight:700;display:block;margin-bottom:6px">Code eingeben</label>' +
+    '<input id="code" class="whcode" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" value="' + esc(vorab) + '">' +
+    '<p id="codefehler" class="warnung" hidden></p></div>' + grossKnopf('whstart', 'Wiederholung starten', 'rays', true) +
+    '<p class="klein" style="text-align:center">Im Code kommen 0, O, 1, I und L nie vor.</p>';
+  $('whstart').onclick = function () {
+    var r = M.whCodeLesen($('code').value), f = r.fehler || M.whGueltig(r, heute);
+    if (r.fehler && !M.liveCodeLesen($('code').value).fehler) f = 'Das ist ein Live-Code. Tippe oben auf „Live-Runde“.';
+    if (f) { $('codefehler').textContent = f; $('codefehler').hidden = false; return; }
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    var alt = S.wh[r.code];
+    if (!alt) {
+      var ids;
+      if (r.modus === 1) ids = M.mische(r.ids).slice(0, 2);
+      else ids = M.mische(V.filter(function (v) { return r.kapitel.indexOf(v.kap) >= 0; }).map(function (v) { return v.id; })).slice(0, 2);
+      alt = S.wh[r.code] = { ids: ids, antw: ['', ''], fertig: false, tag: heute, start: Date.now() };
+      // alte Einträge aufräumen (älter als 30 Tage)
+      Object.keys(S.wh).forEach(function (c) { if (heute - (S.wh[c].tag || 0) > 30) delete S.wh[c]; });
+      speichern();
+    }
+    W = { code: r.code, d: alt, i: 0, phase: alt.fertig ? 'fertig' : 'frage' };
+    whPhase(m);
+  };
+}
+function whText() {
+  var d = W.d, teile = ['WH', 'Code: ' + W.code, 'Datum: ' + M.tagDatum(heute)];
+  d.ids.forEach(function (id, k) { teile.push(id + ' ~ ' + (M.sauber(d.antw[k]) || '(leer)')); });
+  teile.push('App: ' + d.app.join(','));
+  if (d.dauer) teile.push('Zeit: ' + Math.floor(d.dauer / 60) + ':' + ('0' + d.dauer % 60).slice(-2));
+  teile.push('Version: ' + M.APP_VERSION, 'Sicherung: ' + M.sicherungCode(S));
+  var t = teile.join(' | '); return t + ' | Prüfcode: ' + M.pruefcode(t);
+}
+function whPhase(m) {
+  setStufe(''); stoppeUhr();
+  var d = W.d;
+  if (W.phase === 'frage') {
+    var v = ID[d.ids[W.i]];
+    K = { text: d.antw[W.i], verlauf: [] };
+    m.innerHTML = '<p class="info">Wiederholung · Begriff ' + (W.i + 1) + ' von 2' + (E.whZeitanzeige ? ' · <span id="uhr"></span>' : '') + '</p>' +
+      '<section class="fragekarte"><img src="bild_eule_tinte.png" alt=""><div class="mitte"><div class="stufe">Erkläre in eigenen Worten</div><p class="frage">' + esc(v.frage) + '</p></div></section>' +
+      '<div>' + antwortKopf(true) + textfeldHtml('feld', false, 'Schreib hier deine Erklärung hin') + '</div>' +
+      '<div class="fuss">' + (W.i ? '<button class="knopf" id="zur">◀ Zurück</button>' : '') + '<button class="gross" id="weiter">' + (W.i ? 'Fertig' : 'Weiter') + '</button><span class="zaehler">' + (W.i + 1) + ' von 2</span></div>';
+    textfeldAn('feld', false);
+    if (E.whZeitanzeige) { var tick = function () { var s = Math.round((Date.now() - d.start) / 1000); var u = $('uhr'); if (u) u.textContent = 'Zeit ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }; tick(); UHR = setInterval(tick, 1000); }
+    var leerOk = false;
+    $('weiter').onclick = function () {
+      d.antw[W.i] = K.text; speichern();
+      if (!K.text.trim() && !leerOk) { leerOk = true; $('weiter').textContent = 'Trotzdem leer lassen'; return; }
+      if (W.i === 0) { W.i = 1; } else { W.phase = 'abgabe'; }
+      whPhase(m);
+    };
+    if (W.i) $('zur').onclick = function () { d.antw[W.i] = K.text; W.i = 0; whPhase(m); };
+    return;
+  }
+  if (W.phase === 'abgabe') {
+    d.app = d.ids.map(function (id, k) { return bewerte(ID[id], d.antw[k] || '')[0]; });
+    d.dauer = Math.round((Date.now() - d.start) / 1000);
+    // falsch oder unsicher: in der Lernkartei zurück ins erste Fach
+    d.ids.forEach(function (id, k) { if (d.app[k] !== 'richtig') { var kk = S.karten[id] || (S.karten[id] = { f: 1, s: 0, n: heute, r: 0, w: 0 }); kk.f = 1; kk.n = heute; } });
+    speichern();
+    var h = ueber('Deine Antworten');
+    d.ids.forEach(function (id, k) { h += '<div class="box"><b>' + esc(ID[id].frage) + '</b><p class="muster">„' + esc(d.antw[k] || '(leer)') + '“</p></div>'; });
+    var ok = abgebenMoeglich();
+    h += '<div class="fuss"><button class="knopf" id="aendern">Ändern</button>' + (ok ? '<a class="gross" id="abgeben" href="' + esc(formsLink(whText())) + '" target="_blank" rel="noopener">Abgeben</a>' : '<button class="gross" disabled>Abgeben</button>') + '</div>' +
+      (ok ? '<div class="hinweisbox klein">Ein Formular öffnet sich. Melde dich dort mit deinem Schulkonto an, falls nötig. Deine Antworten sind schon eingetragen. Tippe nur noch auf <b>„Absenden“</b>. Danach kommst du hierher zurück.</div>'
+        : '<div class="warnung">Abgeben geht gerade nicht, weil die Einstellungen der App fehlerhaft sind. Sag bitte in der Mathestunde Bescheid.</div>');
+    m.innerHTML = h;
+    $('aendern').onclick = function () { W.phase = 'frage'; W.i = 0; whPhase(m); };
+    if (ok) $('abgeben').onclick = function () { d.fertig = true; speichern(); navMarken(); setTimeout(function () { W.phase = 'fertig'; if (ANSICHT === 'wh') whPhase(m); }, 500); };
+    return;
+  }
+  // fertig: Musterantworten
+  var h2 = ueber('Danke!') + '<p style="text-align:center">So lauten die Musterantworten:</p>';
+  d.ids.forEach(function (id, k) { var v = ID[id];
+    h2 += '<div class="box"><b>' + esc(v.frage) + '</b><p class="eigen">Deine Antwort: „' + esc(d.antw[k] || '(leer)') + '“</p><p class="muster">' + esc(v.muster) + '</p>' + (v.skizze ? '<div class="skizze">' + v.skizze + '</div>' : '') + '</div>'; });
+  h2 += '<p class="klein" style="text-align:center">Deine Lehrkraft schaut sich deine Antworten an. Begriffe, die noch nicht ganz gepasst haben, kommen in deiner Lernkartei wieder dran.</p>' +
+    '<div class="zeile mitte">' + (d.app && abgebenMoeglich() ? '<a class="knopf" href="' + esc(formsLink(whText())) + '" target="_blank" rel="noopener">Formular noch einmal öffnen</a>' : '') + '<button class="knopf voll" id="zuende">Fertig</button></div>' +
+    '<p class="klein" style="text-align:center">„Formular noch einmal öffnen“ brauchst du nur, wenn das Absenden nicht geklappt hat.</p>';
+  m.innerHTML = h2;
+  $('zuende').onclick = function () { W = null; zeige('champion'); };
+}
+
+/* ---------- Mein Fortschritt ---------- */
+var STAND_KAP = null, STAND_LISTE = false;
+var SPUR_BILD = { 1: 'bild_spur_eule.png', 2: 'bild_spur_loewe.png', 3: 'bild_spur_fuchs.png' }, SPUR_NAME = { 1: 'Eule', 2: 'Löwe', 3: 'Fuchs' };
+/* höchste Stufe, mit der alle Begriffe einer Gruppe schon einmal gewusst wurden (0 = noch keine) */
+function spurVon(liste) { if (!liste.length) return 0; return Math.min.apply(null, liste.map(function (v) { var k = karte(v.id); return k && k.r > 0 ? (k.s || 0) : 0; })); }
+function tageSeitAbgabe() { return S.letzteAbgabe ? heute - S.letzteAbgabe : null; }
+function lkText() {
+  var alle = vokabelnIn(FREI), sicher = alle.filter(function (v) { return istSicher(v.id); }).length,
+    arbeit = alle.filter(function (v) { return karte(v.id) && !istSicher(v.id); }).length, wk = M.wocheKey();
+  var schwer = Object.keys(S.karten).filter(function (id) { return S.karten[id].w > 0 && ID[id]; })
+    .sort(function (a, b) { return (S.karten[b].w - S.karten[b].r / 2) - (S.karten[a].w - S.karten[a].r / 2); }).slice(0, 3);
+  var t = ['LK', 'Sterne: ' + S.sterne, 'Sterne Woche ' + wk + ': ' + (S.woche.key === wk ? S.woche.n : 0), 'Abzeichen: ' + S.abz.length,
+    'Begriffe sicher: ' + sicher + ' von ' + alle.length, 'in Arbeit: ' + arbeit, 'Antworten: ' + S.antworten,
+    'richtig: ' + (S.antworten ? Math.round(100 * S.richtig / S.antworten) : 0) + ' %', 'Lerntage: ' + S.lerntage];
+  FREI.forEach(function (k) { var vv = vokabelnIn([k]); t.push('Kapitel ' + k + ': ' + (vv.length ? Math.round(100 * vv.filter(function (v) { return istSicher(v.id); }).length / vv.length) : 0) + ' %'); });
+  t.push('Stufen: E' + S.stufen.E + ' L' + S.stufen.L + ' F' + S.stufen.F, 'Schwierig: ' + schwer.join(','), 'Version: ' + M.APP_VERSION, 'Sicherung: ' + M.sicherungCode(S));
+  var s = t.join(' | '); return s + ' | Prüfcode: ' + M.pruefcode(s);
+}
+function ansichtStand(m) {
+  if (FREI.indexOf(STAND_KAP) < 0) STAND_KAP = S.kapWahl[0] || FREI[0];
+  var vv = vokabelnIn([STAND_KAP]);
+  // Lernweg: Themen des Kapitels als Stationen, dazu der Gipfel „Alle sicher!“
+  var themen = []; vv.forEach(function (v) { if (themen.indexOf(v.thema) < 0) themen.push(v.thema); });
+  var SCH = [[24, 57.5, 22, 15], [46, 53, 22, 15], [68, 47, 23, 15], [76, 26, 19, 14]];
+  var PKT = [[24, 70.5], [46, 66.3], [68, 60.5], [88.6, 22]];
+  var stationen = themen.slice(0, 3).map(function (t) { var x = vv.filter(function (v) { return v.thema === t; }); return { t: t, n: x.length, s: x.filter(function (v) { return istSicher(v.id); }).length, spur: spurVon(x) }; });
+  stationen.push({ t: 'Alle sicher!', n: vv.length, s: vv.filter(function (v) { return istSicher(v.id); }).length, gipfel: true });
+  var hier = -1; for (var i = 0; i < stationen.length; i++) if (stationen[i].s < stationen[i].n) { hier = i; break; }
+  var weg = '<div class="lernweg"><img src="bild_lernweg.jpg" alt="Lernweg durch eine Berglandschaft"><img class="wegtier" src="' + WEG_TIER[S.stufe] + '" alt="">';
+  stationen.forEach(function (st, i) {
+    var p = SCH[i], q = PKT[i], fertig = st.s >= st.n;
+    weg += '<div class="schild" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (p[2] + 2) + '%;min-height:' + p[3] + '%">' + (st.gipfel ? '' : (i + 1) + '. ') + esc(st.t) + '<small>' + st.s + ' von ' + st.n + ' sicher</small></div>';
+    weg += '<div class="punkt' + (fertig ? ' fertig' : '') + (i === hier ? ' hier' : '') + '" style="left:' + q[0] + '%;top:' + q[1] + '%">' + (fertig ? '<svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</div>';
+    if (i === hier) weg += '<div class="hierbist" style="left:' + q[0] + '%;top:' + (q[1] + 6) + '%">Hier bist du</div>';
+    if (st.spur) weg += '<img class="spur" src="' + SPUR_BILD[st.spur] + '" alt="Spur: ' + SPUR_NAME[st.spur] + '" title="Geschafft als ' + SPUR_NAME[st.spur] + '" style="left:' + (q[0] + 4.2) + '%;top:' + (q[1] - 5) + '%">';
+  });
+  weg += '</div>';
+  var spurInfo = '<p class="klein" style="text-align:center">Die Tier-Spur an einer Station zeigt, mit welchem Tier du alle Begriffe dort schon geschafft hast.</p>';
+  var liste = '<div class="box wegliste">' + themen.map(function (t) {
+    var x = vv.filter(function (v) { return v.thema === t; }), si = x.filter(function (v) { return istSicher(v.id); }).length;
+    return '<h3>' + esc(t) + ' · ' + si + ' von ' + x.length + ' sicher</h3><div class="mbalken"><div style="width:' + (x.length ? 100 * si / x.length : 0) + '%"></div></div>' +
+      x.map(function (v) { var k = karte(v.id), fa = fachVon(v.id);
+        return '<div class="zeileB"><button data-lern="' + v.id + '">' + esc(v.begriff) + '</button><span class="kst">' + (fa ? 'Kasten ' + fa + (fa >= 4 ? ' ✓' : '') : 'neu') + '</span>' +
+          (k && k.r > 0 && k.s ? '<img src="' + SPUR_BILD[k.s] + '" alt="' + SPUR_NAME[k.s] + '" style="height:28px">' : '') + '</div>'; }).join('');
+  }).join('') + '<p class="klein">Tippe auf einen Begriff, dann öffnet sich seine Karte im Lernen.</p></div>';
+  var f = [0, 0, 0, 0, 0]; vv.forEach(function (v) { var x = fachVon(v.id); f[Math.max(1, x) - 1]++; });
+  var kaesten = '<div class="kaesten" role="img" aria-label="Karteikästen: ' + f.map(function (n, i) { return 'Kasten ' + (i + 1) + ': ' + n; }).join(', ') + '"><img src="bild_karteikaesten.png" alt="">' +
+    f.map(function (n, i) { return '<span class="kzahl" style="left:' + KASTEN_X[i] + '%">' + n + '</span>'; }).join('') + '</div>';
+  var L = abzListe();
+  var ok = abgebenMoeglich(), tsa = tageSeitAbgabe();
+  var abgInfo = tsa === null ? '<p class="orange">Du hast noch nie abgegeben.</p>' : '<p class="' + (tsa >= 7 ? 'orange' : 'klein') + '">' + (tsa === 0 ? 'Deine letzte Abgabe war heute.' : 'Deine letzte Abgabe war vor ' + tsa + (tsa === 1 ? ' Tag.' : ' Tagen.')) + '</p>';
+  var ziel = +E.klassenziel || 0, stand = E.klassenstand;
+  var klasse = ziel > 0 && stand != null && stand !== '' ? ueber('Unsere Klasse') + '<div class="box"><p style="font-size:20px;margin:0 0 6px"><b>' + (+stand).toLocaleString('de-DE') + ' von ' + ziel.toLocaleString('de-DE') + ' Sternen</b>' +
+    (E.klassenzielBelohnung ? ' · Belohnung: ' + esc(E.klassenzielBelohnung) : '') + '</p><div class="mbalken" style="height:26px"><div style="width:' + Math.min(100, 100 * stand / ziel) + '%"></div></div>' +
+    '<p class="klein">Das sind die Sterne der ganzen Klasse' + (E.klassenstandDatum ? ', Stand ' + esc(E.klassenstandDatum) : '') + '. Gemeinsam schaffen wir das!</p></div>' : '';
+  m.innerHTML = '<div class="box" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 18px"><span style="font:600 40px var(--HW);color:var(--hand)">Mein Fortschritt</span>' +
+    '<span style="flex:1"></span>' + FREI.map(function (k) { return '<button class="pill" data-k="' + k + '" aria-current="' + (k === STAND_KAP ? 'page' : 'false') + '">' + esc(kapName(k)) + '</button>'; }).join('') + '</div>' +
+    ueber('Mein Lernweg') + (STAND_LISTE ? liste : weg + spurInfo) +
+    '<div class="zeile mitte"><button class="knopf" id="ansichtWechsel">' + (STAND_LISTE ? 'Als Bild zeigen' : 'Als Liste zeigen') + '</button></div>' +
+    ueber('Meine Karteikästen') + kaesten +
+    '<p class="klein" style="text-align:center">Kasten 1: neu oder noch nicht gewusst. Jede richtige Antwort am richtigen Tag bringt die Karte einen Kasten weiter. Ab Kasten 4 ist ein Begriff sicher.</p>' +
+    grossKnopf('weiterlernen', 'Weiterlernen', 'rays', true) +
+    klasse + ueber('Meine Abzeichen') + '<div class="abzeichen">' + L.map(function (a) { var h = S.abz.indexOf(a.k) >= 0; return '<div class="abz' + (h ? '' : ' zu') + '"><img src="bild_medaille.png" alt="">' + esc(a.t) + (h ? '' : '<span class="sr-only">, noch nicht erreicht</span>') + '</div>'; }).join('') + '</div>' +
+    '<div id="abgabe"></div>' + ueber('Lernstand abgeben') +
+    '<div class="box"><p>Gib deinen Lernstand ab, wenn es in der Mathestunde ausgemacht ist' + (+E.abgabetag === 5 ? ', zum Beispiel jeden Freitag' : '') + '. Dabei wird auch eine <b>Sicherung</b> deines Lernstands mitgeschickt.</p>' + abgInfo +
+    '<p class="klein">Sterne: ' + S.sterne + ' · Antworten: ' + S.antworten + ' · Lerntage: ' + S.lerntage + '</p>' +
+    (ok ? '<div class="zeile mitte"><a class="gross" id="lkab" href="' + esc(formsLink(lkText())) + '" target="_blank" rel="noopener">Lernstand abgeben</a></div><p class="klein">Im Formular nur noch auf „Absenden“ tippen.</p>'
+      : '<div class="warnung">Abgeben geht gerade nicht, weil die Einstellungen der App fehlerhaft sind. Sag bitte in der Mathestunde Bescheid.</div>') + '</div>' +
+    ueber('Ton') + '<div class="box zeile" style="justify-content:space-between"><span>Ton bei richtigen Antworten und neuen Abzeichen (nicht in Live-Runde und Wiederholung)</span>' +
+    '<button class="knopf' + (S.ton ? ' voll' : '') + '" id="tonKnopf" aria-pressed="' + S.ton + '">Ton: ' + (S.ton ? 'an' : 'aus') + '</button></div>' +
+    '<details class="box"><summary>Sicherung einspielen (nur wenn dein Lernstand weg ist)</summary>' +
+    '<p class="klein">Den Sicherungscode bekommst du in der Mathestunde. Füge ihn hier ein. Dein jetziger Lernstand wird dabei ersetzt.</p>' +
+    '<textarea id="sich" class="code" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="MLK1…"></textarea>' +
+    '<div class="zeile"><button class="knopf" id="einspielen">Sicherung einspielen</button></div><p id="sichinfo" role="status"></p></details>';
+  Array.prototype.forEach.call(m.querySelectorAll('.box .pill[data-k]'), function (b) { b.onclick = function () { STAND_KAP = b.getAttribute('data-k'); zeige('stand'); }; });
+  $('weiterlernen').onclick = function () { zeige('champion'); };
+  $('ansichtWechsel').onclick = function () { STAND_LISTE = !STAND_LISTE; zeige('stand'); };
+  Array.prototype.forEach.call(m.querySelectorAll('[data-lern]'), function (b) {
+    b.onclick = function () { var id = b.getAttribute('data-lern'); S.lernKap = ID[id].kap; S.nurNochUeben = false; speichern();
+      LZ.schluessel = S.lernKap + '|false'; LZ.liste = lernListe(); LZ.i = Math.max(0, LZ.liste.indexOf(id)); LZ.offen = false; zeige('lernen'); };
+  });
+  $('tonKnopf').onclick = function () { S.ton = !S.ton; speichern(); if (S.ton) ton('richtig'); zeige('stand'); var t = $('tonKnopf'); if (t) t.scrollIntoView({ block: 'center' }); };
+  if ($('lkab')) $('lkab').onclick = function () { S.letzteAbgabe = heute; speichern(); setTimeout(function () { if (ANSICHT === 'stand') { tagbanner(); } }, 300); };
+  var bestaetigt = false;
+  $('einspielen').onclick = function () {
+    var r = M.sicherungLesen($('sich').value);
+    if (r.fehler) { $('sichinfo').textContent = r.fehler; return; }
+    if (!bestaetigt) { bestaetigt = true; $('sichinfo').textContent = 'Die Sicherung hat ' + r.sterne + ' Sterne und ' + Object.keys(r.karten).length + ' Karten. Tippe noch einmal auf „Sicherung einspielen“, um sie zu übernehmen.'; return; }
+    var n = neuerStand(); n.homeOk = S.homeOk; n.kapWahl = S.kapWahl; n.stufe = S.stufe; n.wh = S.wh; n.live = S.live; n.ton = S.ton; n.selbst = S.selbst; n.lernRichtung = S.lernRichtung;
+    ['sterne', 'antworten', 'richtig', 'lerntage', 'letzterTag', 'stufen', 'abz', 'karten'].forEach(function (k) { n[k] = r[k]; });
+    S = n; speichern(); kopfZahlen(); $('sichinfo').textContent = 'Fertig! Dein Lernstand ist wieder da.'; bestaetigt = false;
+  };
+}
+
+/* ---------- Start ---------- */
+kopfZahlen();
+window.addEventListener('hashchange', function () { if (location.hash.indexOf('wh=') >= 0) { W = null; zeige('wh'); } });
+zeige(!S.homeOk && istIOS() && !istApp() ? 'start' : startAnsicht());
+})();
+</script>
+</body>
+</html>
