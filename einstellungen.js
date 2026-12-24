@@ -13,7 +13,7 @@ window.EINSTELLUNGEN = {
   "klassenstandDatum": "",
   "whZeitanzeige": true,
   "liveMinuten": 7,
-  "abgabetag": 5,
+  "abgabetag": "25",
   "lehrerKennwort": "",
-  "version": 3
+  "version": 4
 };

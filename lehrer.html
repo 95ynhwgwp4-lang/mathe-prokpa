@@ -542,7 +542,7 @@ function ansichtLK() {
 function ansichtSicher() {
   var p = {}; DATEN.abg.forEach(function (e) { if (e.sicherung) p[e.name] = e; });
   var namen = Object.keys(p).sort(function (a, b) { return a.localeCompare(b, 'de'); });
-  var h = '<div class="box"><h2>Sicherungen</h2><p>Hat ein Kind seinen Lernstand verloren (neues iPad, Safari-Daten gelöscht): Sicherungscode kopieren und dem Kind schicken, zum Beispiel im Teams-Chat. Das Kind öffnet die App → <b>„Mein Fortschritt“</b> → <b>„Sicherung einspielen“</b>, fügt den Code ein und tippt zweimal auf „Sicherung einspielen“.</p></div>' +
+  var h = '<div class="box"><h2>Sicherungen</h2><p>Hat ein Kind seinen Lernstand verloren (neues iPad, Safari-Daten gelöscht): Sicherungscode kopieren und dem Kind schicken, zum Beispiel im Teams-Chat. Das Kind öffnet die App → <b>„⚙ Einstellungen“</b> (auf der Übersicht unten) → <b>„Sicherung einspielen“</b>, fügt den Code ein und tippt zweimal auf „Sicherung einspielen“.</p></div>' +
     '<table><thead><tr><th>Name</th><th>aus der Abgabe vom</th><th>Sterne</th><th>Karten</th><th></th></tr></thead><tbody>';
   namen.forEach(function (n, i) { var e = p[n], r = M.sicherungLesen(e.sicherung);
     h += '<tr><td><b>' + esc(n) + '</b></td><td>' + datumKurz(e.zeit) + ' (' + (e.typ === 'WH' ? 'Wiederholung' : 'Lernkartei') + ')</td><td>' + (r.fehler ? '⚠ ' + esc(r.fehler) : r.sterne) + '</td><td>' + (r.fehler ? '' : Object.keys(r.karten).length) + '</td><td><button class="k" data-i="' + i + '">Code kopieren</button></td></tr>'; });
@@ -565,7 +565,7 @@ function ansichtEinst() {
     '<p><label>Klassenstand für die App (Sterne der Klasse, leer = nicht anzeigen) <input type="number" id="e_kstand" min="0" style="width:110px"></label><br><span class="klein">Wird in der App unter „Mein Fortschritt“ als Balken gezeigt. Am einfachsten im Reiter „Lernkartei“ mit „Klassenstand in die Einstellungen übernehmen“.</span></p>' +
     '<p><label><input type="checkbox" id="e_zeit"> In der Wiederholung die Zeit anzeigen</label></p>' +
     '<p><label>Dauer der Live-Runde in Minuten <input type="number" id="e_live" min="1" max="15" style="width:80px"></label></p>' +
-    '<p><label>Abgabetag (Hinweis in der App) <select id="e_tag">' + ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'].map(function (t, i) { return '<option value="' + i + '">' + t + '</option>'; }).join('') + '</select></label></p>' +
+    '<p><b>Abgabetage</b><br><span class="klein">An diesen Tagen erinnert die App an die Abgabe und zeigt nach einer Vokabel-Champion-Runde das Abgabe-Fenster (nicht, wenn das Kind an dem Tag schon abgegeben hat).</span><br>' + [1, 2, 3, 4, 5, 6, 0].map(function (i) { return '<label style="margin-right:10px"><input type="checkbox" class="e_tagk" value="' + i + '"> ' + ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][i] + '</label>'; }).join('') + '</p>' +
     '<p><label>Kennwort für diese Lehrer-Übersicht<br><input type="text" id="e_kw" size="24" autocomplete="off" placeholder="' + (E.lehrerKennwort ? 'leer lassen = bisheriges behalten' : 'neues Kennwort') + '"></label>' +
     (E.lehrerKennwort ? ' <label><input type="checkbox" id="e_kwweg"> Kennwort entfernen</label>' : '') +
     '<br><span class="klein">Das Kennwort steht nicht lesbar in der Datei. Es ist nur eine Hürde für Neugierige, kein echter Schutz. Gut merken!</span></p>' +
@@ -573,7 +573,7 @@ function ansichtEinst() {
     '<details><summary>Vorschau der Datei</summary><textarea id="e_vor" readonly style="min-height:240px"></textarea></details></div>';
   $('e_titel').value = E.titel || ''; $('e_klasse').value = E.klasse || ''; $('e_link').value = E.formularLink || ''; $('e_runde').value = E.kartenProRunde; $('e_neu').value = E.neueProTag;
   $('e_ziel').value = E.klassenziel; $('e_bel').value = E.klassenzielBelohnung || ''; $('e_zeit').checked = !!E.whZeitanzeige;
-  $('e_live').value = E.liveMinuten || 7; $('e_tag').value = String(E.abgabetag == null ? 5 : E.abgabetag);
+  $('e_live').value = E.liveMinuten || 7; var tageAlt = String(E.abgabetag == null ? '25' : E.abgabetag); Array.prototype.forEach.call(main.querySelectorAll('.e_tagk'), function (c) { c.checked = tageAlt.indexOf(c.value) >= 0; });
   $('e_kstand').value = KLASSENSTAND_NEU != null ? KLASSENSTAND_NEU : (E.klassenstand == null ? '' : E.klassenstand);
   if (KLASSENSTAND_NEU != null) main.insertAdjacentHTML('afterbegin', '<div class="gut">Klassenstand ' + KLASSENSTAND_NEU + ' Sterne übernommen. Jetzt unten „einstellungen.js herunterladen“ und auf GitHub hochladen.</div>');
   var kstandAlt = E.klassenstand; KLASSENSTAND_NEU = null;
@@ -583,7 +583,7 @@ function ansichtEinst() {
       freigeschaltet: Array.prototype.filter.call(main.querySelectorAll('.e_kap'), function (c) { return c.checked; }).map(function (c) { return c.value; }).join(''),
       kartenProRunde: Math.round(+$('e_runde').value), neueProTag: Math.round(+$('e_neu').value), klassenziel: Math.max(0, Math.round(+$('e_ziel').value || 0)),
       klassenzielBelohnung: $('e_bel').value.trim(), klassenstand: ks, klassenstandDatum: ks == null ? '' : (ks === kstandAlt && E.klassenstandDatum ? E.klassenstandDatum : new Date().toLocaleDateString('de-AT')),
-      whZeitanzeige: $('e_zeit').checked, liveMinuten: Math.round(+$('e_live').value), abgabetag: +$('e_tag').value,
+      whZeitanzeige: $('e_zeit').checked, liveMinuten: Math.round(+$('e_live').value), abgabetag: Array.prototype.filter.call(main.querySelectorAll('.e_tagk'), function (c) { return c.checked; }).map(function (c) { return c.value; }).sort().join(''),
       lehrerKennwort: $('e_kw').value.trim() ? M.kennwortHash($('e_kw').value) : (($('e_kwweg') && $('e_kwweg').checked) ? '' : (E.lehrerKennwort || '')), version: M.APP_VERSION };
   }
   function text() { return '/* Einstellungen der Mathe-App ' + objekt().klasse + '. Erzeugt in der Lehrer-Übersicht am ' + new Date().toLocaleDateString('de-AT') + '.\n   Bitte nicht von Hand ändern, sondern dort neu erzeugen und hochladen. */\nwindow.EINSTELLUNGEN = ' + JSON.stringify(objekt(), null, 2) + ';\n'; }

@@ -1,8 +1,8 @@
 /* Mathe-Lernkartei 2CD – gemeinsame Teile für App (index.html) und Lehrer-Übersicht (lehrer.html).
-   Version 3. WH-Code, Live-Code, Kennwort, Prüfcode, Sicherung, Datum, Prüfung der Einstellungen. */
+   Version 4. WH-Code, Live-Code, Kennwort, Prüfcode, Sicherung, Datum, Prüfung der Einstellungen. */
 (function (G) {
   'use strict';
-  var APP_VERSION = 3;
+  var APP_VERSION = 4;
   var SALZ = 'M2CD-26|';
   var START = Date.UTC(2026, 0, 1);
   var ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // 31 Zeichen, ohne 0 O 1 I L
@@ -82,7 +82,7 @@
     if (s.length !== 10) return { fehler: 'Der Code hat 10 Zeichen, zum Beispiel ABCDE-FGHJK.' };
     for (var i = 0; i < 10; i++) if (ALPH.indexOf(s[i]) < 0) return { fehler: 'Im Code kommen 0, O, 1, I und L nie vor. Schau noch einmal genau hin.' };
     if (pruefzeichenLive(s.slice(0, 9)) !== s[9]) {
-      if (pruefzeichen(s.slice(0, 9)) === s[9]) return { fehler: 'Das ist ein Code für die Wiederholung. Tippe oben auf „Wiederholung“.' };
+      if (pruefzeichen(s.slice(0, 9)) === s[9]) return { fehler: 'Das ist ein Code für die Wiederholung. Geh zur Übersicht und tippe auf „Wiederholung“.' };
       return { fehler: 'Der Code ist falsch abgetippt. Schau noch einmal genau hin.' };
     }
     var v = 0; for (i = 0; i < 9; i++) v = v * 31 + ((ALPH.indexOf(s[i]) - 5 * i - 17) % 31 + 62) % 31;
@@ -127,7 +127,7 @@
 
   /* ---------- Einstellungen prüfen ---------- */
   var STANDARD = { titel: 'MatheWortschatz', klasse: '2CD', formularLink: '', freigeschaltet: 'TS', kartenProRunde: 10, neueProTag: 10,
-    klassenziel: 2000, klassenzielBelohnung: '', klassenstand: null, klassenstandDatum: '', whZeitanzeige: true, liveMinuten: 7, abgabetag: 5,
+    klassenziel: 2000, klassenzielBelohnung: '', klassenstand: null, klassenstandDatum: '', whZeitanzeige: true, liveMinuten: 7, abgabetag: '25',
     lehrerKennwort: '', version: APP_VERSION };
   function einstellungen() {
     var E = G.EINSTELLUNGEN, out = {}, k;
@@ -154,7 +154,7 @@
     });
     [['kartenProRunde', 'Karten pro Runde'], ['neueProTag', 'Neue Karten pro Tag']].forEach(function (f) { if (E[f[0]] != null && !(E[f[0]] >= 1 && E[f[0]] <= 50)) P.push('„' + f[1] + '“ muss zwischen 1 und 50 liegen.'); });
     if (E.liveMinuten != null && !(E.liveMinuten >= 1 && E.liveMinuten <= 15)) P.push('Die Dauer der Live-Runde muss zwischen 1 und 15 Minuten liegen.');
-    if (E.abgabetag != null && !(E.abgabetag >= 0 && E.abgabetag <= 6)) P.push('Bitte einen Abgabetag auswählen.');
+    if (E.abgabetag != null && !/^[0-6]{1,7}$/.test(String(E.abgabetag))) P.push('Bitte mindestens einen Abgabetag auswählen.');
     if (E.version != null && E.version !== APP_VERSION) P.push('einstellungen.js gehört zu einer anderen App-Version (' + E.version + ' statt ' + APP_VERSION + ').');
     return P;
   }
